@@ -1,0 +1,53 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "cursefall:explosive_rocket",
+      "is_summonable": false,
+      "is_spawnable": false
+    },
+    "components": {
+      "minecraft:collision_box": { "height": 0.25, "width": 0.25 },
+      "minecraft:dimension_bound": {},
+      "minecraft:physics": {},
+      "minecraft:projectile": {
+        "anchor": 1,
+        "gravity": 0.025,
+        "inertia": 0.99,
+        "liquid_inertia": 0.8,
+        "offset": [0, 0.1, 0],
+        "power": 1.65,
+        "uncertainty_base": 2,
+        "uncertainty_multiplier": 0,
+        "on_hit": {
+          "definition_event": {
+            "affect_projectile": true,
+            "event_trigger": { "event": "cursefall:explode", "target": "self" }
+          },
+          "impact_damage": {
+            "damage": 5,
+            "knockback": true,
+            "semi_random_diff_damage": false
+          }
+        }
+      },
+      "minecraft:pushable": { "is_pushable": false, "is_pushable_by_piston": true }
+    },
+    "component_groups": {
+      "cursefall:exploding": {
+        "minecraft:explode": {
+          "causes_fire": false,
+          "destroy_affected_by_griefing": true,
+          "fuse_length": 0,
+          "fuse_lit": true,
+          "power": 1.25
+        }
+      }
+    },
+    "events": {
+      "cursefall:explode": {
+        "add": { "component_groups": ["cursefall:exploding"] }
+      }
+    }
+  }
+}

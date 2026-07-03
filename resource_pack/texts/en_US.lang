@@ -1,0 +1,6 @@
+entity.cursefall:possessed_armor.name=Possessed Armor
+entity.cursefall:giant_zombie.name=Giant Zombie
+entity.cursefall:void_skeleton.name=Void Skeleton
+item.spawn_egg.entity.cursefall:possessed_armor.name=Possessed Armor Spawn Egg
+item.spawn_egg.entity.cursefall:giant_zombie.name=Giant Zombie Spawn Egg
+item.spawn_egg.entity.cursefall:void_skeleton.name=Void Skeleton Spawn Egg

@@ -1,0 +1,20 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "cursefall:void_skeleton",
+      "materials": { "default": "skeleton" },
+      "textures": { "default": "textures/entity/void_skeleton" },
+      "geometry": { "default": "geometry.skeleton.v1.8" },
+      "animations": {
+        "walk": "animation.cursefall.humanoid.walk",
+        "look": "animation.cursefall.humanoid.look",
+        "bow": "animation.humanoid.bow_and_arrow"
+      },
+      "scripts": { "animate": ["walk", "look", "bow"] },
+      "render_controllers": ["controller.render.default"],
+      "spawn_egg": { "base_color": "#17141d", "overlay_color": "#a43bff" },
+      "enable_attachables": true
+    }
+  }
+}

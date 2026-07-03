@@ -1,0 +1,19 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.cursefall.humanoid.walk": {
+      "loop": true,
+      "animation_length": 1.0,
+      "bones": {
+        "rightArm": { "rotation": ["math.cos(query.anim_time * 38.17) * 32.0 * query.modified_move_speed", 0, 0] },
+        "leftArm": { "rotation": ["-math.cos(query.anim_time * 38.17) * 32.0 * query.modified_move_speed", 0, 0] },
+        "rightLeg": { "rotation": ["-math.cos(query.anim_time * 38.17) * 32.0 * query.modified_move_speed", 0, 0] },
+        "leftLeg": { "rotation": ["math.cos(query.anim_time * 38.17) * 32.0 * query.modified_move_speed", 0, 0] }
+      }
+    },
+    "animation.cursefall.humanoid.look": {
+      "loop": true,
+      "bones": { "head": { "rotation": ["query.target_x_rotation", "query.target_y_rotation", 0] } }
+    }
+  }
+}
