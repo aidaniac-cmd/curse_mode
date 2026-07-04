@@ -55,7 +55,7 @@
 | 51 | Chicken Nursery | Baby zombies are mounted onto newly spawned chickens. |
 | 52 | Shield Rush | 5% of zombies receive shields, defensive dash windows, impact damage, and a three-second stun. |
 | 53 | Dragon Arsenal | Void Dive telegraphs an eight-block shockwave, Rift Ring collapses twelve physical orbs inward, and Ender Barrage fires nine predictive Rift Orbs. |
-| 54 | Perfect Draw | Skeleton bows receive Power V, Punch II, Flame I, and Unbreaking III. |
+| 54 | Perfect Draw | Eligible bow mobs are checked continuously and receive Power V, Punch II, Flame I, and Unbreaking III if vanilla equipment initialization replaces their weapon. |
 | 55 | Titanic Dead | Giant zombie damage is tripled and movement is increased by 20%. |
 | 56 | Relentless Armor | Possessed Armor doubles its speed and applies armor-bypassing magic follow-up damage. |
 | 57 | Cruel Trials | Enemies detected near Trial Spawners gain Strength, Resistance, and Regeneration. |
@@ -66,7 +66,7 @@
 | 62 | Executioner Axes | Hostile axe hits add 3 damage. |
 | 63 | DEADLY: THE MUTANT | Unlocks the Mutant Sigil and a concept-matched asymmetric boss whose health, damage, speed, resistance, and attack cadence scale with every active curse. |
 | 64 | Cold Fleece | Sheep trigger their native sheared state on spawn. |
-| 65 | Perfect Mechanisms | Crossbows receive Quick Charge III, Multishot I, and Unbreaking III. |
+| 65 | Perfect Mechanisms | Crossbow wielders are checked continuously and receive Quick Charge III, Multishot I, and Unbreaking III. |
 | 66 | Drowned Arsenal | Drowned main-hand equipment is replaced with a trident. |
 | 67 | Shulker Malaise | A three-block aura continuously applies Weakness and Blindness. |
 | 68 | Endborn Fury | Endermen, endermites, shulkers, and the Dragon deal double damage. |

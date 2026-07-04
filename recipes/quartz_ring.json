@@ -1,0 +1,11 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": { "identifier": "cursefall:quartz_ring_recipe" },
+    "unlock": { "context": "AlwaysUnlocked" },
+    "tags": ["crafting_table"],
+    "pattern": [" # ", "# #", " # "],
+    "key": { "#": { "item": "minecraft:quartz" } },
+    "result": { "item": "cursefall:quartz_ring", "count": 1 }
+  }
+}

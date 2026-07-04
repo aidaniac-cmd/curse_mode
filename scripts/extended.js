@@ -84,6 +84,15 @@ export function createExtendedRuntime(api) {
     eq.setEquipment(EquipmentSlot.Mainhand,item);
     return true;
   });
+  const weaponMaxed = (e,type,specs) => safe(()=>{
+    const item=held(e);
+    if(item?.typeId!==`minecraft:${type}`)return false;
+    const c=item.getComponent("minecraft:enchantable");
+    return !!c&&specs.every(([name,level])=>(c.getEnchantment(`minecraft:${name}`)?.level??0)>=level);
+  })??false;
+  const BOW_SPECS=[["power",5],["punch",2],["flame",1],["unbreaking",3]];
+  const CROSSBOW_SPECS=[["quick_charge",3],["multishot",1],["unbreaking",3]];
+  const isBowMob = id => ["minecraft:skeleton","minecraft:stray","minecraft:bogged","minecraft:parched","cursefall:void_skeleton"].includes(id);
   const boostHealth = (e, multiplier, tag) => safe(() => {
     if(e.hasTag(tag)) return;
     const h=e.getComponent("minecraft:health"), base=h?.defaultValue;
@@ -106,14 +115,12 @@ export function createExtendedRuntime(api) {
     if(!valid(e)) return;
     const id=e.typeId;
     if(id==="cursefall:mutant"&&!has(63)){safe(()=>e.remove());return;}
-    if(has(54)&&id.endsWith("skeleton")&&!e.hasTag("cursefall:max_bow")&&equipEnchanted(e,"bow",[["power",5],["punch",2],["flame",1],["unbreaking",3]]))e.addTag("cursefall:max_bow");
-    if(has(65)&&held(e)?.typeId.includes("crossbow")&&!e.hasTag("cursefall:max_crossbow")&&equipEnchanted(e,"crossbow",[["quick_charge",3],["multishot",1],["unbreaking",3]]))e.addTag("cursefall:max_crossbow");
     if(has(51)&&isBabyZombie(e)&&!e.hasTag("cursefall:chicken_jockey")) safe(()=>{
       const c=e.dimension.spawnEntity("minecraft:chicken",e.location); c.addTag("cursefall:jockey_mount");
       e.runCommand("ride @s start_riding @e[type=minecraft:chicken,tag=cursefall:jockey_mount,r=3,c=1] teleport_rider"); e.addTag("cursefall:chicken_jockey");
     });
     if(has(52)&&id.includes("zombie")&&Math.random()<.05){ commandEquip(e,"slot.weapon.offhand","shield"); e.addTag("cursefall:shield_rusher"); }
-    if(has(54)&&id.endsWith("skeleton")) equipEnchanted(e,"bow",[["power",5],["punch",2],["flame",1],["unbreaking",3]]);
+    if(has(54)&&isBowMob(id)) equipEnchanted(e,"bow",BOW_SPECS);
     if(has(55)&&id==="cursefall:giant_zombie") e.addEffect("speed",20000000,{amplifier:0,showParticles:false});
     if(has(56)&&id==="cursefall:possessed_armor") e.addEffect("speed",20000000,{amplifier:4,showParticles:false});
     if(has(57)&&idEnds(e,TRIAL)&&nearTrialSpawner(e)) safe(()=>{ e.addEffect("strength",20000000,{amplifier:1,showParticles:false}); e.addEffect("resistance",20000000,{amplifier:0,showParticles:false}); e.addEffect("regeneration",20000000,{amplifier:0,showParticles:false}); });
@@ -122,7 +129,7 @@ export function createExtendedRuntime(api) {
     if(has(60)&&idEnds(e,["husk","parched"])) e.addTag("cursefall:desert_reduction");
     if(has(61)&&hostile(e)&&safe(()=>e.dimension.getEntities({location:e.location,maxDistance:1.6}).some(m=>m.id!==e.id&&idEnds(m,["chicken","spider","skeleton_horse","ravager"])))) armorSet(e,"iron",2+Math.floor(Math.random()*3));
     if(has(64)&&id.endsWith("sheep")) safe(()=>e.triggerEvent("minecraft:on_sheared"));
-    if(has(65)&&held(e)?.typeId.includes("crossbow")) equipEnchanted(e,"crossbow",[["quick_charge",3],["multishot",1],["unbreaking",3]]);
+    if(has(65)&&held(e)?.typeId.includes("crossbow")) equipEnchanted(e,"crossbow",CROSSBOW_SPECS);
     if(has(66)&&id.endsWith("drowned")) commandEquip(e,"slot.weapon.mainhand","trident");
     if(has(71)&&idEnds(e,PASSIVE)) boostHealth(e,2,"cursefall:passive_health");
     if(has(72)&&idEnds(e,["wolf","iron_golem","snow_golem"])) boostHealth(e,2,"cursefall:guardian_health");
@@ -230,6 +237,8 @@ export function createExtendedRuntime(api) {
   function tickEntity(e,target) {
     if(!valid(e)) return;
     const id=e.typeId;
+    if(has(54)&&isBowMob(id)&&!weaponMaxed(e,"bow",BOW_SPECS))equipEnchanted(e,"bow",BOW_SPECS);
+    if(has(65)&&held(e)?.typeId.includes("crossbow")&&!weaponMaxed(e,"crossbow",CROSSBOW_SPECS))equipEnchanted(e,"crossbow",CROSSBOW_SPECS);
     if(has(52)&&e.hasTag("cursefall:shield_rusher")&&target&&ready(e,"shield_dash",55)){const d=dir(e.location,target.location);safe(()=>{e.addEffect("resistance",35,{amplifier:3,showParticles:false});e.applyImpulse({x:d.x*1.25,y:.12,z:d.z*1.25});e.dimension.playSound("item.shield.block",e.location);});}
     if(has(58)&&id.endsWith("ender_dragon")&&!e.hasTag("cursefall:dragon_health"))safe(()=>{e.triggerEvent("cursefall:triple_health");e.addTag("cursefall:dragon_health");});
     if(has(79)&&id.endsWith("wither")&&!e.hasTag("cursefall:wither_health"))safe(()=>{e.triggerEvent("cursefall:triple_health");e.addTag("cursefall:wither_health");});

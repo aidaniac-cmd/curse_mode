@@ -16,11 +16,12 @@
       "minecraft:knockback_resistance": { "value": 0.85 },
       "minecraft:movement": { "value": 0.32 },
       "minecraft:movement.basic": {},
-      "minecraft:navigation.walk": { "avoid_water": false, "can_path_over_water": true, "can_break_doors": true },
+      "minecraft:jump.static": { "jump_power": 0.52 },
+      "minecraft:navigation.generic": { "can_walk": true, "can_swim": true, "can_breach": true, "can_sink": false, "is_amphibious": true, "avoid_water": false, "can_break_doors": true },
       "minecraft:physics": {},
       "minecraft:collision_box": { "width": 1.25, "height": 3.4 },
       "minecraft:follow_range": { "value": 64, "max": 64 },
-      "minecraft:behavior.float": { "priority": 0 },
+      "minecraft:behavior.float": { "priority": 0 }, "minecraft:behavior.swim": { "priority": 1 },
       "minecraft:behavior.hurt_by_target": { "priority": 1 },
       "minecraft:behavior.melee_attack": { "priority": 2, "speed_multiplier": 1.35, "track_target": true, "reach_multiplier": 2.0 },
       "minecraft:behavior.nearest_attackable_target": {
@@ -35,6 +36,7 @@
       "minecraft:behavior.random_look_around": { "priority": 8 },
       "minecraft:persistent": {},
       "minecraft:nameable": {},
+      "minecraft:loot": { "table": "loot_tables/entities/mutant.json" },
       "minecraft:experience_reward": { "on_death": "query.last_hit_by_player ? 100 : 0" }
     }
   }

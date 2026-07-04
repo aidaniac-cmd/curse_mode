@@ -1,0 +1,15 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:item": {
+    "description": { "identifier": "cursefall:endstone_ring", "menu_category": { "category": "items" } },
+    "components": {
+      "cursefall:ring_slot_use": {},
+      "minecraft:display_name": { "value": "§eEnd Stone Ring" },
+      "minecraft:icon": { "textures": { "default": "endstone_ring" } },
+      "minecraft:max_stack_size": 16,
+      "minecraft:interact_button": "Equip Ring",
+      "minecraft:use_modifiers": { "use_duration": 0.05, "movement_modifier": 1.0 },
+      "minecraft:hover_text_color": "yellow"
+    }
+  }
+}

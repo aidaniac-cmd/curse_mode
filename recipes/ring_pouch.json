@@ -1,0 +1,11 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": { "identifier": "cursefall:ring_pouch_recipe" },
+    "unlock": { "context": "AlwaysUnlocked" },
+    "tags": ["crafting_table"],
+    "pattern": ["LSL", "L L", "LLL"],
+    "key": { "L": { "item": "minecraft:leather" }, "S": { "item": "minecraft:string" } },
+    "result": { "item": "cursefall:ring_pouch", "count": 1 }
+  }
+}

@@ -3,6 +3,7 @@ import {
 } from "@minecraft/server";
 import { ActionFormData, FormCancelationReason } from "@minecraft/server-ui";
 import { EXTENDED_CURSES, createExtendedRuntime } from "./extended.js";
+import { installRingSystem } from "./rings.js";
 
 const P = "cursefall:";
 const ACTIVE = P + "active";
@@ -74,11 +75,16 @@ let formOpen = false;
 let initialized = false;
 const cooldown = new Map();
 
+installRingSystem();
+
 const now = () => system.currentTick;
 const has = id => active.has(id);
 const valid = e => { try { return e && e.isValid; } catch { return false; } };
 const tell = msg => world.sendMessage(`§5[Cursefall]§r ${msg}`);
-const safe = fn => { try { return fn(); } catch (e) { console.warn(`[Cursefall] ${e}`); } };
+const safe = fn => { try { return fn(); } catch (e) {
+  if (e?.name === "InvalidEntityError" || e?.name === "LocationInUnloadedChunkError") return;
+  console.warn(`[Cursefall] ${e}`);
+} };
 const key = (e, suffix) => `${e.id}:${suffix}`;
 const ready = (e, suffix, ticks) => {
   const k = key(e, suffix), until = cooldown.get(k) ?? 0;
@@ -162,7 +168,7 @@ async function showChoice(player) {
     if (active.size === CURSES.length) tell(`§4All ${TOTAL_CURSES} curses are now active. Good luck.`);
   } catch (e) {
     formOpen = false;
-    console.warn(`[Cursefall form] ${e}`);
+    if (e?.name !== "FormRejectError") console.warn(`[Cursefall form] ${e}`);
     system.runTimeout(ensureChooser, 100);
   }
 }
@@ -267,7 +273,8 @@ function extraDamage(victim, amount, attacker) {
 function projectileOwner(ev) {
   const direct = ev.damageSource?.damagingEntity;
   if (valid(direct) && direct.typeId !== "minecraft:arrow") return direct;
-  return safe(() => ev.damageSource?.damagingProjectile?.getComponent("minecraft:projectile")?.owner) ?? direct;
+  const projectile = ev.damageSource?.damagingProjectile;
+  return (valid(projectile) ? safe(() => projectile.getComponent("minecraft:projectile")?.owner) : undefined) ?? direct;
 }
 
 const extended = createExtendedRuntime({ has, activeCount: () => active.size, valid, safe, isPlayer, hostile, dir, ready, extraDamage });
@@ -346,6 +353,13 @@ world.afterEvents.playerSpawn.subscribe(ev => {
 });
 
 system.afterEvents.scriptEventReceive.subscribe(ev => {
+  if (ev.id === "cursefall:enable_all") {
+    active = new Set(Array.from({ length: TOTAL_CURSES }, (_, index) => index + 1));
+    offer = [];
+    chooserName = "";
+    save();
+    tell(`§aCreative testing enabled all ${TOTAL_CURSES} curses.`);
+  }
   if (ev.id === "cursefall:activate") {
     const id = Math.floor(Number(ev.message));
     if (id >= 1 && id <= TOTAL_CURSES) {

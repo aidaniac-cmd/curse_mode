@@ -15,12 +15,13 @@ $zip = [IO.Path]::ChangeExtension($Output, ".zip")
 try {
   & $python (Join-Path $PSScriptRoot "tools\build_textures.py")
   & $node --check (Join-Path $PSScriptRoot "scripts\main.js")
+  & $node --check (Join-Path $PSScriptRoot "scripts\rings.js")
 
   New-Item -ItemType Directory -Path $behavior, $resources, $bundle | Out-Null
   foreach ($file in @("manifest.json", "pack_icon.png")) {
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot $file) -Destination $behavior
   }
-  foreach ($folder in @("scripts", "entities", "spawn_rules", "items", "recipes")) {
+  foreach ($folder in @("scripts", "entities", "spawn_rules", "items", "recipes", "loot_tables", "functions")) {
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot $folder) -Destination $behavior -Recurse
   }
   Copy-Item -Path (Join-Path $PSScriptRoot "resource_pack\*") -Destination $resources -Recurse

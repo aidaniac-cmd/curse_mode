@@ -1,0 +1,11 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": { "identifier": "cursefall:wooden_ring_recipe" },
+    "unlock": { "context": "AlwaysUnlocked" },
+    "tags": ["crafting_table"],
+    "pattern": [" # ", "# #", " # "],
+    "key": { "#": { "tag": "minecraft:logs" } },
+    "result": { "item": "cursefall:wooden_ring", "count": 1 }
+  }
+}

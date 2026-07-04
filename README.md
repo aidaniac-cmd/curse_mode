@@ -34,3 +34,7 @@ For focused testing, use `/scriptevent cursefall:activate <1-100>` and
 Version 2.1 adds the concept-matched Mutant geometry, physical Dragon Rift Orbs,
 physical Wither Soul Lances, lifecycle-safe maximum weapon enchantments, and a
 native randomized Snow Golem turret that visibly targets players.
+
+Version 2.2 adds amphibious jumping navigation to every custom mob, verification-based
+bow/crossbow enchantment enforcement, expanded concept geometry for the Mutant, and
+the living-metal/high-detail texture pass for Possessed Armor and the Void Skeleton.

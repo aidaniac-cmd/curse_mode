@@ -5,9 +5,11 @@
     "components": {
       "minecraft:type_family": { "family": ["monster", "undead", "skeleton", "void_skeleton"] },
       "minecraft:health": { "value": 36, "max": 36 }, "minecraft:attack": { "damage": 5 },
-      "minecraft:movement": { "value": 0.25 }, "minecraft:movement.basic": {}, "minecraft:navigation.walk": { "avoid_water": true },
+      "minecraft:movement": { "value": 0.25 }, "minecraft:movement.basic": {},
+      "minecraft:jump.static": { "jump_power": 0.46 },
+      "minecraft:navigation.generic": { "can_walk": true, "can_swim": true, "can_breach": true, "can_sink": false, "is_amphibious": true, "avoid_water": false },
       "minecraft:physics": {}, "minecraft:collision_box": { "width": 0.7, "height": 2.5 }, "minecraft:follow_range": { "value": 40 },
-      "minecraft:behavior.float": { "priority": 0 }, "minecraft:behavior.hurt_by_target": { "priority": 1 },
+      "minecraft:behavior.float": { "priority": 0 }, "minecraft:behavior.swim": { "priority": 1 }, "minecraft:behavior.hurt_by_target": { "priority": 1 },
       "minecraft:behavior.ranged_attack": { "priority": 2, "attack_interval_min": 3, "attack_interval_max": 5, "attack_radius": 24, "burst_shots": 1, "charge_charged_trigger": 0.5, "charge_shoot_trigger": 0.8 },
       "minecraft:shooter": { "def": "minecraft:wither_skull", "sound": "mob.wither.shoot" },
       "minecraft:behavior.nearest_attackable_target": { "priority": 3, "must_see": true, "entity_types": [{ "filters": { "test": "is_family", "subject": "other", "value": "player" }, "max_dist": 40 }] },
