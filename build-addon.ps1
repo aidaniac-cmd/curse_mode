@@ -9,24 +9,32 @@ $node = Join-Path $runtime "node\bin\node.exe"
 $stage = Join-Path ([IO.Path]::GetTempPath()) ("cursefall-addon-" + [guid]::NewGuid())
 $behavior = Join-Path $stage "Cursefall BP"
 $resources = Join-Path $stage "Cursefall RP"
+$bundle = Join-Path $stage "bundle"
 $zip = [IO.Path]::ChangeExtension($Output, ".zip")
 
 try {
   & $python (Join-Path $PSScriptRoot "tools\build_textures.py")
   & $node --check (Join-Path $PSScriptRoot "scripts\main.js")
 
-  New-Item -ItemType Directory -Path $behavior, $resources | Out-Null
+  New-Item -ItemType Directory -Path $behavior, $resources, $bundle | Out-Null
   foreach ($file in @("manifest.json", "pack_icon.png")) {
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot $file) -Destination $behavior
   }
-  foreach ($folder in @("scripts", "entities", "spawn_rules")) {
+  foreach ($folder in @("scripts", "entities", "spawn_rules", "items", "recipes")) {
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot $folder) -Destination $behavior -Recurse
   }
   Copy-Item -Path (Join-Path $PSScriptRoot "resource_pack\*") -Destination $resources -Recurse
 
+  $bpZip = Join-Path $stage "Cursefall-Behavior.zip"
+  $rpZip = Join-Path $stage "Cursefall-Resources.zip"
+  Compress-Archive -Path (Join-Path $behavior "*") -DestinationPath $bpZip -CompressionLevel Optimal
+  Compress-Archive -Path (Join-Path $resources "*") -DestinationPath $rpZip -CompressionLevel Optimal
+  Move-Item -LiteralPath $bpZip -Destination (Join-Path $bundle "Cursefall-Behavior.mcpack")
+  Move-Item -LiteralPath $rpZip -Destination (Join-Path $bundle "Cursefall-Resources.mcpack")
+
   if (Test-Path -LiteralPath $zip) { Remove-Item -LiteralPath $zip -Force }
   if (Test-Path -LiteralPath $Output) { Remove-Item -LiteralPath $Output -Force }
-  Compress-Archive -Path (Join-Path $stage "*") -DestinationPath $zip -CompressionLevel Optimal
+  Compress-Archive -Path (Join-Path $bundle "*") -DestinationPath $zip -CompressionLevel Optimal
   Move-Item -LiteralPath $zip -Destination $Output
   Write-Host "Built $Output"
 } finally {

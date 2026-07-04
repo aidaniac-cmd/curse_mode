@@ -19,3 +19,5 @@ Operator utilities:
 - `/scriptevent cursefall:status`
 - `/scriptevent cursefall:reroll`
 - `/scriptevent cursefall:reset`
+- `/scriptevent cursefall:activate 52`
+- `/scriptevent cursefall:deactivate 52`

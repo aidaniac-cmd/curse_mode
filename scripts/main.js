@@ -2,6 +2,7 @@ import {
   world, system, ItemStack, EquipmentSlot, EntityDamageCause
 } from "@minecraft/server";
 import { ActionFormData, FormCancelationReason } from "@minecraft/server-ui";
+import { EXTENDED_CURSES, createExtendedRuntime } from "./extended.js";
 
 const P = "cursefall:";
 const ACTIVE = P + "active";
@@ -15,7 +16,7 @@ const CURSES = [
   [2, "Supercharged", "Every naturally spawned creeper becomes charged."],
   [3, "Venomous Fangs", "Spider hits poison players."],
   [4, "Heavy Artillery", "Blazes launch ghast fireballs."],
-  [5, "Well Equipped", "Zombies gain a 50% higher equipment roll."],
+  [5, "Well Equipped", "Zombies have a 50% chance to spawn with two to four armor pieces."],
   [6, "Farmyard Fury", "Cows, pigs, and chickens hunt players."],
   [7, "Triple Tap", "Skeletons fire arrows in bursts of three."],
   [8, "The Big Dead", "One in ten zombies becomes a giant with triple health."],
@@ -60,7 +61,8 @@ const CURSES = [
   [47, "Raider Recovery", "Pillagers regenerate while pursuing players."],
   [48, "Famine", "All players periodically suffer Hunger."],
   [49, "Brittle Bones", "Fall damage is increased by 50%."],
-  [50, "Ender Dread", "The End periodically blinds living players."]
+  [50, "Ender Dread", "The End periodically blinds living players."],
+  ...EXTENDED_CURSES
 ];
 
 const TOTAL_CURSES = CURSES.length;
@@ -86,7 +88,7 @@ const ready = (e, suffix, ticks) => {
 };
 const isNight = () => { const t = world.getTimeOfDay(); return t >= 12500 && t <= 23500; };
 const isPlayer = e => valid(e) && e.typeId === "minecraft:player";
-const isUndead = e => valid(e) && ["zombie", "husk", "drowned", "skeleton", "stray", "wither_skeleton", "giant_zombie", "void_skeleton"].some(x => e.typeId.endsWith(x));
+const isUndead = e => valid(e) && ((safe(() => e.matches({ families: ["undead"] })) ?? false) || ["zombie", "husk", "drowned", "skeleton", "stray", "wither_skeleton", "giant_zombie", "void_skeleton"].some(x => e.typeId.endsWith(x)));
 const hostile = e => valid(e) && (safe(() => e.matches({ families: ["monster"] })) ?? false);
 const nearestPlayer = (entity, max = 24) => safe(() => entity.dimension.getPlayers({ location: entity.location, maxDistance: max, closest: 1 })[0]);
 const dir = (a, b) => {
@@ -179,7 +181,14 @@ function dayCheck() {
   ensureChooser();
 }
 
-function equip(entity, slot, item) { safe(() => entity.getComponent("minecraft:equippable")?.setEquipment(slot, item ? new ItemStack(item, 1) : undefined)); }
+function equip(entity, slot, item) {
+  safe(() => {
+    const eq = entity.getComponent("minecraft:equippable");
+    const names = new Map([[EquipmentSlot.Head,"slot.armor.head"],[EquipmentSlot.Chest,"slot.armor.chest"],[EquipmentSlot.Legs,"slot.armor.legs"],[EquipmentSlot.Feet,"slot.armor.feet"],[EquipmentSlot.Mainhand,"slot.weapon.mainhand"],[EquipmentSlot.Offhand,"slot.weapon.offhand"]]);
+    if (eq) { try { eq.setEquipment(slot, item ? new ItemStack(item, 1) : undefined); return; } catch {} }
+    if (item && names.has(slot)) entity.runCommand(`replaceitem entity @s ${names.get(slot)} 0 ${item} 1`);
+  });
+}
 
 function rollGear(entity) {
   if (!valid(entity)) return;
@@ -187,7 +196,7 @@ function rollGear(entity) {
   let chance = 0;
   if (has(5) && zombie && !entity.hasTag("cursefall:zombie_gear_checked")) {
     entity.addTag("cursefall:zombie_gear_checked");
-    chance += 0.075; // 50% above vanilla's roughly 15% equipment opportunity.
+    chance += 0.50;
   }
   if (has(15) && hostile(entity) && !entity.hasTag("cursefall:armor_checked")) {
     entity.addTag("cursefall:armor_checked");
@@ -199,7 +208,9 @@ function rollGear(entity) {
     [EquipmentSlot.Head, "minecraft:iron_helmet"], [EquipmentSlot.Chest, "minecraft:iron_chestplate"],
     [EquipmentSlot.Legs, "minecraft:iron_leggings"], [EquipmentSlot.Feet, "minecraft:iron_boots"]
   ];
-  for (const [slot, item] of armor) if (Math.random() < 0.65) equip(entity, slot, item);
+  const shuffled = armor.sort(() => Math.random() - 0.5);
+  const pieces = 2 + Math.floor(Math.random() * 3);
+  for (const [slot, item] of shuffled.slice(0, pieces)) equip(entity, slot, item);
   if (zombie && Math.random() < 0.6) equip(entity, EquipmentSlot.Mainhand, "minecraft:iron_sword");
 }
 
@@ -231,6 +242,7 @@ function applyFrostBarrage(entity) {
 function handleSpawn(entity) {
   if (!valid(entity)) return;
   const id = entity.typeId;
+  extended.onSpawn(entity);
   applyNativeCurse(entity);
   if (id === "cursefall:possessed_armor" && !has(14)) return safe(() => entity.remove());
   if (id === "cursefall:void_skeleton" && !has(19)) return safe(() => entity.remove());
@@ -258,12 +270,15 @@ function projectileOwner(ev) {
   return safe(() => ev.damageSource?.damagingProjectile?.getComponent("minecraft:projectile")?.owner) ?? direct;
 }
 
+const extended = createExtendedRuntime({ has, activeCount: () => active.size, valid, safe, isPlayer, hostile, dir, ready, extraDamage });
+
 world.afterEvents.entitySpawn.subscribe(ev => system.run(() => handleSpawn(ev.entity)));
 
 world.afterEvents.entityHitEntity.subscribe(ev => {
   load();
   const a = ev.damagingEntity, v = ev.hitEntity;
   if (!valid(a) || !isPlayer(v)) return;
+  extended.onHit(a, v);
   const id = a.typeId;
   if (has(3) && (id === "minecraft:spider" || id === "minecraft:cave_spider")) safe(() => v.addEffect("poison", 100, { amplifier: 0 }));
   if (has(10) && id === "minecraft:piglin_brute") safe(() => {
@@ -305,6 +320,7 @@ world.afterEvents.entityHitEntity.subscribe(ev => {
 world.afterEvents.entityHurt.subscribe(ev => {
   load();
   const v = ev.hurtEntity, a = projectileOwner(ev);
+  extended.onHurt(ev, v, a);
   if (has(14) && v.typeId === "cursefall:possessed_armor") safe(() => v.dimension.playSound("random.anvil_land", v.location, { volume: 0.65, pitch: 1.8 }));
   if (has(49) && isPlayer(v) && ev.damageSource.cause === EntityDamageCause.fall && ready(v, "brittle_fall", 2)) {
     system.run(() => safe(() => valid(v) && v.applyDamage(ev.damage * 0.50, { cause: EntityDamageCause.magic })));
@@ -330,6 +346,17 @@ world.afterEvents.playerSpawn.subscribe(ev => {
 });
 
 system.afterEvents.scriptEventReceive.subscribe(ev => {
+  if (ev.id === "cursefall:activate") {
+    const id = Math.floor(Number(ev.message));
+    if (id >= 1 && id <= TOTAL_CURSES) {
+      active.add(id); save();
+      tell(`§aDebug activated curse #${id}: ${CURSES[id-1][1]}.`);
+    }
+  }
+  if (ev.id === "cursefall:deactivate") {
+    const id = Math.floor(Number(ev.message));
+    if (active.delete(id)) { save(); tell(`§7Debug deactivated curse #${id}.`); }
+  }
   if (ev.id === "cursefall:status") {
     const names = [...active].sort((a,b) => a-b).map(id => `#${id} ${CURSES[id-1][1]}`).join(", ") || "none";
     if (ev.sourceEntity?.typeId === "minecraft:player") ev.sourceEntity.runCommand(`tellraw @s {"rawtext":[{"text":"§5[Cursefall]§r Active (${active.size}/${TOTAL_CURSES}): ${names}"}]}`);
@@ -349,6 +376,7 @@ function combatTick() {
     for (const e of dim.getEntities()) {
       if (!valid(e)) continue;
       const id = e.typeId, target = nearestPlayer(e, 30);
+      extended.tickEntity(e, target);
       applyNativeCurse(e);
       applyFrostBarrage(e);
       if (has(9) && id === "minecraft:wither_skeleton" && !e.hasTag("cursefall:black_blade")) safe(() => {

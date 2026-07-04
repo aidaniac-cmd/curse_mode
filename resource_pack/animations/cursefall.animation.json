@@ -14,6 +14,23 @@
     "animation.cursefall.humanoid.look": {
       "loop": true,
       "bones": { "head": { "rotation": ["query.target_x_rotation", "query.target_y_rotation", 0] } }
+    },
+    "animation.cursefall.mutant.idle": {
+      "loop": true,
+      "animation_length": 2.0,
+      "bones": {
+        "body": { "rotation": ["math.sin(query.anim_time * 180) * 1.5", 0, 0] },
+        "rightArm": { "rotation": [8, 0, "math.sin(query.anim_time * 180) * 3"] },
+        "leftArm": { "rotation": [8, 0, "-math.sin(query.anim_time * 180) * 3"] }
+      }
+    },
+    "animation.cursefall.mutant.slam": {
+      "animation_length": 0.55,
+      "bones": {
+        "body": { "rotation": { "0.0": [0,0,0], "0.2": [18,0,0], "0.38": [-12,0,0], "0.55": [0,0,0] } },
+        "rightArm": { "rotation": { "0.0": [0,0,0], "0.2": [-155,12,0], "0.38": [55,0,0], "0.55": [0,0,0] } },
+        "leftArm": { "rotation": { "0.0": [0,0,0], "0.2": [-155,-12,0], "0.38": [55,0,0], "0.55": [0,0,0] } }
+      }
     }
   }
 }

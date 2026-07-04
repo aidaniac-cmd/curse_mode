@@ -6,7 +6,7 @@
 | 2 | Charged creepers | New creepers receive Bedrock's charged-creeper event. |
 | 3 | Poison spiders | Spider and cave-spider melee hits add Poison. |
 | 4 | Blaze artillery | Native Blaze ranged AI replaces its small-fireball shooter with ghast fireballs. |
-| 5 | Equipped zombies | Zombies, husks, and drowned gain an additional equipment roll worth 50% of the vanilla baseline opportunity. |
+| 5 | Equipped zombies | Zombies, husks, and drowned have a visible 50% chance to receive two to four iron armor pieces. |
 | 6 | Hostile farm animals | Cows, pigs, and chickens pursue nearby players and deal scripted contact damage. |
 | 7 | Triple-shot skeletons | Native Skeleton ranged AI physically fires three-arrow bursts at 0.18-second intervals. |
 | 8 | Giant zombies | 10% of spawned zombies are replaced by a two-times-scale zombie with 60 health and a UV-correct custom texture. |
@@ -52,6 +52,56 @@
 | 48 | Famine | All players continuously receive Hunger. |
 | 49 | Brittle Bones | Player fall damage receives an additional 50% magic-damage hit. |
 | 50 | Ender Dread | Players in the End are periodically blinded. |
+| 51 | Chicken Nursery | Baby zombies are mounted onto newly spawned chickens. |
+| 52 | Shield Rush | 5% of zombies receive shields, defensive dash windows, impact damage, and a three-second stun. |
+| 53 | Dragon Arsenal | Void Dive telegraphs an eight-block shockwave, Rift Ring collapses twelve physical orbs inward, and Ender Barrage fires nine predictive Rift Orbs. |
+| 54 | Perfect Draw | Skeleton bows receive Power V, Punch II, Flame I, and Unbreaking III. |
+| 55 | Titanic Dead | Giant zombie damage is tripled and movement is increased by 20%. |
+| 56 | Relentless Armor | Possessed Armor doubles its speed and applies armor-bypassing magic follow-up damage. |
+| 57 | Cruel Trials | Enemies detected near Trial Spawners gain Strength, Resistance, and Regeneration. |
+| 58 | Dragon Vitality | A native component group raises Dragon health from 200 to 600. |
+| 59 | Hostile Ascension | Hostiles gain approximately 15% maximum health and 15% attack damage. |
+| 60 | Desert Carapace | Husks and Parched skeletons recover half of incoming nonlethal damage. |
+| 61 | Armored Jockeys | Hostile riders detected beside valid mounts receive two to four iron armor pieces. |
+| 62 | Executioner Axes | Hostile axe hits add 3 damage. |
+| 63 | DEADLY: THE MUTANT | Unlocks the Mutant Sigil and a concept-matched asymmetric boss whose health, damage, speed, resistance, and attack cadence scale with every active curse. |
+| 64 | Cold Fleece | Sheep trigger their native sheared state on spawn. |
+| 65 | Perfect Mechanisms | Crossbows receive Quick Charge III, Multishot I, and Unbreaking III. |
+| 66 | Drowned Arsenal | Drowned main-hand equipment is replaced with a trident. |
+| 67 | Shulker Malaise | A three-block aura continuously applies Weakness and Blindness. |
+| 68 | Endborn Fury | Endermen, endermites, shulkers, and the Dragon deal double damage. |
+| 69 | Loyal Violence | Wolf and golem damage is doubled. |
+| 70 | Chaos Turrets | Native Snow Golem ranged AI attacks every 0.1 seconds using a randomized projectile group. |
+| 71 | Abundant Life | Passive-mob maximum health is doubled through persistent Health Boost. |
+| 72 | Guardian Hearts | Wolves and both golem types receive double health. |
+| 73 | Splitting Edge | Every axe wielder adds 3 damage; it stacks with Executioner Axes. |
+| 74 | Skitterstep | Spider variants receive persistent Speed. |
+| 75 | Certain Critical | Every hostile hit receives a guaranteed 50% critical bonus. |
+| 76 | Bone and Powder | Skeletons and creepers deal proximity contact damage. |
+| 77 | Worldbreaker | Pursuing Wardens remove nearby non-bedrock obstruction blocks. |
+| 78 | Wither Arsenal | Soul Cage closes ten physical lances inward, Skull Rain launches 12–18 overhead lances, and Withering Rush ends in a five-lance fan. |
+| 79 | Wither Vitality | A native component group raises Wither health to 1,800. |
+| 80 | Boss Enrage | Bosses below half health gain Speed, Strength, and doubled special-pattern cadence. |
+| 81 | Permafrost Guardians | Snow golems gain triple health and persistent Fire Resistance, disabling heat damage. |
+| 82 | Illager Supremacy | Illager-family attacks gain 25% damage. |
+| 83 | Nature Bites Back | Passive-mob attacks deal double damage. |
+| 84 | Emerald Rot | Zombie villagers gain Strength and drop one to three emeralds. |
+| 85 | Ram Fleece | Sheep lunge toward nearby players and deal contact damage. |
+| 86 | Black Plate | 65% of wither skeletons receive two to four armor pieces. |
+| 87 | Gilded Legions | Piglin variants receive full golden armor. |
+| 88 | Deep Strength | Hostiles below Y -60 gain double health and double damage. |
+| 89 | Bloodfed Ravagers | Successful Ravager attacks restore 6 health. |
+| 90 | Ghast Salvo | Native Ghast AI fires four-shot barrages with a layered custom sound event. |
+| 91 | Armed Infants | Baby zombies receive a random sword or axe. |
+| 92 | Blood Bats | Bats pursue, lunge, and bite nearby players. |
+| 93 | Mutant Reinforcements | At half health the Mutant summons four fully equipped netherite giants. |
+| 94 | Nothing | Intentionally has no gameplay effect. |
+| 95 | Dense Magma | Magma cubes receive a one-point damage buffer. |
+| 96 | Enderman Gaze | Precise sustained eye contact deals 1 magic damage per second. |
+| 97 | Hardened Silverfish | Silverfish receive a three-point damage buffer. |
+| 98 | Witch Vitality | Witch maximum health is doubled. |
+| 99 | Polar Fury | Polar bear damage is doubled. |
+| 100 | Forged Reflexes | Native Iron Golem melee cooldown is reduced to 0.5 seconds. |
 
 ## Daily-choice state flow
 

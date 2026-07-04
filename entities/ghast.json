@@ -119,6 +119,16 @@
         "minecraft:shooter": {
           "def": "minecraft:dragon_fireball"
         }
+      },
+      "cursefall:ghast_salvo": {
+        "minecraft:behavior.ranged_attack": {
+          "attack_radius": 64,
+          "burst_interval": 0.25,
+          "burst_shots": 4,
+          "charge_charged_trigger": 0.01,
+          "charge_shoot_trigger": 0.01,
+          "priority": 1
+        }
       }
     },
     "events": {
@@ -127,6 +137,9 @@
           { "remove": { "component_groups": ["cursefall:dragon_breath"] } },
           { "add": { "component_groups": ["cursefall:dragon_breath"] } }
         ]
+      },
+      "cursefall:enable_ghast_salvo": {
+        "add": { "component_groups": ["cursefall:ghast_salvo"] }
       }
     }
   }

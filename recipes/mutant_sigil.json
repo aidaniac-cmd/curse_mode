@@ -1,0 +1,15 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": { "identifier": "cursefall:mutant_sigil" },
+    "unlock": { "context": "AlwaysUnlocked" },
+    "tags": ["crafting_table"],
+    "pattern": ["ONO","NSN","ONO"],
+    "key": {
+      "O": { "item": "minecraft:obsidian" },
+      "N": { "item": "minecraft:netherite_ingot" },
+      "S": { "item": "minecraft:nether_star" }
+    },
+    "result": { "item": "cursefall:mutant_sigil", "count": 1 }
+  }
+}
