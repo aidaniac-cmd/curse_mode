@@ -14,14 +14,24 @@ $zip = [IO.Path]::ChangeExtension($Output, ".zip")
 
 try {
   & $python (Join-Path $PSScriptRoot "tools\build_textures.py")
+  if ($LASTEXITCODE -ne 0) { throw "Texture generation failed." }
+  & $python (Join-Path $PSScriptRoot "tools\upgrade_concept_geometry.py")
+  if ($LASTEXITCODE -ne 0) { throw "Concept geometry upgrade failed." }
+  & $python (Join-Path $PSScriptRoot "tools\paint_concept_atlases.py")
+  if ($LASTEXITCODE -ne 0) { throw "Concept atlas painting failed." }
+  & $python (Join-Path $PSScriptRoot "tools\validate_entity_uvs.py")
+  if ($LASTEXITCODE -ne 0) { throw "Entity UV validation failed." }
+  & $python (Join-Path $PSScriptRoot "tools\build_sounds.py")
   & $node --check (Join-Path $PSScriptRoot "scripts\main.js")
   & $node --check (Join-Path $PSScriptRoot "scripts\rings.js")
+  & $node --check (Join-Path $PSScriptRoot "scripts\artifacts.js")
+  & $node --check (Join-Path $PSScriptRoot "scripts\celestial.js")
 
   New-Item -ItemType Directory -Path $behavior, $resources, $bundle | Out-Null
   foreach ($file in @("manifest.json", "pack_icon.png")) {
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot $file) -Destination $behavior
   }
-  foreach ($folder in @("scripts", "entities", "spawn_rules", "items", "recipes", "loot_tables", "functions")) {
+  foreach ($folder in @("scripts", "entities", "spawn_rules", "items", "recipes", "loot_tables", "functions", "blocks")) {
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot $folder) -Destination $behavior -Recurse
   }
   Copy-Item -Path (Join-Path $PSScriptRoot "resource_pack\*") -Destination $resources -Recurse

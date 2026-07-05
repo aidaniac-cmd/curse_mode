@@ -3,7 +3,6 @@
   "minecraft:item": {
     "description": { "identifier": "cursefall:quartz_ring", "menu_category": { "category": "items" } },
     "components": {
-      "cursefall:ring_slot_use": {},
       "minecraft:display_name": { "value": "§fQuartz Ring" },
       "minecraft:icon": { "textures": { "default": "quartz_ring" } },
       "minecraft:max_stack_size": 16,

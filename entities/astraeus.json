@@ -1,0 +1,32 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:entity": {
+    "description": { "identifier": "cursefall:astraeus", "is_spawnable": false, "is_summonable": true, "is_experimental": false },
+    "component_groups": {
+      "cursefall:celestial_shield": { "minecraft:damage_sensor": { "triggers": [{ "cause": "all", "deals_damage": false }] }, "minecraft:knockback_resistance": { "value": 1.0 } },
+      "cursefall:astraeus_active": {
+        "minecraft:movement": { "value": 0.24 },
+        "minecraft:behavior.melee_attack": { "priority": 2, "speed_multiplier": 1.0, "track_target": true, "reach_multiplier": 1.8 },
+        "minecraft:behavior.random_stroll": { "priority": 6 }
+      },
+      "cursefall:astraeus_stationary": { "minecraft:movement": { "value": 0.0 } }
+    },
+    "components": {
+      "minecraft:type_family": { "family": ["mob","monster","boss","celestial","astraeus"] },
+      "minecraft:health": { "value": 800, "max": 800 }, "minecraft:attack": { "damage": 12 },
+      "minecraft:movement.basic": {}, "minecraft:jump.static": { "jump_power": 0.55 },
+      "minecraft:navigation.generic": { "can_walk": true, "can_swim": true, "can_breach": true, "can_path_over_water": true },
+      "minecraft:physics": {}, "minecraft:collision_box": { "width": 1.5, "height": 3.8 }, "minecraft:follow_range": { "value": 64, "max": 64 },
+      "minecraft:knockback_resistance": { "value": 0.9 }, "minecraft:behavior.float": { "priority": 0 }, "minecraft:behavior.hurt_by_target": { "priority": 1 },
+      "minecraft:behavior.nearest_attackable_target": { "priority": 3, "must_see": false, "entity_types": [{ "filters": { "test": "is_family", "subject": "other", "value": "player" }, "max_dist": 64 }] },
+      "minecraft:persistent": {}, "minecraft:nameable": {},
+      "minecraft:boss": { "name": "§9Astraeus, Sovereign of Stars", "hud_range": 80, "should_darken_sky": true },
+      "minecraft:experience_reward": { "on_death": "query.last_hit_by_player ? 500 : 0" }
+    },
+    "events": {
+      "minecraft:entity_spawned": { "add": { "component_groups": ["cursefall:astraeus_active"] } },
+      "cursefall:shield_on": { "sequence": [{ "remove": { "component_groups": ["cursefall:astraeus_active"] } }, { "add": { "component_groups": ["cursefall:celestial_shield", "cursefall:astraeus_stationary"] } }] },
+      "cursefall:shield_off": { "sequence": [{ "remove": { "component_groups": ["cursefall:celestial_shield", "cursefall:astraeus_stationary"] } }, { "add": { "component_groups": ["cursefall:astraeus_active"] } }] }
+    }
+  }
+}

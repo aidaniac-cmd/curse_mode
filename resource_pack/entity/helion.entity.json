@@ -1,0 +1,7 @@
+{
+  "format_version": "1.10.0", "minecraft:client_entity": { "description": {
+    "identifier": "cursefall:helion", "materials": { "default": "zombie" }, "textures": { "default": "textures/entity/helion" }, "geometry": { "default": "geometry.cursefall.helion" },
+    "animations": { "walk":"animation.cursefall.humanoid.walk","look":"animation.cursefall.humanoid.look","idle":"animation.cursefall.celestial.idle","cast":"animation.cursefall.helion.cast","dash":"animation.cursefall.helion.dash","slash":"animation.cursefall.helion.slash" },
+    "scripts": { "animate": ["walk","look","idle"], "scale": "0.82" }, "render_controllers": ["controller.render.default"], "spawn_egg": { "base_color":"#fff1ce","overlay_color":"#ff8b16" }, "enable_attachables": true
+  }}
+}

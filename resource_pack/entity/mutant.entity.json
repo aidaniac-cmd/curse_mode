@@ -12,7 +12,7 @@
         "mutant_idle": "animation.cursefall.mutant.idle",
         "mutant_slam": "animation.cursefall.mutant.slam"
       },
-      "scripts": { "animate": ["walk","look","mutant_idle"], "scale": "1.0" },
+      "scripts": { "animate": ["walk","look","mutant_idle"], "scale": "1.12" },
       "render_controllers": ["controller.render.default"],
       "spawn_egg": { "base_color": "#170b0b", "overlay_color": "#e12f2f" },
       "enable_attachables": true

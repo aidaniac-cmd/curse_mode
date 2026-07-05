@@ -3,7 +3,6 @@
   "minecraft:item": {
     "description": { "identifier": "cursefall:dragon_breath_ring", "menu_category": { "category": "items" } },
     "components": {
-      "cursefall:ring_slot_use": {},
       "minecraft:display_name": { "value": "§dDragon Breath Ring" },
       "minecraft:icon": { "textures": { "default": "dragon_breath_ring" } },
       "minecraft:max_stack_size": 16,

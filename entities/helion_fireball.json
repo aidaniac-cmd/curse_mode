@@ -1,0 +1,10 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:entity": { "description": { "identifier": "cursefall:helion_fireball", "is_spawnable": false, "is_summonable": true }, "components": {
+    "minecraft:collision_box": { "width": 0.35, "height": 0.35 }, "minecraft:dimension_bound": {}, "minecraft:physics": {},
+    "minecraft:projectile": { "anchor": 2, "gravity": 0, "inertia": 1, "liquid_inertia": 0.8, "power": 1.25, "uncertainty_base": 0, "uncertainty_multiplier": 0,
+      "on_hit": { "impact_damage": { "damage": 11, "knockback": true, "semi_random_diff_damage": false }, "ignite": { "fire_affected_by_griefing": false }, "remove_on_hit": {} } },
+    "minecraft:pushable": { "is_pushable": false, "is_pushable_by_piston": false },
+    "minecraft:timer": { "looping": false, "time": 8, "time_down_event": { "event": "cursefall:remove" } }
+  }, "events": { "cursefall:remove": { "remove": {} } } }
+}

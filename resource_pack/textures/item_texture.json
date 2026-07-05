@@ -32,6 +32,9 @@
     "dragon_breath_ring": { "textures": "textures/items/dragon_breath_ring" },
     "end_ring": { "textures": "textures/items/end_ring" },
     "mutant_core": { "textures": "textures/items/mutant_core" },
-    "infinity_ring": { "textures": "textures/items/infinity_ring" }
+    "infinity_ring": { "textures": "textures/items/infinity_ring" },
+    "void_shard": { "textures": "textures/items/void_shard" },
+    "armor_polish": { "textures": "textures/items/armor_polish" },
+    "celestial_sigil": { "textures": "textures/items/celestial_sigil" }
   }
 }

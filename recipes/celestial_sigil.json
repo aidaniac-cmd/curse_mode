@@ -1,0 +1,15 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": { "identifier": "cursefall:celestial_sigil_recipe" },
+    "unlock": { "context": "AlwaysUnlocked" },
+    "tags": ["crafting_table"],
+    "pattern": [" G "," C "," E "],
+    "key": {
+      "G": { "item": "minecraft:glowstone" },
+      "C": { "item": "cursefall:mutant_core" },
+      "E": { "item": "minecraft:end_stone" }
+    },
+    "result": { "item": "cursefall:celestial_sigil", "count": 1 }
+  }
+}

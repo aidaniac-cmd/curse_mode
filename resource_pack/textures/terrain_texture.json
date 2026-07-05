@@ -1,0 +1,9 @@
+{
+  "resource_pack_name": "Cursefall",
+  "texture_name": "atlas.terrain",
+  "texture_data": {
+    "max_enchanting_table_side": { "textures": "textures/blocks/max_enchanting_table_side" },
+    "max_enchanting_table_top": { "textures": "textures/blocks/max_enchanting_table_top" },
+    "max_enchanting_table_bottom": { "textures": "textures/blocks/max_enchanting_table_bottom" }
+  }
+}

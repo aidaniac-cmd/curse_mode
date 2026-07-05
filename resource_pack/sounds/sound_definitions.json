@@ -7,6 +7,13 @@
         { "name": "sounds/mob/ghast/fireball", "volume": 1.0, "pitch": 0.72 },
         { "name": "sounds/mob/ghast/scream", "volume": 0.45, "pitch": 1.2 }
       ]
-    }
+    },
+    "cursefall.celestial_laser": { "category": "hostile", "sounds": [{ "name": "sounds/cursefall/celestial_laser", "volume": 1.0 }] },
+    "cursefall.astraeus_charge": { "category": "hostile", "sounds": [{ "name": "sounds/cursefall/astraeus_charge", "volume": 1.0 }] },
+    "cursefall.celestial_impact": { "category": "hostile", "sounds": [{ "name": "sounds/cursefall/celestial_impact", "volume": 1.0 }] },
+    "cursefall.planet_fall": { "category": "hostile", "sounds": [{ "name": "sounds/cursefall/planet_fall", "volume": 1.0 }] },
+    "cursefall.astraeus_convergence": { "category": "hostile", "sounds": [{ "name": "sounds/cursefall/astraeus_convergence", "volume": 1.0 }] },
+    "cursefall.shield_break": { "category": "hostile", "sounds": [{ "name": "sounds/cursefall/shield_break", "volume": 1.0 }] },
+    "cursefall.helion_dash": { "category": "hostile", "sounds": [{ "name": "sounds/cursefall/helion_dash", "volume": 1.0 }] }
   }
 }

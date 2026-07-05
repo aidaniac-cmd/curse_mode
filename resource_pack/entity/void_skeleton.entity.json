@@ -5,7 +5,7 @@
       "identifier": "cursefall:void_skeleton",
       "materials": { "default": "skeleton" },
       "textures": { "default": "textures/entity/void_skeleton" },
-      "geometry": { "default": "geometry.skeleton.v1.8" },
+      "geometry": { "default": "geometry.cursefall.void_skeleton" },
       "animations": {
         "walk": "animation.cursefall.humanoid.walk",
         "look": "animation.cursefall.humanoid.look",

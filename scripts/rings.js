@@ -206,15 +206,8 @@ function handleRingUse(player, id) {
 }
 
 export function installRingSystem() {
-  // Native custom-item callback is the primary path; itemUse remains as a compatibility fallback.
-  safe(() => system.beforeEvents.startup?.subscribe(event => {
-    event.itemComponentRegistry.registerCustomComponent("cursefall:ring_slot_use", {
-      onUse(useEvent) {
-        handleRingUse(useEvent.source, useEvent.itemStack?.typeId);
-      }
-    });
-  }));
-
+  // Item use is supported directly; registering an additional custom item
+  // component makes current Bedrock builds report it as unused.
   world.afterEvents.itemUse.subscribe(event => {
     handleRingUse(event.source, event.itemStack?.typeId);
   });

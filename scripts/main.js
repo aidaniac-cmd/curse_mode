@@ -1,9 +1,11 @@
 import {
-  world, system, ItemStack, EquipmentSlot, EntityDamageCause
+  world, system, ItemStack, EquipmentSlot, EnchantmentTypes, EntityDamageCause
 } from "@minecraft/server";
 import { ActionFormData, FormCancelationReason } from "@minecraft/server-ui";
 import { EXTENDED_CURSES, createExtendedRuntime } from "./extended.js";
 import { installRingSystem } from "./rings.js";
+import { installArtifactSystem } from "./artifacts.js";
+import { installCelestialSystem } from "./celestial.js";
 
 const P = "cursefall:";
 const ACTIVE = P + "active";
@@ -11,6 +13,7 @@ const OFFER = P + "offer";
 const CHOOSER = P + "chooser";
 const LAST_DAY = P + "last_day";
 const HURT_MARK = P + "vulnerable_until";
+const MUTANT_AWAKENED = P + "mutant_awakened";
 
 const CURSES = [
   [1, "Rocket Raiders", "Pillagers fire explosive fireworks at nearby players."],
@@ -73,9 +76,12 @@ let offer = [];
 let chooserName = "";
 let formOpen = false;
 let initialized = false;
+let mutantAwakened = false;
 const cooldown = new Map();
 
 installRingSystem();
+installArtifactSystem();
+installCelestialSystem();
 
 const now = () => system.currentTick;
 const has = id => active.has(id);
@@ -115,6 +121,7 @@ function load() {
   safe(() => active = new Set(JSON.parse(String(world.getDynamicProperty(ACTIVE) ?? "[]"))));
   safe(() => offer = JSON.parse(String(world.getDynamicProperty(OFFER) ?? "[]")));
   chooserName = String(world.getDynamicProperty(CHOOSER) ?? "");
+  mutantAwakened = Boolean(world.getDynamicProperty(MUTANT_AWAKENED));
   if (has(25)) safe(() => world.getDimension("overworld").runCommand("gamerule naturalregeneration false"));
 }
 
@@ -220,6 +227,43 @@ function rollGear(entity) {
   if (zombie && Math.random() < 0.6) equip(entity, EquipmentSlot.Mainhand, "minecraft:iron_sword");
 }
 
+function enchantAwakenedItem(item) {
+  if (!item || Math.random() >= 0.50) return item;
+  const enchantable = item.getComponent("minecraft:enchantable");
+  if (!enchantable) return item;
+  const id = item.typeId;
+  const specs = id.includes("bow") && !id.includes("crossbow") ? [["power",5],["punch",2],["unbreaking",3]]
+    : id.includes("crossbow") ? [["quick_charge",3],["multishot",1],["unbreaking",3]]
+    : ["sword","axe","trident"].some(type => id.includes(type)) ? [["sharpness",5],["unbreaking",3]]
+    : [["protection",4],["unbreaking",3],["thorns",3]];
+  for (const [name, level] of specs) safe(() => {
+    const type = EnchantmentTypes.get(`minecraft:${name}`);
+    if (type && enchantable.canAddEnchantment({ type, level: Math.min(level, type.maxLevel) })) enchantable.addEnchantment({ type, level: Math.min(level, type.maxLevel) });
+  });
+  return item;
+}
+
+function applyAwakenedGear(entity) {
+  if (!mutantAwakened || !hostile(entity) || entity.hasTag("cursefall:awakened_gear")) return;
+  entity.addTag("cursefall:awakened_gear");
+  const eq = safe(() => entity.getComponent("minecraft:equippable"));
+  if (!eq) return;
+  const material = ["iron","golden","diamond"][Math.floor(Math.random() * 3)];
+  const names = new Map([
+    [EquipmentSlot.Head, `${material}_helmet`], [EquipmentSlot.Chest, `${material}_chestplate`],
+    [EquipmentSlot.Legs, `${material}_leggings`], [EquipmentSlot.Feet, `${material}_boots`]
+  ]);
+  for (const [slot, name] of names) safe(() => {
+    let item = eq.getEquipment(slot) || new ItemStack(`minecraft:${name}`, 1);
+    item = enchantAwakenedItem(item);
+    eq.setEquipment(slot, item);
+  });
+  safe(() => {
+    const weapon = eq.getEquipment(EquipmentSlot.Mainhand);
+    if (weapon) eq.setEquipment(EquipmentSlot.Mainhand, enchantAwakenedItem(weapon));
+  });
+}
+
 const NATIVE_CURSES = new Map([
   ["minecraft:pillager", [1, "cursefall:enable_rocket_raider", "cursefall:rocket_raider"]],
   ["minecraft:blaze", [4, "cursefall:enable_heavy_artillery", "cursefall:heavy_artillery"]],
@@ -252,6 +296,7 @@ function handleSpawn(entity) {
   applyNativeCurse(entity);
   if (id === "cursefall:possessed_armor" && !has(14)) return safe(() => entity.remove());
   if (id === "cursefall:void_skeleton" && !has(19)) return safe(() => entity.remove());
+  applyAwakenedGear(entity);
   if (id === "cursefall:giant_zombie") return;
   if (has(2) && id === "minecraft:creeper") safe(() => entity.triggerEvent("minecraft:become_charged"));
   if (has(8) && id === "minecraft:zombie" && !entity.hasTag("cursefall:no_giant") && Math.random() < 0.10) safe(() => {
@@ -328,6 +373,9 @@ world.afterEvents.entityHurt.subscribe(ev => {
   load();
   const v = ev.hurtEntity, a = projectileOwner(ev);
   extended.onHurt(ev, v, a);
+  if (mutantAwakened && valid(a) && !isPlayer(a) && ev.damageSource.cause === EntityDamageCause.entityAttack && safe(() => v.dimension.id === "minecraft:overworld") && ready(v, "awakened_contact", 2)) {
+    extraDamage(v, ev.damage, a);
+  }
   if (has(14) && v.typeId === "cursefall:possessed_armor") safe(() => v.dimension.playSound("random.anvil_land", v.location, { volume: 0.65, pitch: 1.8 }));
   if (has(49) && isPlayer(v) && ev.damageSource.cause === EntityDamageCause.fall && ready(v, "brittle_fall", 2)) {
     system.run(() => safe(() => valid(v) && v.applyDamage(ev.damage * 0.50, { cause: EntityDamageCause.magic })));
@@ -346,6 +394,21 @@ world.afterEvents.entityHurt.subscribe(ev => {
   if (has(14) && ev.damageSource.cause === EntityDamageCause.entityAttack && Number(v.getDynamicProperty(HURT_MARK) || 0) > now()) bonus += Math.max(0.5, ev.damage * 0.20);
   if (has(24) && isNight() && isUndead(a)) bonus += 1;
   if (bonus > 0 && ready(v, "combined_bonus", 2)) extraDamage(v, bonus, a);
+});
+
+world.afterEvents.entityDie.subscribe(ev => {
+  load();
+  if (ev.deadEntity.typeId !== "cursefall:mutant" || mutantAwakened) return;
+  mutantAwakened = true;
+  world.setDynamicProperty(MUTANT_AWAKENED, true);
+  tell("§l§4The Mutant's defeat has awakened the Overworld!§r");
+  tell("§6Permanent world changes now active:§r");
+  tell("§c• All monsters now have a 100% armor roll.§r");
+  tell("§c• Non-player entities deal double contact damage in the Overworld.§r");
+  tell("§d• Every armor piece and equipped weapon has a 50% enchantment chance.§r");
+  system.run(() => {
+    for (const dimension of ["overworld","nether","the_end"]) for (const entity of world.getDimension(dimension).getEntities()) applyAwakenedGear(entity);
+  });
 });
 
 world.afterEvents.playerSpawn.subscribe(ev => {
