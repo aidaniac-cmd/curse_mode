@@ -1,0 +1,94 @@
+{
+  "pairs": [
+    {
+      "model": "resource_pack\\models\\entity\\celestial_boss.geo.json",
+      "texture": "resource_pack\\textures\\entity\\astraeus.png",
+      "cubes": 79,
+      "islands": 474,
+      "painted_pixels": 191754
+    },
+    {
+      "model": "resource_pack\\models\\entity\\celestial_boss.geo.json",
+      "texture": "resource_pack\\textures\\entity\\helion.png",
+      "cubes": 44,
+      "islands": 264,
+      "painted_pixels": 133788
+    },
+    {
+      "model": "resource_pack\\models\\entity\\celestial_boss.geo.json",
+      "texture": "resource_pack\\textures\\entity\\lunaris.png",
+      "cubes": 46,
+      "islands": 276,
+      "painted_pixels": 111816
+    },
+    {
+      "model": "resource_pack\\models\\entity\\mutant.geo.json",
+      "texture": "resource_pack\\textures\\entity\\mutant.png",
+      "cubes": 56,
+      "islands": 336,
+      "painted_pixels": 89184
+    },
+    {
+      "model": "resource_pack\\models\\entity\\pillager_commando.geo.json",
+      "texture": "resource_pack\\textures\\entity\\pillagers\\pillager_commando.png",
+      "cubes": 19,
+      "islands": 114,
+      "painted_pixels": 1289
+    },
+    {
+      "model": "resource_pack\\models\\entity\\pillager_healer.geo.json",
+      "texture": "resource_pack\\textures\\entity\\pillagers\\pillager_healer.png",
+      "cubes": 18,
+      "islands": 108,
+      "painted_pixels": 1193
+    },
+    {
+      "model": "resource_pack\\models\\entity\\pillager_hulkguard.geo.json",
+      "texture": "resource_pack\\textures\\entity\\pillagers\\pillager_hulkguard.png",
+      "cubes": 17,
+      "islands": 102,
+      "painted_pixels": 2065
+    },
+    {
+      "model": "resource_pack\\models\\entity\\pillager_king.geo.json",
+      "texture": "resource_pack\\textures\\entity\\pillagers\\pillager_king.png",
+      "cubes": 24,
+      "islands": 144,
+      "painted_pixels": 1763
+    },
+    {
+      "model": "resource_pack\\models\\entity\\pillager_xbowman.geo.json",
+      "texture": "resource_pack\\textures\\entity\\pillagers\\pillager_xbowman.png",
+      "cubes": 17,
+      "islands": 102,
+      "painted_pixels": 1179
+    },
+    {
+      "model": "resource_pack\\models\\entity\\possessed_armor.geo.json",
+      "texture": "resource_pack\\textures\\entity\\possessed_armor.png",
+      "cubes": 55,
+      "islands": 330,
+      "painted_pixels": 61516
+    },
+    {
+      "model": "resource_pack\\models\\entity\\void_skeleton.geo.json",
+      "texture": "resource_pack\\textures\\entity\\void_skeleton.png",
+      "cubes": 60,
+      "islands": 360,
+      "painted_pixels": 36080
+    }
+  ],
+  "unpaired_models": [
+    "resource_pack\\models\\entity\\held_weapons.geo.json"
+  ],
+  "errors": [
+    {
+      "file": "resource_pack\\models\\entity\\celestial_boss.geo.json",
+      "error": "root cube is missing per-face UV data"
+    },
+    {
+      "file": "resource_pack\\models\\entity\\celestial_projectiles.geo.json",
+      "error": "root cube is missing per-face UV data"
+    }
+  ]
+}

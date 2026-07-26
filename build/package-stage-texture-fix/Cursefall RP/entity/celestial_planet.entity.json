@@ -1,0 +1,3 @@
+{
+  "format_version": "1.10.0", "minecraft:client_entity": { "description": { "identifier":"cursefall:celestial_planet","materials":{"default":"zombie"},"textures":{"default":"textures/entity/celestial_planet"},"geometry":{"default":"geometry.cursefall.celestial_planet"},"scripts":{"scale":"1.8"},"render_controllers":["controller.render.default"] } }
+}

@@ -1,0 +1,21 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": { "identifier": "cursefall:nether_ring_recipe" },
+    "unlock": { "context": "AlwaysUnlocked" },
+    "tags": ["crafting_table"],
+    "pattern": ["MBQ", "ONS", "GAT"],
+    "key": {
+      "M": { "item": "cursefall:magma_ring" },
+      "B": { "item": "cursefall:blaze_ring" },
+      "Q": { "item": "cursefall:quartz_ring" },
+      "O": { "item": "cursefall:obsidian_ring" },
+      "N": { "item": "minecraft:nether_star" },
+      "S": { "item": "cursefall:soul_ring" },
+      "G": { "item": "cursefall:ghast_ring" },
+      "A": { "item": "cursefall:basalt_ring" },
+      "T": { "item": "cursefall:netherite_ring" }
+    },
+    "result": { "item": "cursefall:nether_ring", "count": 1 }
+  }
+}

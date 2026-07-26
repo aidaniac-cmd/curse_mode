@@ -1,0 +1,16 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:item": {
+    "description": { "identifier": "cursefall:fallen_beholder_sigil", "menu_category": { "category": "items" } },
+    "components": {
+      "minecraft:display_name": { "value": "§l§4Sigil of the Fallen Beholder§r" },
+      "minecraft:icon": { "textures": { "default": "fallen_beholder_sigil" } },
+      "minecraft:max_stack_size": 1,
+      "minecraft:glint": true,
+      "minecraft:interact_button": "Raise the Final Arena",
+      "minecraft:use_modifiers": { "use_duration": 0.2, "movement_modifier": 0.5 },
+      "minecraft:cooldown": { "category": "fallen_beholder_sigil", "duration": 5.0, "type": "use" },
+      "minecraft:hover_text_color": "dark_red"
+    }
+  }
+}

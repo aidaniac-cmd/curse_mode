@@ -1,0 +1,20 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:block": {
+    "description": { "identifier": "cursefall:max_enchanting_table", "menu_category": { "category": "construction" } },
+    "components": {
+      "minecraft:display_name": "§5Max Enchanting Table",
+      "minecraft:destructible_by_mining": { "seconds_to_destroy": 5 },
+      "minecraft:destructible_by_explosion": { "explosion_resistance": 1200 },
+      "minecraft:geometry": "minecraft:geometry.full_block",
+      "minecraft:material_instances": {
+        "*": { "texture": "max_enchanting_table_side", "render_method": "opaque" },
+        "up": { "texture": "max_enchanting_table_top", "render_method": "opaque" },
+        "down": { "texture": "max_enchanting_table_bottom", "render_method": "opaque" }
+      },
+      "minecraft:map_color": "#24133a",
+      "minecraft:light_emission": 7
+      ,"minecraft:loot": "loot_tables/blocks/max_enchanting_table.json"
+    }
+  }
+}

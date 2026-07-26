@@ -1,0 +1,14 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:item": {
+    "description": { "identifier": "cursefall:hardened_shell", "menu_category": { "category": "items" } },
+    "components": {
+      "minecraft:display_name": { "value": "§8Hardened Shell" },
+      "minecraft:icon": { "textures": { "default": "hardened_shell" } },
+      "minecraft:max_stack_size": 16,
+      "minecraft:interact_button": "Equip Accessory",
+      "minecraft:use_modifiers": { "use_duration": 0.05, "movement_modifier": 1.0 },
+      "minecraft:hover_text_color": "dark_gray"
+    }
+  }
+}

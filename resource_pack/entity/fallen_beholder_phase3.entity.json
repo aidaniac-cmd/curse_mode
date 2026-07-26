@@ -1,0 +1,22 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "cursefall:fallen_beholder_phase3",
+      "materials": { "default": "zombie" },
+      "textures": { "default": "textures/entity/fallen_beholder_phase3" },
+      "geometry": { "default": "geometry.cursefall.fallen_beholder_phase3" },
+      "animations": {
+        "idle": "animation.cursefall.fallen.phase3.idle",
+        "arm_slam": "animation.cursefall.fallen.phase3.arm_slam",
+        "eye_laser": "animation.cursefall.fallen.phase3.eye_laser",
+        "summon": "animation.cursefall.fallen.phase3.summon",
+        "planet_rain": "animation.cursefall.fallen.phase3.planet_rain",
+        "projectile_storm": "animation.cursefall.fallen.phase3.projectile_storm"
+      },
+      "scripts": { "animate": ["idle"] },
+      "render_controllers": ["controller.render.default"],
+      "spawn_egg": { "base_color": "#151319", "overlay_color": "#f02232" }
+    }
+  }
+}

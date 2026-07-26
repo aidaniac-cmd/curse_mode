@@ -1,0 +1,148 @@
+{
+  "format_version": "1.10.0",
+  "animations": {
+    "animation.cursefall.fallen.phase1.idle": {
+      "loop": true,
+      "bones": {
+        "body": { "position": [0, "math.sin(q.life_time * 38.0) * 0.05", 0] },
+        "head": { "rotation": ["math.sin(q.life_time * 23.0) * 1.2", "math.sin(q.life_time * 17.0) * 2.0", 0] },
+        "black_blade": { "position": [0, "math.sin(q.life_time * 31.0) * 0.05", 0] }
+      }
+    },
+    "animation.cursefall.fallen.phase1.walk": {
+      "loop": true,
+      "bones": {
+        "body": { "rotation": [6, "math.sin(q.modified_distance_moved * 28.0) * 2.0", 0] },
+        "rightLeg": { "rotation": ["math.cos(q.modified_distance_moved * 42.0) * 38.0", 0, 0] },
+        "leftLeg": { "rotation": ["-math.cos(q.modified_distance_moved * 42.0) * 38.0", 0, 0] },
+        "rightArm": { "rotation": ["-30 - math.cos(q.modified_distance_moved * 42.0) * 12.0", 0, 8] },
+        "leftArm": { "rotation": ["math.cos(q.modified_distance_moved * 42.0) * 32.0", 0, -5] }
+      }
+    },
+    "animation.cursefall.fallen.phase1.daggers": {
+      "animation_length": 0.65,
+      "bones": {
+        "body": { "rotation": { "0.0": [0, 0, 0], "0.2": [-10, 22, 0], "0.38": [8, -18, 0], "0.65": [0, 0, 0] } },
+        "leftArm": { "rotation": { "0.0": [0, 0, 0], "0.2": [-105, 18, -18], "0.38": [-25, -25, -5], "0.65": [0, 0, 0] } }
+      }
+    },
+    "animation.cursefall.fallen.phase1.dash": {
+      "animation_length": 0.8,
+      "bones": {
+        "body": { "rotation": { "0.0": [0, 0, 0], "0.2": [22, 0, 0], "0.62": [-14, 0, 0], "0.8": [0, 0, 0] } },
+        "rightArm": { "rotation": { "0.0": [-25, 0, 8], "0.2": [-118, 0, 0], "0.62": [-92, 0, 0], "0.8": [-25, 0, 8] } },
+        "leftArm": { "rotation": { "0.0": [0, 0, 0], "0.2": [42, 0, -24], "0.8": [0, 0, 0] } }
+      }
+    },
+    "animation.cursefall.fallen.phase1.jump_slam": {
+      "animation_length": 1.35,
+      "bones": {
+        "body": { "position": { "0.0": [0, 0, 0], "0.35": [0, -1.4, 0], "0.7": [0, 2.0, 0], "1.1": [0, -1.8, 0], "1.35": [0, 0, 0] }, "rotation": { "0.35": [16, 0, 0], "0.7": [-18, 0, 0], "1.1": [28, 0, 0] } },
+        "rightArm": { "rotation": { "0.0": [-25, 0, 8], "0.35": [-155, 0, 10], "0.7": [-175, 0, 0], "1.1": [-42, 0, 22], "1.35": [-25, 0, 8] } },
+        "rightLeg": { "rotation": { "0.35": [28, 0, 8], "0.7": [-22, 0, 0], "1.35": [0, 0, 0] } },
+        "leftLeg": { "rotation": { "0.35": [28, 0, -8], "0.7": [-22, 0, 0], "1.35": [0, 0, 0] } }
+      }
+    },
+    "animation.cursefall.fallen.phase2.idle": {
+      "loop": true,
+      "bones": {
+        "body": { "position": [0, "math.sin(q.life_time * 25.0) * 0.16", 0], "rotation": [0, "math.sin(q.life_time * 13.0) * 1.0", 0] },
+        "rightArm": { "rotation": ["-5 + math.sin(q.life_time * 19.0) * 1.4", 0, 10] },
+        "leftArm": { "rotation": ["-5 - math.sin(q.life_time * 19.0) * 1.4", 0, -10] }
+      }
+    },
+    "animation.cursefall.fallen.phase2.walk": {
+      "loop": true,
+      "bones": {
+        "body": { "position": [0, "math.abs(math.cos(q.modified_distance_moved * 24.0)) * 0.4", 0], "rotation": [5, "math.sin(q.modified_distance_moved * 12.0) * 2.5", 0] },
+        "rightLeg": { "rotation": ["math.cos(q.modified_distance_moved * 24.0) * 25.0", 0, 0] },
+        "leftLeg": { "rotation": ["-math.cos(q.modified_distance_moved * 24.0) * 25.0", 0, 0] },
+        "rightArm": { "rotation": ["-math.cos(q.modified_distance_moved * 24.0) * 9.0", 0, 12] },
+        "leftArm": { "rotation": ["math.cos(q.modified_distance_moved * 24.0) * 9.0", 0, -12] }
+      }
+    },
+    "animation.cursefall.fallen.phase2.dragon_cast": {
+      "animation_length": 1.0,
+      "bones": {
+        "body": { "rotation": { "0.0": [0, 0, 0], "0.4": [-18, 0, 0], "0.7": [12, 0, 0], "1.0": [0, 0, 0] } },
+        "rightArm": { "rotation": { "0.0": [0, 0, 10], "0.4": [-95, 0, 35], "0.75": [-25, 0, 10], "1.0": [0, 0, 10] } },
+        "leftArm": { "rotation": { "0.0": [0, 0, -10], "0.4": [-95, 0, -35], "0.75": [-25, 0, -10], "1.0": [0, 0, -10] } }
+      }
+    },
+    "animation.cursefall.fallen.phase2.core_beam": {
+      "loop": true,
+      "bones": {
+        "body": { "position": [0, "math.sin(q.anim_time * 90.0) * 0.22", 0], "rotation": ["-8 + math.sin(q.anim_time * 40.0) * 1.5", 0, 0] },
+        "rightArm": { "rotation": [-35, 0, 58] },
+        "leftArm": { "rotation": [-35, 0, -58] },
+        "back_spines": { "position": [0, "math.sin(q.anim_time * 120.0) * 0.3", 0] }
+      }
+    },
+    "animation.cursefall.fallen.phase2.slam": {
+      "animation_length": 1.35,
+      "bones": {
+        "body": { "position": { "0.0": [0, 0, 0], "0.7": [0, -2.5, 0], "1.0": [0, 1, 0], "1.35": [0, 0, 0] }, "rotation": { "0.7": [18, 0, 0], "1.0": [-12, 0, 0] } },
+        "rightArm": { "rotation": { "0.0": [0, 0, 10], "0.7": [-165, 0, 24], "1.0": [-55, 0, 35], "1.35": [0, 0, 10] } },
+        "leftArm": { "rotation": { "0.0": [0, 0, -10], "0.7": [-165, 0, -24], "1.0": [-55, 0, -35], "1.35": [0, 0, -10] } }
+      }
+    },
+    "animation.cursefall.fallen.phase2.block_throw": {
+      "animation_length": 1.9,
+      "bones": {
+        "body": { "rotation": { "0.0": [0, 0, 0], "0.5": [26, -18, 0], "1.25": [-16, 22, 0], "1.9": [0, 0, 0] } },
+        "rightArm": { "rotation": { "0.0": [0, 0, 10], "0.45": [45, -15, 25], "0.85": [-175, 0, 15], "1.25": [-68, 0, -12], "1.9": [0, 0, 10] } },
+        "leftArm": { "rotation": { "0.0": [0, 0, -10], "0.85": [-150, 0, -20], "1.25": [-62, 0, 12], "1.9": [0, 0, -10] } }
+      }
+    },
+    "animation.cursefall.fallen.phase3.idle": {
+      "loop": true,
+      "bones": {
+        "body": { "position": [0, "math.sin(q.life_time * 18.0) * 0.18", 0] },
+        "head": { "rotation": ["math.sin(q.life_time * 17.0) * 1.4", "math.sin(q.life_time * 11.0) * 3.0", 0] },
+        "rightArm": { "rotation": ["math.sin(q.life_time * 15.0) * 1.5", 0, 5] },
+        "leftArm": { "rotation": ["-math.sin(q.life_time * 15.0) * 1.5", 0, -5] }
+      }
+    },
+    "animation.cursefall.fallen.phase3.arm_slam": {
+      "animation_length": 1.9,
+      "bones": {
+        "rightArm": { "rotation": { "0.0": [0, 0, 5], "0.75": [-165, 18, 22], "1.25": [-35, -24, 62], "1.55": [38, 0, 30], "1.9": [0, 0, 5] }, "position": { "1.25": [8, 6, -8], "1.55": [18, -8, -12], "1.9": [0, 0, 0] } },
+        "body": { "rotation": { "0.75": [-12, 18, 0], "1.55": [18, -15, 0], "1.9": [0, 0, 0] } }
+      }
+    },
+    "animation.cursefall.fallen.phase3.eye_laser": {
+      "loop": true,
+      "bones": {
+        "head": { "rotation": ["math.sin(q.anim_time * 35.0) * 3.0", "math.sin(q.anim_time * 21.0) * 5.0", 0] },
+        "body": { "rotation": [0, "math.sin(q.anim_time * 18.0) * 2.0", 0] }
+      }
+    },
+    "animation.cursefall.fallen.phase3.summon": {
+      "animation_length": 2.0,
+      "bones": {
+        "rightArm": { "rotation": { "0.0": [0, 0, 5], "0.8": [-145, 0, 48], "1.6": [-120, 0, 35], "2.0": [0, 0, 5] } },
+        "leftArm": { "rotation": { "0.0": [0, 0, -5], "0.8": [-145, 0, -48], "1.6": [-120, 0, -35], "2.0": [0, 0, -5] } }
+      }
+    },
+    "animation.cursefall.fallen.phase3.planet_rain": {
+      "animation_length": 1.4,
+      "bones": {
+        "head": { "rotation": { "0.0": [0, 0, 0], "0.7": [-28, 0, 0], "1.4": [0, 0, 0] } },
+        "rightArm": { "rotation": { "0.0": [0, 0, 5], "0.7": [-130, 0, 58], "1.4": [0, 0, 5] } },
+        "leftArm": { "rotation": { "0.0": [0, 0, -5], "0.7": [-130, 0, -58], "1.4": [0, 0, -5] } }
+      }
+    },
+    "animation.cursefall.fallen.phase3.projectile_storm": {
+      "loop": true,
+      "bones": {
+        "rightArm": { "rotation": ["-65 + math.sin(q.anim_time * 120.0) * 35.0", 0, 38] },
+        "leftArm": { "rotation": ["-65 - math.sin(q.anim_time * 120.0) * 35.0", 0, -38] },
+        "body": { "rotation": [0, "math.sin(q.anim_time * 95.0) * 10.0", 0] }
+      }
+    },
+    "animation.cursefall.fallen.projectile.spin": {
+      "loop": true,
+      "bones": { "root": { "rotation": ["q.life_time * 300.0", "q.life_time * 220.0", "q.life_time * 170.0"] } }
+    }
+  }
+}

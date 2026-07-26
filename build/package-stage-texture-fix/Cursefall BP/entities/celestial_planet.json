@@ -1,0 +1,8 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:entity": { "description": { "identifier": "cursefall:celestial_planet", "is_spawnable": false, "is_summonable": true }, "components": {
+    "minecraft:type_family": { "family": ["celestial_projectile"] }, "minecraft:collision_box": { "width": 2.8, "height": 2.8 }, "minecraft:physics": { "has_gravity": false, "has_collision": false },
+    "minecraft:damage_sensor": { "triggers": [{ "cause": "all", "deals_damage": false }] }, "minecraft:pushable": { "is_pushable": false, "is_pushable_by_piston": false },
+    "minecraft:timer": { "looping": false, "time": 8, "time_down_event": { "event": "cursefall:remove" } }
+  }, "events": { "cursefall:remove": { "remove": {} } }}
+}

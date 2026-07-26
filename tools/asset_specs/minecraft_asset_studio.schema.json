@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cursefall.local/schemas/minecraft-asset-studio.json",
+  "title": "Minecraft Asset Studio mob specification",
+  "type": "object",
+  "required": ["name", "texture_size", "materials", "geometry"],
+  "additionalProperties": false,
+  "properties": {
+    "name": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+    "texture_size": {
+      "type": "array", "prefixItems": [
+        {"type": "integer", "minimum": 1, "maximum": 64},
+        {"type": "integer", "minimum": 1, "maximum": 64}
+      ], "minItems": 2, "maxItems": 2
+    },
+    "padding": {"type": "integer", "minimum": 0, "maximum": 4},
+    "uv_mode": {"enum": ["box", "per_face"]},
+    "pixels_per_model_unit": {"type": "number", "exclusiveMinimum": 0, "maximum": 4},
+    "reference_texture": {"type": "string"},
+    "materials": {
+      "type": "object", "minProperties": 1,
+      "additionalProperties": {"$ref": "#/$defs/material"}
+    },
+    "geometry": {"$ref": "#/$defs/geometry"}
+  },
+  "$defs": {
+    "color": {
+      "oneOf": [
+        {"type": "string", "pattern": "^#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?$"},
+        {"type": "array", "items": {"type": "integer", "minimum": 0, "maximum": 255}, "minItems": 3, "maxItems": 4}
+      ]
+    },
+    "material": {
+      "type": "object", "required": ["base"], "additionalProperties": false,
+      "properties": {
+        "base": {"$ref": "#/$defs/color"}, "light": {"$ref": "#/$defs/color"},
+        "shadow": {"$ref": "#/$defs/color"}, "accent": {"$ref": "#/$defs/color"},
+        "pattern": {"enum": ["solid", "skin", "cloth", "leather", "wood", "metal", "armor", "chainmail", "bone", "cracked", "fur", "scales", "stone", "gem"]},
+        "variation": {"type": "integer", "minimum": 5, "maximum": 97}
+      }
+    },
+    "vec3": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3},
+    "motif": {
+      "oneOf": [
+        {"enum": ["illager_face", "zombie_face", "gold_trim", "rivet_plate", "vertical_trim", "cloth_hem", "belt_buckle", "scar", "fangs", "diamond_emblem"]},
+        {"type": "array", "items": {"type": "string"}, "minItems": 1}
+      ]
+    },
+    "cube": {
+      "type": "object", "required": ["origin", "size", "material"], "additionalProperties": true,
+      "properties": {
+        "origin": {"$ref": "#/$defs/vec3"}, "size": {"$ref": "#/$defs/vec3"},
+        "material": {"type": "string"}, "inflate": {"type": "number"},
+        "pivot": {"$ref": "#/$defs/vec3"}, "rotation": {"$ref": "#/$defs/vec3"},
+        "pixel_density": {"type": "number", "exclusiveMinimum": 0, "maximum": 4},
+        "uv_share": {"type": "boolean"},
+        "reference_box": {"type": "array", "items": {"type": "integer", "minimum": 0}, "minItems": 4, "maxItems": 4},
+        "motifs": {"type": "object", "additionalProperties": {"$ref": "#/$defs/motif"}}
+      }
+    },
+    "bone": {
+      "type": "object", "required": ["name", "pivot"], "additionalProperties": true,
+      "properties": {
+        "name": {"type": "string", "minLength": 1}, "parent": {"type": "string"},
+        "pivot": {"$ref": "#/$defs/vec3"}, "rotation": {"$ref": "#/$defs/vec3"},
+        "mirror": {"type": "boolean"}, "cubes": {"type": "array", "items": {"$ref": "#/$defs/cube"}}
+      }
+    },
+    "geometry": {
+      "type": "object", "required": ["description", "bones"], "additionalProperties": false,
+      "properties": {
+        "description": {
+          "type": "object", "required": ["identifier"], "additionalProperties": true,
+          "properties": {"identifier": {"type": "string", "pattern": "^geometry\\.[a-z0-9_.]+$"}}
+        },
+        "bones": {"type": "array", "items": {"$ref": "#/$defs/bone"}, "minItems": 1}
+      }
+    }
+  }
+}

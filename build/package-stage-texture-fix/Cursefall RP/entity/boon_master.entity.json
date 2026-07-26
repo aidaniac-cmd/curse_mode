@@ -1,0 +1,31 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "cursefall:boon_master",
+      "materials": { "default": "zombie" },
+      "textures": { "default": "textures/entity/boon_master" },
+      "geometry": { "default": "geometry.cursefall.boon_master" },
+      "animations": {
+        "walk": "animation.cursefall.boon_master.walk",
+        "look": "animation.cursefall.humanoid.look",
+        "idle": "animation.cursefall.boon_master.idle",
+        "detached_head": "animation.cursefall.boon_master.detached_head",
+        "jump_charge": "animation.cursefall.boon_master.jump_charge",
+        "laser_recoil": "animation.cursefall.boon_master.laser_recoil",
+        "land": "animation.cursefall.boon_master.land"
+      },
+      "scripts": {
+        "animate": [
+          { "walk": "q.is_moving" },
+          "look",
+          "idle",
+          { "detached_head": "q.health / q.max_health <= 0.5" }
+        ],
+        "scale": "1.0"
+      },
+      "render_controllers": ["controller.render.default"],
+      "spawn_egg": { "base_color": "#241230", "overlay_color": "#80ff9b" }
+    }
+  }
+}

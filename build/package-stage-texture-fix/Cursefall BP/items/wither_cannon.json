@@ -1,0 +1,5 @@
+{
+ "format_version":"1.26.0","minecraft:item":{"description":{"identifier":"cursefall:wither_cannon","menu_category":{"category":"equipment"}},"components":{
+  "minecraft:display_name":{"value":"§8Wither Cannon"},"minecraft:icon":{"textures":{"default":"wither_cannon"}},"minecraft:max_stack_size":1,"minecraft:hover_text_color":"dark_gray","minecraft:interact_button":"Fire Burst","minecraft:use_modifiers":{"use_duration":0.05,"movement_modifier":0.75},"minecraft:cooldown":{"category":"wither_cannon","duration":0.05,"type":"use"},"minecraft:hand_equipped":true
+ }}
+}

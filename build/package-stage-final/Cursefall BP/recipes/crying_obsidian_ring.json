@@ -1,0 +1,11 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": { "identifier": "cursefall:crying_obsidian_ring_recipe" },
+    "unlock": { "context": "AlwaysUnlocked" },
+    "tags": ["crafting_table"],
+    "pattern": [" # ", "# #", " # "],
+    "key": { "#": { "item": "minecraft:crying_obsidian" } },
+    "result": { "item": "cursefall:crying_obsidian_ring", "count": 1 }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": { "identifier": "cursefall:dragon_breath_ring_recipe" },
+    "unlock": { "context": "AlwaysUnlocked" },
+    "tags": ["crafting_table"],
+    "pattern": [" # ", "# #", " # "],
+    "key": { "#": { "item": "minecraft:dragon_breath" } },
+    "result": { "item": "cursefall:dragon_breath_ring", "count": 1 }
+  }
+}

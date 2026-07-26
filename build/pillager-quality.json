@@ -1,0 +1,267 @@
+{
+  "studio_version": "2.1.0",
+  "concept_sha256": "bd0371dd547bc07edfca09cf7b57a6cbbbb5e64d71218bc9e42e0ffba0192c98",
+  "review_images": {
+    "concept_review": "build/pillager-concept-review.png",
+    "scale_pose_review": "build/pillager-model-scale-review.png",
+    "turntables": "build/pillager_review/*-turntable.png"
+  },
+  "assets": {
+    "pillager_xbowman": {
+      "passed": true,
+      "checks": {
+        "native_64_or_smaller": true,
+        "disciplined_palette": true,
+        "clean_pixel_clusters": true,
+        "useful_atlas_occupancy": true,
+        "readable_value_range": true,
+        "model_has_articulation": true,
+        "model_has_authored_detail": true
+      },
+      "texture": {
+        "width": 64,
+        "height": 64,
+        "opaque_pixels": 1920,
+        "opaque_colors": 36,
+        "atlas_occupancy": 0.4688,
+        "luminance_range": 225.03,
+        "singleton_pixels": 65,
+        "singleton_ratio": 0.0339
+      },
+      "model": {
+        "bones": 11,
+        "cubes": 19,
+        "rotated_elements": 3,
+        "parented_bones": 10,
+        "cuboid_volume": 3115.88
+      },
+      "uv": {
+        "cubes": 19,
+        "islands": 114,
+        "painted_pixels": 1880,
+        "opaque_colors": 36,
+        "width": 64,
+        "height": 64
+      },
+      "pose": {
+        "passed": true,
+        "checks": {
+          "three_block_collision_box": true,
+          "three_block_visual_scale": true,
+          "crossbow_stays_in_front_of_torso": true
+        },
+        "details": {
+          "client_scale": 1.41,
+          "main_body_height_pixels": 34.2,
+          "visual_main_body_height_pixels": 48.222,
+          "collision_height_blocks": 3.0,
+          "crossbow_max_z": -5
+        }
+      },
+      "model_sha256": "dc9266a722e88ca7f5c38c189dc83bed8c259c36a901dacc30018f36abac1796",
+      "texture_sha256": "5ba79e433f6c833bd2a8ea9df00def757fdc6857fcafe4e83a15372ffc035516"
+    },
+    "pillager_hulkguard": {
+      "passed": true,
+      "checks": {
+        "native_64_or_smaller": true,
+        "disciplined_palette": true,
+        "clean_pixel_clusters": true,
+        "useful_atlas_occupancy": true,
+        "readable_value_range": true,
+        "model_has_articulation": true,
+        "model_has_authored_detail": true
+      },
+      "texture": {
+        "width": 64,
+        "height": 64,
+        "opaque_pixels": 2654,
+        "opaque_colors": 32,
+        "atlas_occupancy": 0.6479,
+        "luminance_range": 224.92,
+        "singleton_pixels": 106,
+        "singleton_ratio": 0.0399
+      },
+      "model": {
+        "bones": 13,
+        "cubes": 19,
+        "rotated_elements": 0,
+        "parented_bones": 12,
+        "cuboid_volume": 6327.88
+      },
+      "uv": {
+        "cubes": 19,
+        "islands": 114,
+        "painted_pixels": 2612,
+        "opaque_colors": 32,
+        "width": 64,
+        "height": 64
+      },
+      "pose": {
+        "passed": true,
+        "checks": {
+          "three_block_collision_box": true,
+          "three_block_visual_scale": true,
+          "mace_parented_to_weapon_arm": true,
+          "shield_parented_to_shield_arm": true,
+          "mace_grip_intersects_hand": true,
+          "shield_grip_intersects_hand": true
+        },
+        "details": {
+          "client_scale": 1.41,
+          "main_body_height_pixels": 34.2,
+          "visual_main_body_height_pixels": 48.222,
+          "collision_height_blocks": 3.0,
+          "mace_parent": "rightArm",
+          "shield_parent": "leftArm"
+        }
+      },
+      "model_sha256": "eee84a618a6bf61297818b84327b9d3a4b1f0d9d20bc6bab1b363cdde1680917",
+      "texture_sha256": "f4f2a2ce465a28f6286da7c11541889a640330368c45f5285ce0bf15f40ba332"
+    },
+    "pillager_healer": {
+      "passed": true,
+      "checks": {
+        "native_64_or_smaller": true,
+        "disciplined_palette": true,
+        "clean_pixel_clusters": true,
+        "useful_atlas_occupancy": true,
+        "readable_value_range": true,
+        "model_has_articulation": true,
+        "model_has_authored_detail": true
+      },
+      "texture": {
+        "width": 64,
+        "height": 64,
+        "opaque_pixels": 1765,
+        "opaque_colors": 33,
+        "atlas_occupancy": 0.4309,
+        "luminance_range": 218.0,
+        "singleton_pixels": 46,
+        "singleton_ratio": 0.0261
+      },
+      "model": {
+        "bones": 13,
+        "cubes": 18,
+        "rotated_elements": 1,
+        "parented_bones": 12,
+        "cuboid_volume": 3126.88
+      },
+      "uv": {
+        "cubes": 18,
+        "islands": 108,
+        "painted_pixels": 1724,
+        "opaque_colors": 33,
+        "width": 64,
+        "height": 64
+      },
+      "pose": {
+        "passed": true,
+        "checks": {},
+        "details": {
+          "client_scale": 1.0,
+          "main_body_height_pixels": 34.2,
+          "visual_main_body_height_pixels": 34.2
+        }
+      },
+      "model_sha256": "6043b90105e53d9e22d8e9516d909eb08f030f6956bb481887b09c9385172708",
+      "texture_sha256": "e94513d498acd2337a7d96e0b15fd24e6001806b348f8bb533182a1a7ce40ab6"
+    },
+    "pillager_commando": {
+      "passed": true,
+      "checks": {
+        "native_64_or_smaller": true,
+        "disciplined_palette": true,
+        "clean_pixel_clusters": true,
+        "useful_atlas_occupancy": true,
+        "readable_value_range": true,
+        "model_has_articulation": true,
+        "model_has_authored_detail": true
+      },
+      "texture": {
+        "width": 64,
+        "height": 64,
+        "opaque_pixels": 1619,
+        "opaque_colors": 31,
+        "atlas_occupancy": 0.3953,
+        "luminance_range": 233.0,
+        "singleton_pixels": 79,
+        "singleton_ratio": 0.0488
+      },
+      "model": {
+        "bones": 13,
+        "cubes": 19,
+        "rotated_elements": 2,
+        "parented_bones": 12,
+        "cuboid_volume": 3097.76
+      },
+      "uv": {
+        "cubes": 19,
+        "islands": 114,
+        "painted_pixels": 1576,
+        "opaque_colors": 31,
+        "width": 64,
+        "height": 64
+      },
+      "pose": {
+        "passed": true,
+        "checks": {},
+        "details": {
+          "client_scale": 1.0,
+          "main_body_height_pixels": 34.2,
+          "visual_main_body_height_pixels": 34.2
+        }
+      },
+      "model_sha256": "b8f769862532ef2348063dbcaeeeccbb5eb3640cd569dac8cb43b0a6df77732d",
+      "texture_sha256": "12402aa9dce39fd1d62c73c4f6f9e6ebc0c274cbe49228cf9ee1b418a909d7d2"
+    },
+    "pillager_king": {
+      "passed": true,
+      "checks": {
+        "native_64_or_smaller": true,
+        "disciplined_palette": true,
+        "clean_pixel_clusters": true,
+        "useful_atlas_occupancy": true,
+        "readable_value_range": true,
+        "model_has_articulation": true,
+        "model_has_authored_detail": true
+      },
+      "texture": {
+        "width": 64,
+        "height": 64,
+        "opaque_pixels": 2318,
+        "opaque_colors": 36,
+        "atlas_occupancy": 0.5659,
+        "luminance_range": 228.71,
+        "singleton_pixels": 64,
+        "singleton_ratio": 0.0276
+      },
+      "model": {
+        "bones": 15,
+        "cubes": 24,
+        "rotated_elements": 0,
+        "parented_bones": 14,
+        "cuboid_volume": 4912.88
+      },
+      "uv": {
+        "cubes": 24,
+        "islands": 144,
+        "painted_pixels": 2274,
+        "opaque_colors": 36,
+        "width": 64,
+        "height": 64
+      },
+      "pose": {
+        "passed": true,
+        "checks": {},
+        "details": {
+          "client_scale": 1.0,
+          "main_body_height_pixels": 34.2,
+          "visual_main_body_height_pixels": 34.2
+        }
+      },
+      "model_sha256": "d32d8b1b4104b7d764b0d1d795f7dea4714db932ae62902f714398de5402f5ca",
+      "texture_sha256": "147f6d971441ac5e823faebfcedbd0c5acef1b47607bd803bc1914071c749666"
+    }
+  }
+}

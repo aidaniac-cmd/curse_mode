@@ -1,0 +1,11 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": { "identifier": "cursefall:cactus_ring_recipe" },
+    "unlock": { "context": "AlwaysUnlocked" },
+    "tags": ["crafting_table"],
+    "pattern": [" # ", "# #", " # "],
+    "key": { "#": { "item": "minecraft:cactus" } },
+    "result": { "item": "cursefall:cactus_ring", "count": 1 }
+  }
+}

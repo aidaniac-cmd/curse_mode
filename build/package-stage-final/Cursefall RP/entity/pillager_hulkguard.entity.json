@@ -1,0 +1,40 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "cursefall:pillager_hulkguard",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/pillagers/pillager_hulkguard"
+      },
+      "geometry": {
+        "default": "geometry.cursefall.pillager_hulkguard"
+      },
+      "animations": {
+        "walk": "animation.cursefall.pillager.walk",
+        "look": "animation.cursefall.pillager.look",
+        "hold": "animation.cursefall.hulkguard.hold"
+      },
+      "scripts": {
+        "animate": [
+          {
+            "walk": "q.is_moving"
+          },
+          "look",
+          "hold"
+        ],
+        "scale": "1.41"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "enable_attachables": true,
+      "spawn_egg": {
+        "base_color": "#343a35",
+        "overlay_color": "#8c754c"
+      }
+    }
+  }
+}

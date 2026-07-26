@@ -1,0 +1,39 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "cursefall:pillager_king",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/pillagers/pillager_king"
+      },
+      "geometry": {
+        "default": "geometry.cursefall.pillager_king"
+      },
+      "animations": {
+        "walk": "animation.cursefall.pillager.walk",
+        "look": "animation.cursefall.pillager.look",
+        "hold": "animation.cursefall.king.hold"
+      },
+      "scripts": {
+        "animate": [
+          {
+            "walk": "q.is_moving"
+          },
+          "look",
+          "hold"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "enable_attachables": true,
+      "spawn_egg": {
+        "base_color": "#221329",
+        "overlay_color": "#e7c34f"
+      }
+    }
+  }
+}

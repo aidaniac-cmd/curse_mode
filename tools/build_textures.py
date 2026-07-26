@@ -446,6 +446,131 @@ def void_artifact_textures():
     top.save(blocks/"max_enchanting_table_top.png")
     bottom=Image.new("RGBA",(32,32),(10,8,17,255)); d=ImageDraw.Draw(bottom); d.rectangle((1,1,30,30),outline=(48,46,57,255),width=3); d.line((4,16,27,16),fill=(76,31,116,255),width=2); bottom.save(blocks/"max_enchanting_table_bottom.png")
 
+def accessory_icons():
+    target=OUT.parent/"items"; target.mkdir(parents=True,exist_ok=True)
+    # The approved concept sheet is the source of truth. Split its 4x2 layout,
+    # flood-remove only the connected studio background, and preserve the actual
+    # concept pixels when reducing each object to a game-ready 32px icon.
+    source=Image.open(ROOT/"tools"/"concept_art"/"accessory_icon_reference.png").convert("RGBA")
+    names=["iron_heart","piglin_gloves","hardened_shell","hermes_boots","antidote","quiver","sturdy_string","melee_emblem"]
+    cw,ch=source.width//4,source.height//2
+    for i,name in enumerate(names):
+        col,row=i%4,i//4
+        x0=col*cw; x1=source.width if col==3 else (col+1)*cw
+        y0=row*ch; y1=source.height if row==1 else (row+1)*ch
+        cell=source.crop((x0,y0,x1,y1)); px=cell.load(); w,h=cell.size; queue=deque(); seen=set()
+        studio_background=px[0,0][:3]
+        def background(x,y):
+            r,g,b,a=px[x,y]; return a>0 and max(r,g,b)<52 and max(r,g,b)-min(r,g,b)<20
+        for x in range(w): queue.append((x,0)); queue.append((x,h-1))
+        for y in range(h): queue.append((0,y)); queue.append((w-1,y))
+        while queue:
+            x,y=queue.popleft()
+            if (x,y) in seen or not background(x,y): continue
+            seen.add((x,y)); px[x,y]=(0,0,0,0)
+            for nx,ny in ((x-1,y),(x+1,y),(x,y-1),(x,y+1)):
+                if 0<=nx<w and 0<=ny<h and (nx,ny) not in seen: queue.append((nx,ny))
+        # Clear enclosed holes that share the exact studio backdrop (the center
+        # of the string coil is the most visible example) without erasing the
+        # near-black painted outlines of the object.
+        for y in range(h):
+            for x in range(w):
+                r,g,b,a=px[x,y]
+                if a and sum(abs(value-studio_background[channel]) for channel,value in enumerate((r,g,b)))<=9:
+                    px[x,y]=(0,0,0,0)
+        box=cell.getchannel("A").getbbox()
+        if not box: raise RuntimeError(f"No concept pixels found for {name}")
+        art=cell.crop(box)
+        art.thumbnail((30,30),Image.Resampling.LANCZOS)
+        art=art.quantize(colors=28,method=Image.Quantize.FASTOCTREE,dither=Image.Dither.NONE).convert("RGBA")
+        cleaned=Image.new("RGBA",art.size,(0,0,0,0)); src=art.load(); dst=cleaned.load()
+        for y in range(art.height):
+            for x in range(art.width):
+                r,g,b,a=src[x,y]
+                if a>=72: dst[x,y]=(r,g,b,255)
+        # Remove isolated resampling flecks while preserving real detached
+        # parts such as the second glove, boot wing, arrowheads, and string tag.
+        pixels=cleaned.load(); visited=set()
+        for y in range(cleaned.height):
+            for x in range(cleaned.width):
+                if (x,y) in visited or pixels[x,y][3]==0: continue
+                component=[]; pending=deque([(x,y)])
+                while pending:
+                    px0,py0=pending.popleft()
+                    if (px0,py0) in visited or pixels[px0,py0][3]==0: continue
+                    visited.add((px0,py0));component.append((px0,py0))
+                    for nx,ny in ((px0-1,py0),(px0+1,py0),(px0,py0-1),(px0,py0+1)):
+                        if 0<=nx<cleaned.width and 0<=ny<cleaned.height and (nx,ny) not in visited:pending.append((nx,ny))
+                if len(component)<=3:
+                    for px0,py0 in component:pixels[px0,py0]=(0,0,0,0)
+        art=cleaned
+        canvas=Image.new("RGBA",(32,32),(0,0,0,0)); canvas.alpha_composite(art,((32-art.width)//2,(32-art.height)//2)); canvas.save(target/f"{name}.png")
+    return
+    def icon():
+        im=Image.new("RGBA",(32,32),(0,0,0,0)); return im,ImageDraw.Draw(im)
+    im,d=icon(); d.polygon([(16,29),(6,18),(7,8),(12,4),(16,8),(20,4),(25,8),(26,18)],fill=(77,82,86,255),outline=(25,28,31,255)); d.line((16,8,16,27),fill=(190,198,199,255),width=2); d.arc((8,7,18,19),90,280,fill=(218,225,223,255),width=2); d.arc((14,7,24,19),260,90,fill=(150,158,159,255),width=2); [d.point(p,fill=(225,231,227,255)) for p in [(10,18),(21,17),(15,24)]]; im.save(target/"iron_heart.png")
+    im,d=icon(); d.polygon([(5,8),(13,5),(16,12),(13,26),(7,28),(3,21)],fill=(112,39,35,255),outline=(39,19,17,255)); d.polygon([(17,9),(25,6),(29,14),(26,27),(20,27),(17,19)],fill=(123,45,38,255),outline=(39,19,17,255)); d.line((6,12,14,10),fill=(213,150,48,255),width=2); d.line((19,13,27,11),fill=(213,150,48,255),width=2); im.save(target/"piglin_gloves.png")
+    im,d=icon(); d.ellipse((3,4,28,28),fill=(31,47,42,255),outline=(11,17,18,255),width=2); d.polygon([(16,6),(24,10),(26,19),(20,26),(10,25),(5,18),(8,9)],outline=(99,111,102,255)); d.line((7,15,25,15),fill=(55,59,60,255),width=3); d.line((16,6,16,27),fill=(68,72,73,255),width=2); im.save(target/"hardened_shell.png")
+    im,d=icon(); d.polygon([(7,7),(16,7),(17,21),(14,28),(5,27),(3,22)],fill=(117,67,31,255),outline=(45,27,17,255)); d.polygon([(17,8),(25,8),(27,23),(24,28),(16,27),(15,20)],fill=(130,76,34,255),outline=(45,27,17,255)); d.polygon([(5,8),(1,4),(6,5),(4,1),(11,6)],fill=(224,224,210,255)); d.polygon([(24,8),(29,3),(27,9),(31,8),(26,13)],fill=(236,235,219,255)); im.save(target/"hermes_boots.png")
+    im,d=icon(); d.rectangle((12,3,20,7),fill=(136,91,45,255)); d.polygon([(10,7),(22,7),(26,14),(24,28),(8,28),(6,14)],fill=(67,117,95,255),outline=(20,43,42,255)); d.ellipse((9,14,23,26),fill=(43,156,88,255)); d.line((10,13,22,13),fill=(191,239,214,255)); d.point((13,19),fill=(214,255,225,255)); im.save(target/"antidote.png")
+    im,d=icon(); d.polygon([(8,6),(24,4),(27,25),(20,30),(7,25)],fill=(100,55,27,255),outline=(39,25,17,255)); d.line((10,9,24,7),fill=(186,128,59,255),width=2); [d.line((x,2,x-5,18),fill=(205,205,193,255),width=2) for x in (12,17,22)]; [d.polygon([(x,3),(x-2,6),(x+2,6)],fill=(119,76,35,255)) for x in (12,17,22)]; im.save(target/"quiver.png")
+    im,d=icon(); d.ellipse((4,5,27,26),outline=(164,167,164,255),width=3); d.ellipse((8,9,24,22),outline=(83,87,87,255),width=2); d.line((7,25,24,6),fill=(213,217,210,255),width=2); d.line((22,24,28,28),fill=(120,125,123,255),width=2); im.save(target/"sturdy_string.png")
+    im,d=icon(); d.polygon([(16,2),(28,8),(27,23),(16,30),(5,23),(4,8)],fill=(76,31,32,255),outline=(45,48,50,255),width=2); d.line((16,5,16,24),fill=(205,211,207,255),width=3); d.line((9,12,23,12),fill=(170,178,177,255),width=2); d.polygon([(16,18),(20,22),(16,26),(12,22)],fill=(185,28,30,255),outline=(246,92,72,255)); im.save(target/"melee_emblem.png")
+
+def weapon_icons():
+    target=OUT.parent/"items"; source=Image.open(ROOT/"tools"/"concept_art"/"weapon_icon_reference.png").convert("RGBA")
+    specs=[
+      ("wither_cannon",(0,0,429,458)),("dragon_cannon",(429,0,858,458)),("mutant_mace",(858,0,1287,458)),("mutants_blade",(1287,0,1717,458)),
+      ("helions_blade",(100,430,580,916)),("space_gun",(520,430,950,916)),("shield_of_the_cosmos",(900,430,1450,916))]
+    for name,box in specs:
+        cell=source.crop(box);px=cell.load();w,h=cell.size;queue=deque();seen=set()
+        # The studio backdrop is near-black, but the Wither Cannon also uses
+        # near-black metal.  Keep the flood threshold tight so its body and
+        # outline do not get mistaken for background at icon scale.
+        def bg(x,y):r,g,b,a=px[x,y];return a>0 and max(r,g,b)<20 and max(r,g,b)-min(r,g,b)<8
+        for x in range(w):queue.append((x,0));queue.append((x,h-1))
+        for y in range(h):queue.append((0,y));queue.append((w-1,y))
+        while queue:
+            x,y=queue.popleft()
+            if (x,y) in seen or not bg(x,y):continue
+            seen.add((x,y));px[x,y]=(0,0,0,0)
+            for nx,ny in ((x-1,y),(x+1,y),(x,y-1),(x,y+1)):
+                if 0<=nx<w and 0<=ny<h and (nx,ny) not in seen:queue.append((nx,ny))
+        art=cell.crop(cell.getchannel("A").getbbox());art.thumbnail((30,30),Image.Resampling.NEAREST)
+        if name=="wither_cannon":
+            # Lift only the metal highlights; retain the black outline and alpha.
+            r,g,b,a=art.split()
+            lift=lambda v: v if v<18 else min(255,round(v*1.65+10))
+            art=Image.merge("RGBA",(r.point(lift),g.point(lift),b.point(lift),a))
+        canvas=Image.new("RGBA",(32,32),(0,0,0,0));canvas.alpha_composite(art,((32-art.width)//2,(32-art.height)//2));canvas.save(target/f"{name}.png")
+
+def weapon_model_textures():
+    target=OUT.parent/"models"/"weapons";target.mkdir(parents=True,exist_ok=True)
+    palettes={
+      "wither_cannon":((8,8,9),(35,36,38),(104,105,103),(196,194,180)),
+      "dragon_cannon":((13,5,27),(48,20,83),(135,53,196),(235,163,255)),
+      "mutant_mace":((25,12,30),(89,44,103),(181,162,126),(239,220,179)),
+      "mutants_blade":((12,7,9),(61,16,20),(190,34,32),(255,112,77)),
+      "helions_blade":((67,38,9),(221,142,24),(245,237,213),(255,255,245)),
+      "space_gun":((4,13,39),(17,49,101),(225,168,50),(103,234,255)),
+      "shield_of_the_cosmos":((3,12,52),(13,47,135),(229,170,48),(141,232,255))}
+    for name,(dark,base,trim,glow) in palettes.items():
+        im=Image.new("RGBA",(64,64),base+(255,));d=ImageDraw.Draw(im)
+        for y in range(64):
+            for x in range(64):
+                n=(x*17+y*29+x*y)%41
+                if n<4:d.point((x,y),fill=dark+(255,))
+                elif n>38:d.point((x,y),fill=trim+(255,))
+        d.rectangle((0,0,31,31),outline=trim+(255,),width=2);d.rectangle((32,0,63,31),fill=dark+(255,),outline=trim+(255,),width=2)
+        d.rectangle((0,32,31,63),fill=trim+(255,),outline=dark+(255,),width=2);d.rectangle((32,32,63,63),fill=glow+(255,),outline=trim+(255,),width=2)
+        if name=="wither_cannon":
+            for x in (38,48,58):d.rectangle((x-3,10,x+2,16),fill=(198,196,178,255));d.point((x-2,12),fill=(15,15,15,255));d.point((x+1,12),fill=(15,15,15,255))
+        elif name in ("dragon_cannon","mutant_mace"):d.ellipse((39,7,57,25),fill=glow+(255,),outline=trim+(255,),width=2)
+        elif name=="shield_of_the_cosmos":
+            d.line((39,23,48,7,58,23),fill=glow+(255,),width=2);d.line((38,14,58,14),fill=trim+(255,))
+        else:d.line((35,27,59,4),fill=glow+(255,),width=3)
+        im.resize((128,128),Image.Resampling.NEAREST).save(target/f"{name}.png")
+
 
 def celestial_textures():
     def atlas(name,dark,mid,light,accent,secondary):
@@ -545,6 +670,28 @@ def celestial_textures():
     df.rectangle((0,0,15,15),outline=(255,109,5,255),width=2)
     df.rectangle((3,3,12,12),fill=(255,172,15,255));df.rectangle((6,6,9,9),fill=(255,250,153,255))
     fire.save(OUT/"helion_fireball.png")
+    items=ROOT/"resource_pack"/"textures"/"items"; items.mkdir(parents=True,exist_ok=True)
+    # A high-contrast dragon-eye rift orb with a readable white-hot core,
+    # cyan breath halo, amethyst shell, and asymmetrical licking flames.
+    rift=Image.new("RGBA",(16,16),(0,0,0,0));dr=ImageDraw.Draw(rift)
+    shell=[
+      (7,0,9,0),(4,1,11,1),(2,2,13,3),(1,4,14,11),
+      (2,12,13,13),(4,14,11,14),(6,15,9,15)
+    ]
+    for box in shell:dr.rectangle(box,fill=(43,8,83,255))
+    dr.rectangle((2,4,13,11),fill=(83,20,145,255))
+    dr.rectangle((3,3,12,12),fill=(117,31,189,255))
+    for box in ((1,5,2,7),(13,7,15,9),(4,1,6,2),(9,13,11,15),(1,11,3,12)):
+      dr.rectangle(box,fill=(226,57,255,255))
+    dr.rectangle((4,4,11,11),fill=(62,95,205,255))
+    dr.rectangle((5,4,10,11),fill=(37,180,239,255))
+    dr.rectangle((5,6,10,9),fill=(91,235,255,255))
+    dr.rectangle((6,5,9,10),fill=(161,248,255,255))
+    dr.rectangle((7,4,8,11),fill=(238,255,255,255))
+    dr.rectangle((7,6,8,9),fill=(255,255,255,255))
+    dr.point((4,5),fill=(255,142,255,255));dr.point((11,10),fill=(255,142,255,255))
+    dr.point((3,8),fill=(109,245,255,255));dr.point((12,6),fill=(109,245,255,255))
+    rift.save(items/"dragon_fireball.png")
 
 
 void_skeleton()
@@ -555,5 +702,8 @@ ring_icons()
 concept_ring_icons()
 infinity_item_icons()
 void_artifact_textures()
+accessory_icons()
+weapon_icons()
+weapon_model_textures()
 celestial_textures()
 print("Built custom mob, celestial boss, projectile, item, and workstation textures.")

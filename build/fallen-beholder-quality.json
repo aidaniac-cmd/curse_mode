@@ -1,0 +1,108 @@
+{
+  "phases": {
+    "phase1": {
+      "checks": {
+        "detailed_texture": true,
+        "fully_opaque_faces": true,
+        "has_head_body_arms": true,
+        "player_height": true,
+        "black_blade": true
+      },
+      "bounds": {
+        "minimum": [
+          -8.5,
+          0,
+          -16
+        ],
+        "maximum": [
+          8.450000000000001,
+          36.5,
+          4
+        ],
+        "size": [
+          16.95,
+          36.5,
+          20
+        ]
+      },
+      "texture_colors": 25,
+      "texture_sha256": "1fb2cad31bcf485481e842d0b54accaf9d6ff6eba0c7a8e26d1291e56f6fc78c"
+    },
+    "phase2": {
+      "checks": {
+        "detailed_texture": true,
+        "fully_opaque_faces": true,
+        "has_head_body_arms": true,
+        "five_blocks_tall": true,
+        "three_blocks_wide": true,
+        "power_core": true
+      },
+      "bounds": {
+        "minimum": [
+          -25.35,
+          -0.2,
+          -10.3
+        ],
+        "maximum": [
+          25.35,
+          85,
+          11
+        ],
+        "size": [
+          50.7,
+          85.2,
+          21.3
+        ]
+      },
+      "texture_colors": 33,
+      "texture_sha256": "86860c50fcda58cc9cb143923ff25c6cf5e1ef9ae7ba52a630543e3e3e783970"
+    },
+    "phase3": {
+      "checks": {
+        "detailed_texture": true,
+        "fully_opaque_faces": true,
+        "has_head_body_arms": true,
+        "no_legs": true,
+        "emerges_from_ground": true,
+        "giant_upper_half": true
+      },
+      "bounds": {
+        "minimum": [
+          -43.4,
+          -2,
+          -13
+        ],
+        "maximum": [
+          43.4,
+          72,
+          12.4
+        ],
+        "size": [
+          86.8,
+          74,
+          25.4
+        ]
+      },
+      "texture_colors": 34,
+      "texture_sha256": "b7e14bcfdd6930abb96bfcd300554269a838109db6e621d9457cc87f350bc7a8"
+    }
+  },
+  "runtime": {
+    "three_phase_death_chain": true,
+    "phase1_three_attacks": true,
+    "phase2_four_attacks": true,
+    "beam_60_to_90_seconds": true,
+    "two_mutants_at_half_health": true,
+    "phase3_attack_set": true,
+    "boss_every_two_minutes": true,
+    "planets_deal_100": true,
+    "arena_is_65_blocks": true,
+    "stunning_thrown_block": true
+  },
+  "sigil": {
+    "item_identifier": true,
+    "item_icon": true,
+    "atlas_binding": true,
+    "recipe_exists": true
+  }
+}

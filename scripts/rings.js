@@ -8,6 +8,9 @@ const WOOD_BUFFER = "cursefall:wood_ring_buffer";
 const OBSIDIAN_BUFFER = "cursefall:obsidian_ring_buffer";
 const CRYING_BUFFER = "cursefall:crying_ring_buffer";
 const ENDER_COOLDOWN = "cursefall:ender_ring_cooldown";
+const ACCESSORY_SLOTS = "cursefall:equipped_accessories";
+const ACCESSORY_CHESTS = "cursefall:accessory_chests";
+const hermesState = new Map();
 
 export const RINGS = Object.freeze({
   "cursefall:cactus_ring": { name: "Cactus Ring", lore: "Thorns I: attackers may be pricked." },
@@ -40,11 +43,27 @@ export const RINGS = Object.freeze({
   "cursefall:infinity_ring": { name: "Ring of Infinity", lore: "Contains the power of every ring." }
 });
 
+export const ACCESSORIES = Object.freeze({
+  "cursefall:iron_heart": { name: "Iron Heart", lore: "Resistance I." },
+  "cursefall:piglin_gloves": { name: "Piglin Gloves", lore: "Axes deal +50% damage." },
+  "cursefall:hardened_shell": { name: "Hardened Shell", lore: "8% damage reduction." },
+  "cursefall:hermes_boots": { name: "Hermes Boots", lore: "+10% movement speed." },
+  "cursefall:antidote": { name: "Antidote", lore: "Immunity to poison." },
+  "cursefall:quiver": { name: "Quiver", lore: "Bows reach full power 10% faster." },
+  "cursefall:sturdy_string": { name: "Sturdy String", lore: "Arrows deal +10% damage." },
+  "cursefall:melee_emblem": { name: "Melee Emblem", lore: "Melee attacks deal +10% damage." }
+});
+
 const POUCH = "cursefall:ring_pouch";
 const OVERWORLD = new Set(["cactus_ring", "wooden_ring", "copper_ring", "iron_ring", "gold_ring", "diamond_ring", "farmers_ring", "lapis_ring"].map(id => `cursefall:${id}`));
 const NETHER = new Set(["magma_ring", "blaze_ring", "obsidian_ring", "quartz_ring", "ghast_ring", "soul_ring", "basalt_ring", "netherite_ring"].map(id => `cursefall:${id}`));
 const END = new Set(["endstone_ring", "enderpearl_ring", "shulker_ring", "phantom_ring", "crying_obsidian_ring", "feather_ring", "endcrystal_ring", "dragon_breath_ring"].map(id => `cursefall:${id}`));
 const equipped = player => String(player.getDynamicProperty(SLOT) || "");
+const equippedAccessories = player => {
+  try { return JSON.parse(String(player.getDynamicProperty(ACCESSORY_SLOTS) || "[]")).filter(id => ACCESSORIES[id]).slice(0,3); }
+  catch { return []; }
+};
+const hasAccessory = (player,id) => equippedAccessories(player).includes(id);
 const grants = (player, id) => {
   const ring = equipped(player);
   return ring === id || ring === "cursefall:infinity_ring" || (ring === "cursefall:overworld_ring" && OVERWORLD.has(id)) || (ring === "cursefall:nether_ring" && NETHER.has(id)) || (ring === "cursefall:end_ring" && END.has(id));
@@ -59,7 +78,7 @@ function inventory(player) {
 }
 
 function returnItem(player, typeId) {
-  if (!RINGS[typeId]) return;
+  if (!RINGS[typeId] && !ACCESSORIES[typeId]) return;
   const stack = new ItemStack(typeId, 1);
   const leftover = inventory(player)?.addItem(stack);
   if (leftover) player.dimension.spawnItem(leftover, player.location);
@@ -67,7 +86,7 @@ function returnItem(player, typeId) {
 
 function removeOne(container, slot) {
   const item = container?.getItem(slot);
-  if (!item || !RINGS[item.typeId]) return undefined;
+  if (!item || (!RINGS[item.typeId] && !ACCESSORIES[item.typeId])) return undefined;
   const typeId = item.typeId;
   if (item.amount <= 1) container.setItem(slot, undefined);
   else { item.amount -= 1; container.setItem(slot, item); }
@@ -79,6 +98,36 @@ function findRingSlot(player, typeId) {
   if (!container) return -1;
   for (let slot = 0; slot < container.size; slot++) if (container.getItem(slot)?.typeId === typeId) return slot;
   return -1;
+}
+
+function equipAccessoryFromSlot(player,slot) {
+  const item=inventory(player)?.getItem(slot); if(!item||!ACCESSORIES[item.typeId]) return false;
+  const current=equippedAccessories(player);
+  if(current.includes(item.typeId)) { player.sendMessage(`§5[Accessories]§r §d${ACCESSORIES[item.typeId].name}§r is already equipped.`); return false; }
+  if(current.length>=3) { player.sendMessage("§5[Accessories]§r All three accessory slots are full. Use the Ring Pouch to unequip one."); return false; }
+  const next=removeOne(inventory(player),slot); if(!next)return false;
+  current.push(next); player.setDynamicProperty(ACCESSORY_SLOTS,JSON.stringify(current));
+  safe(()=>player.playSound("random.orb",{pitch:1.5,volume:.8}));
+  player.sendMessage(`§5[Accessories ${current.length}/3]§r Equipped §d${ACCESSORIES[next].name}§r. ${ACCESSORIES[next].lore}`); return true;
+}
+
+function unequipAccessory(player,index) {
+  const current=equippedAccessories(player), previous=current[index]; if(!previous)return;
+  current.splice(index,1); player.setDynamicProperty(ACCESSORY_SLOTS,JSON.stringify(current)); returnItem(player,previous);
+  safe(()=>player.playSound("random.orb",{pitch:.8,volume:.7})); player.sendMessage(`§5[Accessories]§r Unequipped §d${ACCESSORIES[previous].name}§r.`);
+}
+
+async function openAccessories(player) {
+  const current=equippedAccessories(player), available=[];
+  for(const id of Object.keys(ACCESSORIES)) if(findRingSlot(player,id)>=0&&!current.includes(id))available.push(id);
+  const form=new ActionFormData().title("§5Accessory Slots").body(`Equipped ${current.length}/3\n\nAccessories are stored in the Ring Pouch and only work while equipped.`);
+  current.forEach(id=>form.button(`§cUnequip ${ACCESSORIES[id].name}\n§8${ACCESSORIES[id].lore}`));
+  if(current.length<3) available.forEach(id=>form.button(`§dEquip ${ACCESSORIES[id].name}\n§8${ACCESSORIES[id].lore}`));
+  form.button("§7Back to Ring Pouch"); const response=await form.show(player); if(response.canceled||response.selection===undefined)return;
+  if(response.selection<current.length)return unequipAccessory(player,response.selection);
+  const choice=response.selection-current.length;
+  if(choice<available.length){const slot=findRingSlot(player,available[choice]);if(slot>=0)equipAccessoryFromSlot(player,slot);return;}
+  void openPouch(player);
 }
 
 function equipFromSlot(player, slot) {
@@ -137,8 +186,10 @@ async function openStats(player) {
   if (grants(player,"cursefall:iron_ring")) reductions.push(0.20);
   if (grants(player,"cursefall:netherite_ring")) reductions.push(0.10);
   if (grants(player,"cursefall:shulker_ring")) reductions.push(0.18);
+  if (hasAccessory(player,"cursefall:hardened_shell")) reductions.push(0.08);
   const reduction = (1 - reductions.reduce((remaining, value) => remaining * (1-value), 1)) * 100;
   const lines = [
+    `§dAccessories§r: ${equippedAccessories(player).map(id=>ACCESSORIES[id].name).join(", ") || "None"}`,
     `§dEquipped§r: ${RINGS[ring]?.name || "None"}`,
     `§cHealth§r: ${health ? health.currentValue.toFixed(1) : "?"}/${health ? health.effectiveMax.toFixed(1) : "?"} + ${virtualNow.toFixed(1)}/${virtualMax} virtual HP`,
     `§9Damage reduction§r: ${reduction.toFixed(1)}%`,
@@ -167,6 +218,7 @@ async function openPouch(player) {
   const canTeleport = grants(player, "cursefall:enderpearl_ring");
   if (canTeleport) form.button("§3Activate Ender Teleport\n§815 blocks • 60s cooldown");
   form.button("§bView Player Stats\n§8Damage, health, reduction, and more");
+  form.button(`§5Manage Accessories\n§8${equippedAccessories(player).length}/3 equipped`);
   for (const id of available) form.button(`§d${RINGS[id].name}\n§8Equip from inventory`);
   form.button("§7Close");
   const response = await form.show(player);
@@ -182,6 +234,8 @@ async function openPouch(player) {
   }
   if (index === 0) return void openStats(player);
   index--;
+  if (index === 0) return void openAccessories(player);
+  index--;
   const id = available[index];
   if (!id) return;
   const slot = findRingSlot(player, id);
@@ -192,17 +246,43 @@ function heldDiamondTool(player) {
   const item = player.getComponent("minecraft:equippable")?.getEquipment(EquipmentSlot.Mainhand);
   return !!item && item.typeId.startsWith("minecraft:diamond_") && ["sword", "axe", "pickaxe", "shovel", "hoe"].some(name => item.typeId.endsWith(name));
 }
+function heldAxe(player) { return player.getComponent("minecraft:equippable")?.getEquipment(EquipmentSlot.Mainhand)?.typeId?.endsWith("_axe") === true; }
 
 const useTick = new Map();
+function structureChestKind(block) {
+  const id=block?.typeId||""; if(!id.includes("chest")&&!id.includes("barrel"))return "";
+  const dim=block.dimension, p=block.location;
+  if(dim.id==="minecraft:nether") {
+    let blackstone=0; for(let x=-5;x<=5;x+=2)for(let y=-3;y<=3;y+=2)for(let z=-5;z<=5;z+=2){const bid=safe(()=>dim.getBlock({x:p.x+x,y:p.y+y,z:p.z+z})?.typeId)||"";if(bid.includes("blackstone")||bid.includes("gilded_blackstone"))blackstone++;}
+    if(blackstone>=4)return "bastion";
+  }
+  if(dim.id==="minecraft:overworld"&&p.y<64) {
+    let rails=0; for(let x=-6;x<=6;x+=2)for(let y=-3;y<=3;y++)for(let z=-6;z<=6;z+=2){const bid=safe(()=>dim.getBlock({x:p.x+x,y:p.y+y,z:p.z+z})?.typeId)||"";if(bid.includes("rail"))rails++;}
+    if(rails>=2)return "mineshaft";
+  }
+  return "";
+}
+function injectAccessoryChest(block) {
+  const kind=structureChestKind(block); if(!kind)return;
+  const p=block.location,key=`${block.dimension.id}:${p.x},${p.y},${p.z}`;
+  let seen=[];try{seen=JSON.parse(String(world.getDynamicProperty(ACCESSORY_CHESTS)||"[]"));}catch{}
+  if(seen.includes(key))return; seen.push(key);if(seen.length>500)seen=seen.slice(-500);world.setDynamicProperty(ACCESSORY_CHESTS,JSON.stringify(seen));
+  if(Math.random()>=.20)return;
+  const id=kind==="bastion"?"cursefall:piglin_gloves":"cursefall:hermes_boots";
+  const container=block.getComponent("minecraft:inventory")?.container; if(!container)return;
+  const leftover=container.addItem(new ItemStack(id,1));if(leftover)block.dimension.spawnItem(leftover,{x:p.x+.5,y:p.y+1,z:p.z+.5});
+}
 function handleRingUse(player, id) {
   if (player?.typeId !== "minecraft:player") return;
-  if (id !== POUCH && !RINGS[id]) return;
+  if (id !== POUCH && !RINGS[id] && !ACCESSORIES[id]) return;
   const key = `${player.id}:${id}`;
   if (useTick.get(key) === system.currentTick) return;
   useTick.set(key, system.currentTick);
   if (id === POUCH) return void openPouch(player);
   const slot = player.selectedSlotIndex;
-  if (inventory(player)?.getItem(slot)?.typeId === id) equipFromSlot(player, slot);
+  if (inventory(player)?.getItem(slot)?.typeId === id) {
+    if(ACCESSORIES[id]) equipAccessoryFromSlot(player,slot); else equipFromSlot(player, slot);
+  }
 }
 
 export function installRingSystem() {
@@ -211,6 +291,19 @@ export function installRingSystem() {
   world.afterEvents.itemUse.subscribe(event => {
     handleRingUse(event.source, event.itemStack?.typeId);
   });
+  safe(()=>world.beforeEvents.playerInteractWithBlock.subscribe(event=>system.run(()=>safe(()=>injectAccessoryChest(event.block)))));
+  safe(()=>world.beforeEvents.playerInteractWithEntity.subscribe(event=>{
+    const player=event.player,target=event.target,item=event.itemStack;
+    if(target?.typeId!=="minecraft:villager_v2"||!player?.isSneaking||item?.typeId!=="minecraft:emerald"||item.amount<20)return;
+    const profession=Number(target.getComponent("minecraft:mark_variant")?.value??-1);
+    if(![8,9,10].includes(profession)&&!String(target.nameTag||"").toLowerCase().includes("blacksmith"))return;
+    event.cancel=true;system.run(()=>safe(()=>{
+      const inv=inventory(player),slot=player.selectedSlotIndex,stack=inv?.getItem(slot);if(!stack||stack.typeId!=="minecraft:emerald"||stack.amount<20)return;
+      if(stack.amount===20)inv.setItem(slot,undefined);else{stack.amount-=20;inv.setItem(slot,stack);}
+      const leftover=inv.addItem(new ItemStack("cursefall:melee_emblem",1));if(leftover)player.dimension.spawnItem(leftover,player.location);
+      player.playSound("random.orb",{pitch:1.1,volume:.8});player.sendMessage("§6[Blacksmith Trade]§r Traded §a20 Emeralds§r for a §cMelee Emblem§r.");
+    }));
+  }));
 
   const bowStarted = new Map();
   const breathArrows = new Set();
@@ -225,7 +318,7 @@ export function installRingSystem() {
       if (owner?.typeId !== "minecraft:player") return;
       if (grants(owner, "cursefall:dragon_breath_ring")) breathArrows.add(event.entity);
       const elapsed = system.currentTick - Number(bowStarted.get(owner.id) || system.currentTick);
-      if (grants(owner, "cursefall:feather_ring") && elapsed >= 18 && elapsed < 20) {
+      if ((grants(owner, "cursefall:feather_ring") || hasAccessory(owner,"cursefall:quiver")) && elapsed >= 18 && elapsed < 20) {
         const velocity = event.entity.getVelocity();
         event.entity.applyImpulse({ x: velocity.x * 0.112, y: velocity.y * 0.112, z: velocity.z * 0.112 });
       }
@@ -265,6 +358,9 @@ export function installRingSystem() {
     const victim = event.hurtEntity;
     const attacker = event.damageSource?.damagingEntity;
     if (victim?.typeId === "minecraft:player") {
+      if (hasAccessory(victim,"cursefall:hardened_shell")) {
+        system.run(() => safe(() => victim.getComponent("minecraft:health")?.setCurrentValue(Math.min(victim.getComponent("minecraft:health").effectiveMax, victim.getComponent("minecraft:health").currentValue + event.damage * 0.08))));
+      }
       if (grants(victim, "cursefall:copper_ring") && event.damageSource?.cause === EntityDamageCause.lightning) {
         system.run(() => safe(() => victim.getComponent("minecraft:health")?.setCurrentValue(Math.min(victim.getComponent("minecraft:health").effectiveMax, victim.getComponent("minecraft:health").currentValue + event.damage))));
       }
@@ -298,6 +394,13 @@ export function installRingSystem() {
     }
     if (attacker?.typeId === "minecraft:player" && grants(attacker, "cursefall:blaze_ring")) safe(() => victim.setOnFire(12, true));
     const projectile = event.damageSource?.damagingProjectile;
+    if(attacker?.typeId==="minecraft:player"&&!damageGuard.has(victim.id)) {
+      let accessoryBonus=0;
+      if(projectile&&hasAccessory(attacker,"cursefall:sturdy_string")) accessoryBonus+=event.damage*.10;
+      if(!projectile&&hasAccessory(attacker,"cursefall:melee_emblem")) accessoryBonus+=event.damage*.10;
+      if(!projectile&&heldAxe(attacker)&&hasAccessory(attacker,"cursefall:piglin_gloves")) accessoryBonus+=event.damage*.50;
+      if(accessoryBonus>0){damageGuard.add(victim.id);system.run(()=>{safe(()=>victim.applyDamage(accessoryBonus,{cause:EntityDamageCause.entityAttack,damagingEntity:attacker}));damageGuard.delete(victim.id);});}
+    }
     let endBonus = 0;
     if (attacker?.typeId === "minecraft:player" && projectile && grants(attacker, "cursefall:endstone_ring")) endBonus += event.damage * 0.12;
     if (attacker?.typeId === "minecraft:player" && projectile?.typeId === "minecraft:arrow" && grants(attacker, "cursefall:dragon_breath_ring")) endBonus += 3;
@@ -326,6 +429,13 @@ export function installRingSystem() {
   world.afterEvents.entityDie.subscribe(event => {
     const player = event.damageSource?.damagingEntity;
     if (player?.typeId === "minecraft:player" && grants(player, "cursefall:quartz_ring")) system.run(() => safe(() => player.addExperience(mobXp(event.deadEntity.typeId))));
+    if(player?.typeId!=="minecraft:player")return;
+    const drops={
+      "minecraft:iron_golem":["cursefall:iron_heart",.20], "minecraft:bee":["cursefall:antidote",.10],
+      "minecraft:skeleton":["cursefall:quiver",.05], "minecraft:stray":["cursefall:quiver",.05],
+      "minecraft:spider":["cursefall:sturdy_string",.05], "minecraft:cave_spider":["cursefall:sturdy_string",.05]
+    };
+    const drop=drops[event.deadEntity.typeId]; if(drop&&Math.random()<drop[1]) system.run(()=>safe(()=>event.deadEntity.dimension.spawnItem(new ItemStack(drop[0],1),event.deadEntity.location)));
   });
 
   const oreXp = id => {
@@ -359,6 +469,16 @@ export function installRingSystem() {
   system.runInterval(() => {
     for (const player of world.getAllPlayers()) safe(() => {
       if (grants(player, "cursefall:iron_ring")) player.addEffect("resistance", 25, { amplifier: 0, showParticles: false });
+      if (hasAccessory(player,"cursefall:iron_heart")) player.addEffect("resistance",25,{amplifier:0,showParticles:false});
+      if (hasAccessory(player,"cursefall:antidote")) safe(()=>player.removeEffect("poison"));
+      const wearingHermes=hasAccessory(player,"cursefall:hermes_boots");
+      const previousHermes=hermesState.get(player.id);
+      if(previousHermes===undefined)hermesState.set(player.id,wearingHermes);
+      if((previousHermes===undefined&&wearingHermes)||(previousHermes!==undefined&&previousHermes!==wearingHermes)){
+        const movement=player.getComponent("minecraft:movement");
+        if(movement?.setCurrentValue&&movement.defaultValue)movement.setCurrentValue(movement.defaultValue*(wearingHermes?1.10:1));
+        hermesState.set(player.id,wearingHermes);
+      }
       if (grants(player, "cursefall:gold_ring")) player.addEffect("haste", 25, { amplifier: 0, showParticles: false });
       if (grants(player, "cursefall:farmers_ring")) player.addEffect("saturation", 25, { amplifier: 0, showParticles: false });
       if (grants(player, "cursefall:magma_ring")) player.addEffect("fire_resistance", 25, { amplifier: 0, showParticles: false });

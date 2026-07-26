@@ -1,0 +1,39 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "cursefall:pillager_healer",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/pillagers/pillager_healer"
+      },
+      "geometry": {
+        "default": "geometry.cursefall.pillager_healer"
+      },
+      "animations": {
+        "walk": "animation.cursefall.pillager.walk",
+        "look": "animation.cursefall.pillager.look",
+        "hold": "animation.cursefall.healer.hold"
+      },
+      "scripts": {
+        "animate": [
+          {
+            "walk": "q.is_moving"
+          },
+          "look",
+          "hold"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "enable_attachables": true,
+      "spawn_egg": {
+        "base_color": "#d9d3c0",
+        "overlay_color": "#4ac27a"
+      }
+    }
+  }
+}

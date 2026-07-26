@@ -1,0 +1,10 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:entity": { "description": { "identifier": "cursefall:lunaris", "is_spawnable": false, "is_summonable": true }, "components": {
+    "minecraft:type_family": { "family": ["mob","monster","boss","celestial","lunaris"] }, "minecraft:health": { "value": 260, "max": 260 }, "minecraft:attack": { "damage": 7 },
+    "minecraft:movement": { "value": 0.18 }, "minecraft:can_fly": {}, "minecraft:navigation.fly": { "can_path_over_water": true, "can_pass_doors": true }, "minecraft:physics": { "has_gravity": false },
+    "minecraft:collision_box": { "width": 0.8, "height": 2.4 }, "minecraft:knockback_resistance": { "value": 0.8 }, "minecraft:follow_range": { "value": 72 },
+    "minecraft:behavior.float": { "priority": 0 }, "minecraft:behavior.hurt_by_target": { "priority": 1 }, "minecraft:behavior.nearest_attackable_target": { "priority": 2, "must_see": false, "entity_types": [{ "filters": { "test": "is_family", "subject": "other", "value": "player" }, "max_dist": 72 }] },
+    "minecraft:persistent": {}, "minecraft:nameable": {}, "minecraft:boss": { "name": "§bLunaris, Eye of the Moon", "hud_range": 72 }, "minecraft:experience_reward": { "on_death": "query.last_hit_by_player ? 150 : 0" }
+  }}
+}

@@ -6,6 +6,13 @@ import { EXTENDED_CURSES, createExtendedRuntime } from "./extended.js";
 import { installRingSystem } from "./rings.js";
 import { installArtifactSystem } from "./artifacts.js";
 import { installCelestialSystem } from "./celestial.js";
+import { installWeaponSystem } from "./weapons.js";
+import { installJungleDungeonSystem } from "./jungle_dungeons.js";
+import { installAscendedRaidSystem } from "./ascended_raids.js";
+import { installBossAttackStudio } from "./boss_attack_patterns.generated.js";
+import { installBoonmasterSystem } from "./boon_master.js";
+import { installBoonSystem, hasBoon, resetBoonProgression } from "./boons.js";
+import { installFallenBeholderSystem } from "./fallen_beholder.js";
 
 const P = "cursefall:";
 const ACTIVE = P + "active";
@@ -82,6 +89,13 @@ const cooldown = new Map();
 installRingSystem();
 installArtifactSystem();
 installCelestialSystem();
+installWeaponSystem();
+installJungleDungeonSystem();
+installAscendedRaidSystem();
+installBossAttackStudio();
+installBoonmasterSystem();
+installBoonSystem({ allCursesActive: () => active.size === TOTAL_CURSES });
+installFallenBeholderSystem();
 
 const now = () => system.currentTick;
 const has = id => active.has(id);
@@ -322,7 +336,7 @@ function projectileOwner(ev) {
   return (valid(projectile) ? safe(() => projectile.getComponent("minecraft:projectile")?.owner) : undefined) ?? direct;
 }
 
-const extended = createExtendedRuntime({ has, activeCount: () => active.size, valid, safe, isPlayer, hostile, dir, ready, extraDamage });
+const extended = createExtendedRuntime({ has, hasBoon, activeCount: () => active.size, valid, safe, isPlayer, hostile, dir, ready, extraDamage });
 
 world.afterEvents.entitySpawn.subscribe(ev => system.run(() => handleSpawn(ev.entity)));
 
@@ -441,8 +455,9 @@ system.afterEvents.scriptEventReceive.subscribe(ev => {
   if (ev.id === "cursefall:reroll" && offer.length) { rollOffer(); tell("Today's three choices were rerolled by an operator."); }
   if (ev.id === "cursefall:reset") {
     active.clear(); offer = []; chooserName = ""; world.setDynamicProperty(LAST_DAY, undefined); save();
+    resetBoonProgression();
     safe(() => world.getDimension("overworld").runCommand("gamerule naturalregeneration true"));
-    tell("All curses and the daily timer were reset.");
+    tell("All curses, Boons, boss gates, and daily timers were reset.");
   }
 });
 
@@ -462,18 +477,18 @@ function combatTick() {
       });
       if (has(22) && (id.includes("zombie") || id.includes("skeleton") || id === "minecraft:husk" || id === "minecraft:drowned")) safe(() => e.addEffect("fire_resistance", 80, { amplifier: 0, showParticles: false }));
       if (!target) continue;
-      if (has(6) && ["minecraft:cow", "minecraft:pig", "minecraft:chicken"].includes(id) && ready(e, "farm_hit", 25)) safe(() => {
+      if (has(6) && !hasBoon(3) && ["minecraft:cow", "minecraft:pig", "minecraft:chicken"].includes(id) && ready(e, "farm_hit", 25)) safe(() => {
         const d = dir(e.location, target.location); e.applyImpulse({ x: d.x * 0.25, y: 0.12, z: d.z * 0.25 });
         if (Math.hypot(target.location.x-e.location.x, target.location.y-e.location.y, target.location.z-e.location.z) < 2.2) extraDamage(target, id === "minecraft:chicken" ? 2 : 4, e);
       });
       if (has(23) && (id === "minecraft:spider" || id === "minecraft:cave_spider") && ready(e, "charge", 200)) safe(() => {
         const d = dir(e.location, target.location); e.applyImpulse({ x: d.x * 1.15, y: 0.28, z: d.z * 1.15 });
       });
-      if (has(34) && id === "minecraft:goat" && ready(e, "grudge", 25)) safe(() => {
+      if (has(34) && !hasBoon(3) && id === "minecraft:goat" && ready(e, "grudge", 25)) safe(() => {
         const d = dir(e.location, target.location); e.applyImpulse({ x: d.x * 0.38, y: 0.10, z: d.z * 0.38 });
         if (Math.hypot(target.location.x-e.location.x, target.location.y-e.location.y, target.location.z-e.location.z) < 2.3) extraDamage(target, 5, e);
       });
-      if (has(36) && isNight() && id === "minecraft:wolf" && ready(e, "moon_hunt", 25)) safe(() => {
+      if (has(36) && !hasBoon(3) && isNight() && id === "minecraft:wolf" && ready(e, "moon_hunt", 25)) safe(() => {
         const d = dir(e.location, target.location); e.applyImpulse({ x: d.x * 0.42, y: 0.10, z: d.z * 0.42 });
         if (Math.hypot(target.location.x-e.location.x, target.location.y-e.location.y, target.location.z-e.location.z) < 2.2) extraDamage(target, 4, e);
       });
@@ -488,7 +503,7 @@ function combatTick() {
         if (b && (b.typeId.includes("ice") || b.typeId.includes("snow"))) p.addEffect("slowness", 60, { amplifier: 1, showParticles: false });
       }
       if (has(38) && dimName === "nether") p.addEffect("weakness", 60, { amplifier: 0, showParticles: false });
-      if (has(48)) p.addEffect("hunger", 60, { amplifier: 0, showParticles: false });
+      if (has(48) && !hasBoon(2)) p.addEffect("hunger", 60, { amplifier: 0, showParticles: false });
       if (has(50) && dimName === "the_end" && now() % 200 < 20) p.addEffect("blindness", 80, { amplifier: 0 });
     });
   }

@@ -1,0 +1,14 @@
+{
+  "concept_sha256": "1a51f4073d5aa696ce22d0aaa7430a3bbbe63dce5d89802a39b42ce90626e441",
+  "texture_sha256": "3e3c1a79000012db9f55867918a5ff303fdc7cb80f2410b25328805e425fdc7a",
+  "faces_checked": 336,
+  "concept_pixel_only": true,
+  "opaque_faces_and_gutters": true,
+  "palette_checks": {
+    "red_corruption": true,
+    "void_purple": true,
+    "mutant_green": true,
+    "bone": true,
+    "gold": true
+  }
+}

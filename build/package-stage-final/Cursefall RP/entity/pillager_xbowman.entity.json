@@ -1,0 +1,40 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "cursefall:pillager_xbowman",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/pillagers/pillager_xbowman"
+      },
+      "geometry": {
+        "default": "geometry.cursefall.pillager_xbowman"
+      },
+      "animations": {
+        "walk": "animation.cursefall.pillager.walk",
+        "look": "animation.cursefall.pillager.look",
+        "hold": "animation.cursefall.xbowman.hold"
+      },
+      "scripts": {
+        "animate": [
+          {
+            "walk": "q.is_moving"
+          },
+          "look",
+          "hold"
+        ],
+        "scale": "1.41"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "enable_attachables": true,
+      "spawn_egg": {
+        "base_color": "#59605a",
+        "overlay_color": "#301b16"
+      }
+    }
+  }
+}

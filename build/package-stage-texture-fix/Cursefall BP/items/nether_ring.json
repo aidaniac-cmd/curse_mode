@@ -1,0 +1,15 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:item": {
+    "description": { "identifier": "cursefall:nether_ring", "menu_category": { "category": "items" } },
+    "components": {
+      "minecraft:display_name": { "value": "§l§4Ring of the Nether" },
+      "minecraft:icon": { "textures": { "default": "nether_ring" } },
+      "minecraft:max_stack_size": 16,
+      "minecraft:interact_button": "Equip Ring",
+      "minecraft:use_modifiers": { "use_duration": 0.05, "movement_modifier": 1.0 },
+      "minecraft:hover_text_color": "red",
+      "minecraft:glint": true
+    }
+  }
+}

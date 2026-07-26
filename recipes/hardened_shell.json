@@ -1,0 +1,10 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shapeless": {
+    "description": { "identifier": "cursefall:hardened_shell_recipe" },
+    "unlock": { "context": "AlwaysUnlocked" },
+    "tags": ["crafting_table"],
+    "ingredients": [{ "item": "minecraft:netherite_ingot" }, { "item": "minecraft:turtle_helmet" }],
+    "result": { "item": "cursefall:hardened_shell", "count": 1 }
+  }
+}

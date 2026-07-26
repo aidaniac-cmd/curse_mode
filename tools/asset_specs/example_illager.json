@@ -1,0 +1,41 @@
+{
+  "$schema": "minecraft_asset_studio.schema.json",
+  "name": "studio_example_illager",
+  "texture_size": [64, 64],
+  "padding": 1,
+  "uv_mode": "box",
+  "pixels_per_model_unit": 1,
+  "materials": {
+    "skin": {"base":"#969a93","light":"#b7bbb2","shadow":"#6f746e","pattern":"solid","variation":17},
+    "coat": {"base":"#302d2c","light":"#514c49","shadow":"#1f1e1e","accent":"#6f363d","pattern":"cloth"},
+    "leather": {"base":"#594027","light":"#7d5b34","shadow":"#35271c","accent":"#a27a49","pattern":"leather"},
+    "iron": {"base":"#737977","light":"#a4aaa7","shadow":"#444948","accent":"#d2d5cf","pattern":"armor"},
+    "gold": {"base":"#be8f2a","light":"#e8bc41","shadow":"#815b19","accent":"#ffe28a","pattern":"metal"}
+  },
+  "geometry": {
+    "description": {
+      "identifier": "geometry.cursefall.studio_example_illager",
+      "visible_bounds_width": 2.5,
+      "visible_bounds_height": 2.5,
+      "visible_bounds_offset": [0, 1.25, 0]
+    },
+    "bones": [
+      {"name":"root","pivot":[0,0,0]},
+      {"name":"body","parent":"root","pivot":[0,12,0],"cubes":[
+        {"origin":[-4,12,-3],"size":[8,12,6],"material":"coat","motifs":{"north":"vertical_trim"}}
+      ]},
+      {"name":"head","parent":"body","pivot":[0,24,0],"cubes":[
+        {"origin":[-4,24,-4],"size":[8,8,8],"material":"skin","motifs":{"north":"illager_face"}},
+        {"origin":[-1.5,25,-6],"size":[3,5,2],"material":"skin"}
+      ]},
+      {"name":"rightArm","parent":"body","pivot":[-5,22,0],"cubes":[{"origin":[-8,12,-2],"size":[4,12,4],"material":"coat"}]},
+      {"name":"leftArm","parent":"body","pivot":[5,22,0],"cubes":[{"origin":[4,12,-2],"size":[4,12,4],"material":"coat"}]},
+      {"name":"rightLeg","parent":"root","pivot":[-2,12,0],"cubes":[{"origin":[-4,0,-2],"size":[4,12,4],"material":"coat"}]},
+      {"name":"leftLeg","parent":"root","pivot":[2,12,0],"cubes":[{"origin":[0,0,-2],"size":[4,12,4],"material":"coat"}]},
+      {"name":"pauldrons","parent":"body","pivot":[0,22,0],"cubes":[
+        {"origin":[-9,19,-3],"size":[6,5,6],"material":"iron","motifs":{"north":"rivet_plate"}},
+        {"origin":[3,19,-3],"size":[6,5,6],"material":"gold","motifs":{"north":["rivet_plate","gold_trim"]}}
+      ]}
+    ]
+  }
+}

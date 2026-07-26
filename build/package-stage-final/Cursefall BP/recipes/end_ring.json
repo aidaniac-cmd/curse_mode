@@ -1,0 +1,20 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": { "identifier": "cursefall:end_ring_recipe" },
+    "unlock": { "context": "AlwaysUnlocked" },
+    "tags": ["crafting_table"],
+    "pattern": ["ESP", "C H", "FBD"],
+    "key": {
+      "E": { "item": "cursefall:endstone_ring" },
+      "S": { "item": "cursefall:shulker_ring" },
+      "P": { "item": "cursefall:enderpearl_ring" },
+      "C": { "item": "cursefall:crying_obsidian_ring" },
+      "H": { "item": "cursefall:phantom_ring" },
+      "F": { "item": "cursefall:feather_ring" },
+      "B": { "item": "cursefall:dragon_breath_ring" },
+      "D": { "item": "cursefall:endcrystal_ring" }
+    },
+    "result": { "item": "cursefall:end_ring", "count": 1 }
+  }
+}

@@ -1,0 +1,1177 @@
+{
+  "pattern_count": 28,
+  "animation_count": 9,
+  "bosses": [
+    "cursefall:astraeus",
+    "cursefall:boon_master",
+    "cursefall:helion",
+    "cursefall:lunaris",
+    "cursefall:mutant",
+    "cursefall:pillager_commando",
+    "cursefall:pillager_hulkguard",
+    "cursefall:pillager_king",
+    "minecraft:ender_dragon",
+    "minecraft:warden",
+    "minecraft:wither"
+  ],
+  "per_boss": {
+    "cursefall:mutant": {
+      "patterns": 4,
+      "average_cooldown": 106.5,
+      "operations": 18
+    },
+    "cursefall:astraeus": {
+      "patterns": 4,
+      "average_cooldown": 119.0,
+      "operations": 16
+    },
+    "cursefall:helion": {
+      "patterns": 3,
+      "average_cooldown": 79.33,
+      "operations": 12
+    },
+    "cursefall:lunaris": {
+      "patterns": 3,
+      "average_cooldown": 68.67,
+      "operations": 9
+    },
+    "cursefall:boon_master": {
+      "patterns": 3,
+      "average_cooldown": 125.33,
+      "operations": 14
+    },
+    "cursefall:pillager_king": {
+      "patterns": 2,
+      "average_cooldown": 98.0,
+      "operations": 8
+    },
+    "minecraft:wither": {
+      "patterns": 3,
+      "average_cooldown": 104.67,
+      "operations": 11
+    },
+    "minecraft:ender_dragon": {
+      "patterns": 3,
+      "average_cooldown": 118.0,
+      "operations": 10
+    },
+    "cursefall:pillager_commando": {
+      "patterns": 1,
+      "average_cooldown": 70.0,
+      "operations": 3
+    },
+    "cursefall:pillager_hulkguard": {
+      "patterns": 1,
+      "average_cooldown": 92.0,
+      "operations": 3
+    },
+    "minecraft:warden": {
+      "patterns": 1,
+      "average_cooldown": 112.0,
+      "operations": 5
+    }
+  },
+  "operation_counts": {
+    "beam_burst": 3,
+    "dash": 5,
+    "fan_projectiles": 15,
+    "meteor_ring": 2,
+    "pull_players": 6,
+    "ring_particles": 14,
+    "ring_projectiles": 10,
+    "shockwave": 15,
+    "sound": 20,
+    "summon_ring": 1,
+    "target_effect": 10,
+    "target_markers": 8
+  },
+  "patterns": [
+    {
+      "id": "mutant_earthbreaker",
+      "boss": "cursefall:mutant",
+      "label": "Earthbreaker Slam",
+      "cooldown": 104,
+      "animation": "earthbreaker_slam",
+      "phase": "all",
+      "steps": [
+        {
+          "delay": 0,
+          "op": "sound",
+          "sound": "mob.warden.sonic_boom",
+          "volume": 1.1,
+          "pitch": 0.65
+        },
+        {
+          "delay": 4,
+          "op": "ring_particles",
+          "particle": "minecraft:basic_smoke_particle",
+          "radius": 4,
+          "count": 14
+        },
+        {
+          "delay": 10,
+          "op": "ring_particles",
+          "particle": "minecraft:knockback_roar_particle",
+          "radius": 6.5,
+          "count": 18
+        },
+        {
+          "delay": 18,
+          "op": "shockwave",
+          "radius": 7.5,
+          "damage": 18,
+          "launch": 1.05,
+          "particle": "minecraft:mob_portal"
+        },
+        {
+          "delay": 25,
+          "op": "ring_projectiles",
+          "projectile": "cursefall:wither_soul_lance",
+          "count": 10,
+          "radius": 6.5,
+          "speed": 1.35
+        },
+        {
+          "delay": 38,
+          "op": "shockwave",
+          "radius": 4.5,
+          "damage": 9,
+          "launch": 0.45,
+          "particle": "minecraft:basic_smoke_particle"
+        }
+      ]
+    },
+    {
+      "id": "mutant_void_vortex",
+      "boss": "cursefall:mutant",
+      "label": "Void Vortex",
+      "cooldown": 136,
+      "animation": "void_vortex",
+      "phase": "enraged",
+      "steps": [
+        {
+          "delay": 0,
+          "op": "sound",
+          "sound": "mob.endermen.stare",
+          "volume": 1.0,
+          "pitch": 0.7
+        },
+        {
+          "delay": 5,
+          "op": "ring_particles",
+          "particle": "minecraft:mob_portal",
+          "radius": 6,
+          "count": 18
+        },
+        {
+          "delay": 14,
+          "op": "pull_players",
+          "radius": 12,
+          "strength": 1.15
+        },
+        {
+          "delay": 24,
+          "op": "ring_projectiles",
+          "projectile": "cursefall:dragon_rift_orb",
+          "count": 8,
+          "radius": 8,
+          "speed": 1.2
+        },
+        {
+          "delay": 36,
+          "op": "shockwave",
+          "radius": 6.5,
+          "damage": 14,
+          "launch": 0.65,
+          "particle": "minecraft:mob_portal"
+        }
+      ]
+    },
+    {
+      "id": "astraeus_starfall",
+      "boss": "cursefall:astraeus",
+      "label": "Starfall Array",
+      "cooldown": 148,
+      "animation": "starfall_cast",
+      "phase": "all",
+      "steps": [
+        {
+          "delay": 0,
+          "op": "sound",
+          "sound": "cursefall.astraeus_charge",
+          "volume": 1.2,
+          "pitch": 0.72
+        },
+        {
+          "delay": 8,
+          "op": "target_markers",
+          "particle": "minecraft:critical_hit_emitter",
+          "radius": 3,
+          "count": 9
+        },
+        {
+          "delay": 18,
+          "op": "target_markers",
+          "particle": "minecraft:mob_portal",
+          "radius": 6,
+          "count": 12
+        },
+        {
+          "delay": 30,
+          "op": "meteor_ring",
+          "projectile": "cursefall:dragon_rift_orb",
+          "count": 7,
+          "radius": 7,
+          "height": 14,
+          "speed": 1.7
+        },
+        {
+          "delay": 62,
+          "op": "shockwave",
+          "radius": 9,
+          "damage": 21,
+          "launch": 1.0,
+          "particle": "minecraft:huge_explosion_emitter"
+        }
+      ]
+    },
+    {
+      "id": "astraeus_laser_crown",
+      "boss": "cursefall:astraeus",
+      "label": "Laser Crown",
+      "cooldown": 108,
+      "animation": "lunar_beam",
+      "phase": "all",
+      "steps": [
+        {
+          "delay": 0,
+          "op": "sound",
+          "sound": "cursefall.celestial_laser",
+          "volume": 0.8,
+          "pitch": 1.0
+        },
+        {
+          "delay": 4,
+          "op": "ring_particles",
+          "particle": "minecraft:critical_hit_emitter",
+          "radius": 4,
+          "count": 12
+        },
+        {
+          "delay": 10,
+          "op": "fan_projectiles",
+          "projectile": "cursefall:celestial_laser",
+          "count": 9,
+          "spread": 0.58,
+          "speed": 2.1
+        },
+        {
+          "delay": 24,
+          "op": "fan_projectiles",
+          "projectile": "cursefall:celestial_laser",
+          "count": 7,
+          "spread": 0.42,
+          "speed": 2.25
+        },
+        {
+          "delay": 36,
+          "op": "target_effect",
+          "effect": "slowness",
+          "duration": 45,
+          "amplifier": 0
+        }
+      ]
+    },
+    {
+      "id": "helion_solar_lance",
+      "boss": "cursefall:helion",
+      "label": "Solar Lance Dash",
+      "cooldown": 84,
+      "animation": "blade_dash",
+      "phase": "all",
+      "steps": [
+        {
+          "delay": 0,
+          "op": "sound",
+          "sound": "cursefall.helion_dash",
+          "volume": 1.15,
+          "pitch": 1.05
+        },
+        {
+          "delay": 5,
+          "op": "ring_particles",
+          "particle": "minecraft:lava_particle",
+          "radius": 3,
+          "count": 10
+        },
+        {
+          "delay": 10,
+          "op": "dash",
+          "strength": 2.35,
+          "lift": 0.25
+        },
+        {
+          "delay": 16,
+          "op": "shockwave",
+          "radius": 4.5,
+          "damage": 15,
+          "launch": 0.55,
+          "particle": "minecraft:lava_particle"
+        },
+        {
+          "delay": 22,
+          "op": "fan_projectiles",
+          "projectile": "cursefall:helion_fireball",
+          "count": 5,
+          "spread": 0.38,
+          "speed": 1.35
+        }
+      ]
+    },
+    {
+      "id": "lunaris_moon_thread",
+      "boss": "cursefall:lunaris",
+      "label": "Moon Thread Beam",
+      "cooldown": 66,
+      "animation": "lunar_beam",
+      "phase": "all",
+      "steps": [
+        {
+          "delay": 0,
+          "op": "sound",
+          "sound": "cursefall.celestial_laser",
+          "volume": 0.7,
+          "pitch": 1.35
+        },
+        {
+          "delay": 3,
+          "op": "target_markers",
+          "particle": "minecraft:mob_portal",
+          "radius": 2.5,
+          "count": 8
+        },
+        {
+          "delay": 9,
+          "op": "beam_burst",
+          "projectile": "cursefall:celestial_laser",
+          "count": 4,
+          "interval": 5,
+          "speed": 2.35
+        },
+        {
+          "delay": 31,
+          "op": "target_effect",
+          "effect": "slowness",
+          "duration": 55,
+          "amplifier": 1
+        }
+      ]
+    },
+    {
+      "id": "boon_master_tithe_cage",
+      "boss": "cursefall:boon_master",
+      "label": "Tithe Cage",
+      "cooldown": 126,
+      "animation": "boon_tithe",
+      "phase": "all",
+      "steps": [
+        {
+          "delay": 0,
+          "op": "sound",
+          "sound": "random.anvil_land",
+          "volume": 1.0,
+          "pitch": 0.7
+        },
+        {
+          "delay": 5,
+          "op": "ring_particles",
+          "particle": "minecraft:villager_happy",
+          "radius": 8,
+          "count": 24
+        },
+        {
+          "delay": 15,
+          "op": "pull_players",
+          "radius": 12,
+          "strength": 1.1
+        },
+        {
+          "delay": 25,
+          "op": "ring_projectiles",
+          "projectile": "cursefall:celestial_laser",
+          "count": 12,
+          "radius": 8,
+          "speed": 1.55
+        },
+        {
+          "delay": 38,
+          "op": "target_effect",
+          "effect": "weakness",
+          "duration": 90,
+          "amplifier": 1
+        }
+      ]
+    },
+    {
+      "id": "pillager_king_royal_volley",
+      "boss": "cursefall:pillager_king",
+      "label": "Royal Volley",
+      "cooldown": 112,
+      "animation": "royal_command",
+      "phase": "all",
+      "steps": [
+        {
+          "delay": 0,
+          "op": "sound",
+          "sound": "raid.horn",
+          "volume": 1.1,
+          "pitch": 0.9
+        },
+        {
+          "delay": 5,
+          "op": "ring_particles",
+          "particle": "minecraft:critical_hit_emitter",
+          "radius": 4,
+          "count": 10
+        },
+        {
+          "delay": 12,
+          "op": "fan_projectiles",
+          "projectile": "minecraft:arrow",
+          "count": 11,
+          "spread": 0.7,
+          "speed": 2.0
+        },
+        {
+          "delay": 26,
+          "op": "fan_projectiles",
+          "projectile": "minecraft:arrow",
+          "count": 7,
+          "spread": 0.38,
+          "speed": 2.25
+        },
+        {
+          "delay": 34,
+          "op": "summon_ring",
+          "entity": "cursefall:pillager_xbowman",
+          "count": 3,
+          "radius": 7
+        }
+      ]
+    },
+    {
+      "id": "wither_soul_cage",
+      "boss": "minecraft:wither",
+      "label": "Soul Cage",
+      "cooldown": 118,
+      "animation": "void_vortex",
+      "phase": "all",
+      "steps": [
+        {
+          "delay": 0,
+          "op": "sound",
+          "sound": "mob.wither.ambient",
+          "volume": 1.2,
+          "pitch": 0.65
+        },
+        {
+          "delay": 6,
+          "op": "ring_particles",
+          "particle": "minecraft:basic_smoke_particle",
+          "radius": 7.5,
+          "count": 18
+        },
+        {
+          "delay": 14,
+          "op": "ring_projectiles",
+          "projectile": "cursefall:wither_soul_lance",
+          "count": 12,
+          "radius": 7.5,
+          "speed": 1.55
+        },
+        {
+          "delay": 34,
+          "op": "pull_players",
+          "radius": 9,
+          "strength": 0.95
+        },
+        {
+          "delay": 42,
+          "op": "target_effect",
+          "effect": "wither",
+          "duration": 100,
+          "amplifier": 1
+        }
+      ]
+    },
+    {
+      "id": "dragon_rift_bloom",
+      "boss": "minecraft:ender_dragon",
+      "label": "Rift Bloom",
+      "cooldown": 138,
+      "animation": "starfall_cast",
+      "phase": "all",
+      "steps": [
+        {
+          "delay": 0,
+          "op": "sound",
+          "sound": "mob.enderdragon.growl",
+          "volume": 1.3,
+          "pitch": 0.72
+        },
+        {
+          "delay": 8,
+          "op": "target_markers",
+          "particle": "minecraft:mob_portal",
+          "radius": 5,
+          "count": 12
+        },
+        {
+          "delay": 18,
+          "op": "ring_projectiles",
+          "projectile": "cursefall:dragon_rift_orb",
+          "count": 14,
+          "radius": 9,
+          "speed": 1.25
+        },
+        {
+          "delay": 42,
+          "op": "shockwave",
+          "radius": 7,
+          "damage": 12,
+          "launch": 0.8,
+          "particle": "minecraft:mob_portal"
+        }
+      ]
+    },
+    {
+      "id": "mutant_bone_barrage",
+      "boss": "cursefall:mutant",
+      "label": "Bone Barrage",
+      "cooldown": 86,
+      "animation": "royal_command",
+      "phase": "all",
+      "steps": [
+        {
+          "delay": 0,
+          "op": "sound",
+          "sound": "mob.wither.shoot",
+          "volume": 1.0,
+          "pitch": 0.85
+        },
+        {
+          "delay": 4,
+          "op": "ring_particles",
+          "particle": "minecraft:basic_smoke_particle",
+          "radius": 3.5,
+          "count": 8
+        },
+        {
+          "delay": 8,
+          "op": "fan_projectiles",
+          "projectile": "cursefall:wither_soul_lance",
+          "count": 7,
+          "spread": 0.62,
+          "speed": 1.75
+        },
+        {
+          "delay": 20,
+          "op": "fan_projectiles",
+          "projectile": "cursefall:wither_soul_lance",
+          "count": 5,
+          "spread": 0.36,
+          "speed": 1.9
+        }
+      ]
+    },
+    {
+      "id": "mutant_rift_pincer",
+      "boss": "cursefall:mutant",
+      "label": "Rift Pincer",
+      "cooldown": 100,
+      "animation": "starfall_cast",
+      "phase": "enraged",
+      "steps": [
+        {
+          "delay": 0,
+          "op": "target_markers",
+          "particle": "minecraft:mob_portal",
+          "radius": 5,
+          "count": 10
+        },
+        {
+          "delay": 14,
+          "op": "ring_projectiles",
+          "projectile": "cursefall:dragon_rift_orb",
+          "count": 10,
+          "radius": 7,
+          "speed": 1.45
+        },
+        {
+          "delay": 34,
+          "op": "target_effect",
+          "effect": "wither",
+          "duration": 80,
+          "amplifier": 0
+        }
+      ]
+    },
+    {
+      "id": "astraeus_gravity_well",
+      "boss": "cursefall:astraeus",
+      "label": "Gravity Well",
+      "cooldown": 116,
+      "animation": "void_vortex",
+      "phase": "all",
+      "steps": [
+        {
+          "delay": 0,
+          "op": "sound",
+          "sound": "cursefall.astraeus_charge",
+          "volume": 1.2,
+          "pitch": 0.55
+        },
+        {
+          "delay": 6,
+          "op": "ring_particles",
+          "particle": "minecraft:mob_portal",
+          "radius": 8,
+          "count": 24
+        },
+        {
+          "delay": 18,
+          "op": "pull_players",
+          "radius": 14,
+          "strength": 1.7
+        },
+        {
+          "delay": 34,
+          "op": "shockwave",
+          "radius": 6.5,
+          "damage": 15,
+          "launch": 0.35,
+          "particle": "minecraft:mob_portal"
+        }
+      ]
+    },
+    {
+      "id": "astraeus_orbital_lances",
+      "boss": "cursefall:astraeus",
+      "label": "Orbital Lances",
+      "cooldown": 104,
+      "animation": "royal_command",
+      "phase": "all",
+      "steps": [
+        {
+          "delay": 0,
+          "op": "ring_particles",
+          "particle": "minecraft:critical_hit_emitter",
+          "radius": 7,
+          "count": 16
+        },
+        {
+          "delay": 12,
+          "op": "ring_projectiles",
+          "projectile": "cursefall:celestial_laser",
+          "count": 16,
+          "radius": 8,
+          "speed": 2.05
+        }
+      ]
+    },
+    {
+      "id": "helion_sunburst",
+      "boss": "cursefall:helion",
+      "label": "Sunburst",
+      "cooldown": 88,
+      "animation": "starfall_cast",
+      "phase": "all",
+      "steps": [
+        {
+          "delay": 0,
+          "op": "sound",
+          "sound": "cursefall.helion_dash",
+          "volume": 1.0,
+          "pitch": 1.25
+        },
+        {
+          "delay": 8,
+          "op": "ring_projectiles",
+          "projectile": "cursefall:helion_fireball",
+          "count": 12,
+          "radius": 3.5,
+          "speed": 1.1
+        },
+        {
+          "delay": 22,
+          "op": "shockwave",
+          "radius": 5,
+          "damage": 12,
+          "launch": 0.55,
+          "particle": "minecraft:lava_particle"
+        }
+      ]
+    },
+    {
+      "id": "helion_blade_wheel",
+      "boss": "cursefall:helion",
+      "label": "Blade Wheel",
+      "cooldown": 66,
+      "animation": "blade_dash",
+      "phase": "all",
+      "steps": [
+        {
+          "delay": 0,
+          "op": "dash",
+          "strength": 1.9,
+          "lift": 0.18
+        },
+        {
+          "delay": 8,
+          "op": "fan_projectiles",
+          "projectile": "cursefall:helion_fireball",
+          "count": 3,
+          "spread": 0.2,
+          "speed": 1.7
+        },
+        {
+          "delay": 14,
+          "op": "dash",
+          "strength": 1.35,
+          "lift": 0.12
+        },
+        {
+          "delay": 21,
+          "op": "shockwave",
+          "radius": 3.6,
+          "damage": 11,
+          "launch": 0.4,
+          "particle": "minecraft:critical_hit_emitter"
+        }
+      ]
+    },
+    {
+      "id": "lunaris_eclipse_snare",
+      "boss": "cursefall:lunaris",
+      "label": "Eclipse Snare",
+      "cooldown": 82,
+      "animation": "void_vortex",
+      "phase": "all",
+      "steps": [
+        {
+          "delay": 0,
+          "op": "ring_particles",
+          "particle": "minecraft:mob_portal",
+          "radius": 4.5,
+          "count": 18
+        },
+        {
+          "delay": 12,
+          "op": "target_effect",
+          "effect": "slowness",
+          "duration": 90,
+          "amplifier": 2
+        },
+        {
+          "delay": 18,
+          "op": "beam_burst",
+          "projectile": "cursefall:celestial_laser",
+          "count": 4,
+          "interval": 4,
+          "speed": 2.25
+        }
+      ]
+    },
+    {
+      "id": "lunaris_crescent_fan",
+      "boss": "cursefall:lunaris",
+      "label": "Crescent Fan",
+      "cooldown": 58,
+      "animation": "lunar_beam",
+      "phase": "all",
+      "steps": [
+        {
+          "delay": 2,
+          "op": "fan_projectiles",
+          "projectile": "cursefall:celestial_laser",
+          "count": 5,
+          "spread": 0.7,
+          "speed": 2.15
+        },
+        {
+          "delay": 14,
+          "op": "fan_projectiles",
+          "projectile": "cursefall:celestial_laser",
+          "count": 5,
+          "spread": 0.7,
+          "speed": 2.15
+        }
+      ]
+    },
+    {
+      "id": "boon_master_emerald_audit",
+      "boss": "cursefall:boon_master",
+      "label": "Emerald Audit",
+      "cooldown": 102,
+      "animation": "boon_ledger_cast",
+      "phase": "all",
+      "steps": [
+        {
+          "delay": 0,
+          "op": "sound",
+          "sound": "beacon.activate",
+          "volume": 0.9,
+          "pitch": 0.75
+        },
+        {
+          "delay": 4,
+          "op": "target_markers",
+          "particle": "minecraft:villager_happy",
+          "radius": 3,
+          "count": 10
+        },
+        {
+          "delay": 14,
+          "op": "beam_burst",
+          "projectile": "cursefall:celestial_laser",
+          "count": 5,
+          "interval": 5,
+          "speed": 2.15
+        },
+        {
+          "delay": 40,
+          "op": "target_effect",
+          "effect": "mining_fatigue",
+          "duration": 80,
+          "amplifier": 1
+        }
+      ]
+    },
+    {
+      "id": "boon_master_balance_due",
+      "boss": "cursefall:boon_master",
+      "label": "Balance Due",
+      "cooldown": 148,
+      "animation": "boon_balance_due",
+      "phase": "enraged",
+      "steps": [
+        {
+          "delay": 0,
+          "op": "sound",
+          "sound": "raid.horn",
+          "volume": 1.1,
+          "pitch": 0.65
+        },
+        {
+          "delay": 6,
+          "op": "ring_particles",
+          "particle": "minecraft:mob_portal",
+          "radius": 10,
+          "count": 28
+        },
+        {
+          "delay": 18,
+          "op": "pull_players",
+          "radius": 16,
+          "strength": 1.65
+        },
+        {
+          "delay": 32,
+          "op": "shockwave",
+          "radius": 7,
+          "damage": 18,
+          "launch": 1.15,
+          "particle": "minecraft:knockback_roar_particle"
+        },
+        {
+          "delay": 44,
+          "op": "ring_projectiles",
+          "projectile": "cursefall:dragon_rift_orb",
+          "count": 10,
+          "radius": 7,
+          "speed": 1.4
+        }
+      ]
+    },
+    {
+      "id": "pillager_king_gold_shock",
+      "boss": "cursefall:pillager_king",
+      "label": "Gold Shock",
+      "cooldown": 84,
+      "animation": "earthbreaker_slam",
+      "phase": "all",
+      "steps": [
+        {
+          "delay": 0,
+          "op": "sound",
+          "sound": "item.trident.thunder",
+          "volume": 1.0,
+          "pitch": 1.1
+        },
+        {
+          "delay": 13,
+          "op": "shockwave",
+          "radius": 6,
+          "damage": 14,
+          "launch": 0.75,
+          "particle": "minecraft:critical_hit_emitter"
+        },
+        {
+          "delay": 19,
+          "op": "target_effect",
+          "effect": "weakness",
+          "duration": 60,
+          "amplifier": 0
+        }
+      ]
+    },
+    {
+      "id": "pillager_commando_crossfire",
+      "boss": "cursefall:pillager_commando",
+      "label": "Crossfire",
+      "cooldown": 70,
+      "animation": "royal_command",
+      "phase": "all",
+      "steps": [
+        {
+          "delay": 0,
+          "op": "sound",
+          "sound": "crossbow.quick_charge.start",
+          "volume": 0.9,
+          "pitch": 1.0
+        },
+        {
+          "delay": 6,
+          "op": "fan_projectiles",
+          "projectile": "minecraft:arrow",
+          "count": 9,
+          "spread": 0.85,
+          "speed": 2.15
+        },
+        {
+          "delay": 16,
+          "op": "fan_projectiles",
+          "projectile": "minecraft:arrow",
+          "count": 7,
+          "spread": 0.55,
+          "speed": 2.25
+        }
+      ]
+    },
+    {
+      "id": "pillager_hulkguard_bulwark",
+      "boss": "cursefall:pillager_hulkguard",
+      "label": "Bulwark Quake",
+      "cooldown": 92,
+      "animation": "earthbreaker_slam",
+      "phase": "all",
+      "steps": [
+        {
+          "delay": 0,
+          "op": "sound",
+          "sound": "item.shield.block",
+          "volume": 1.2,
+          "pitch": 0.75
+        },
+        {
+          "delay": 12,
+          "op": "shockwave",
+          "radius": 1.75,
+          "damage": 12,
+          "launch": 1.1,
+          "particle": "minecraft:knockback_roar_particle"
+        },
+        {
+          "delay": 18,
+          "op": "target_effect",
+          "effect": "slowness",
+          "duration": 45,
+          "amplifier": 1
+        }
+      ],
+      "max_distance": 1.75
+    },
+    {
+      "id": "wither_skull_rain",
+      "boss": "minecraft:wither",
+      "label": "Skull Rain",
+      "cooldown": 116,
+      "animation": "starfall_cast",
+      "phase": "all",
+      "steps": [
+        {
+          "delay": 0,
+          "op": "target_markers",
+          "particle": "minecraft:basic_smoke_particle",
+          "radius": 6,
+          "count": 10
+        },
+        {
+          "delay": 14,
+          "op": "target_markers",
+          "particle": "minecraft:mob_portal",
+          "radius": 8,
+          "count": 12
+        },
+        {
+          "delay": 28,
+          "op": "meteor_ring",
+          "projectile": "cursefall:wither_soul_lance",
+          "count": 10,
+          "radius": 7,
+          "height": 12,
+          "speed": 1.75
+        }
+      ]
+    },
+    {
+      "id": "wither_black_surge",
+      "boss": "minecraft:wither",
+      "label": "Black Surge",
+      "cooldown": 80,
+      "animation": "blade_dash",
+      "phase": "all",
+      "steps": [
+        {
+          "delay": 0,
+          "op": "dash",
+          "strength": 1.75,
+          "lift": 0.2
+        },
+        {
+          "delay": 10,
+          "op": "fan_projectiles",
+          "projectile": "cursefall:wither_soul_lance",
+          "count": 5,
+          "spread": 0.5,
+          "speed": 1.95
+        },
+        {
+          "delay": 20,
+          "op": "shockwave",
+          "radius": 4.5,
+          "damage": 11,
+          "launch": 0.55,
+          "particle": "minecraft:basic_smoke_particle"
+        }
+      ]
+    },
+    {
+      "id": "dragon_void_dive",
+      "boss": "minecraft:ender_dragon",
+      "label": "Void Dive",
+      "cooldown": 124,
+      "animation": "blade_dash",
+      "phase": "all",
+      "steps": [
+        {
+          "delay": 0,
+          "op": "sound",
+          "sound": "mob.enderdragon.flap",
+          "volume": 1.2,
+          "pitch": 0.85
+        },
+        {
+          "delay": 8,
+          "op": "dash",
+          "strength": 1.65,
+          "lift": 0.35
+        },
+        {
+          "delay": 20,
+          "op": "shockwave",
+          "radius": 9,
+          "damage": 18,
+          "launch": 1.2,
+          "particle": "minecraft:mob_portal"
+        },
+        {
+          "delay": 31,
+          "op": "ring_projectiles",
+          "projectile": "cursefall:dragon_rift_orb",
+          "count": 9,
+          "radius": 6,
+          "speed": 1.35
+        }
+      ]
+    },
+    {
+      "id": "dragon_ender_barrage",
+      "boss": "minecraft:ender_dragon",
+      "label": "Ender Barrage",
+      "cooldown": 92,
+      "animation": "lunar_beam",
+      "phase": "all",
+      "steps": [
+        {
+          "delay": 2,
+          "op": "fan_projectiles",
+          "projectile": "cursefall:dragon_rift_orb",
+          "count": 9,
+          "spread": 0.6,
+          "speed": 1.85
+        },
+        {
+          "delay": 18,
+          "op": "fan_projectiles",
+          "projectile": "cursefall:dragon_rift_orb",
+          "count": 9,
+          "spread": 0.6,
+          "speed": 1.85
+        }
+      ]
+    },
+    {
+      "id": "warden_echo_burst",
+      "boss": "minecraft:warden",
+      "label": "Echo Burst",
+      "cooldown": 112,
+      "animation": "earthbreaker_slam",
+      "phase": "all",
+      "steps": [
+        {
+          "delay": 0,
+          "op": "sound",
+          "sound": "mob.warden.sonic_boom",
+          "volume": 1.2,
+          "pitch": 0.8
+        },
+        {
+          "delay": 6,
+          "op": "ring_particles",
+          "particle": "minecraft:knockback_roar_particle",
+          "radius": 5,
+          "count": 16
+        },
+        {
+          "delay": 16,
+          "op": "pull_players",
+          "radius": 10,
+          "strength": 0.8
+        },
+        {
+          "delay": 24,
+          "op": "shockwave",
+          "radius": 8,
+          "damage": 16,
+          "launch": 0.9,
+          "particle": "minecraft:sonic_explosion"
+        },
+        {
+          "delay": 34,
+          "op": "target_effect",
+          "effect": "darkness",
+          "duration": 100,
+          "amplifier": 0
+        }
+      ]
+    }
+  ],
+  "outputs": {
+    "script": "scripts\\boss_attack_patterns.generated.js",
+    "animations": "resource_pack\\animations\\boss_attack_patterns.animation.json",
+    "report": "build\\boss_attack_patterns.json",
+    "markdown": "build\\boss_attack_patterns.md",
+    "timeline": "build\\boss_attack_timeline.png"
+  }
+}

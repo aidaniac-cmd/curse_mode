@@ -1,0 +1,5 @@
+{
+ "format_version":"1.26.0","minecraft:item":{"description":{"identifier":"cursefall:mutants_blade","menu_category":{"category":"equipment"}},"components":{
+  "minecraft:display_name":{"value":"§4Mutant's Blade"},"minecraft:icon":{"textures":{"default":"mutants_blade"}},"minecraft:max_stack_size":1,"minecraft:hover_text_color":"red","minecraft:damage":{"value":19},"minecraft:durability":{"max_durability":1200},"minecraft:hand_equipped":true,"minecraft:enchantable":{"slot":"sword","value":18}
+ }}
+}

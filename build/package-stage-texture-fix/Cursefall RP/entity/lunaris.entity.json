@@ -1,0 +1,7 @@
+{
+  "format_version": "1.10.0", "minecraft:client_entity": { "description": {
+    "identifier": "cursefall:lunaris", "materials": { "default": "zombie" }, "textures": { "default": "textures/entity/lunaris" }, "geometry": { "default": "geometry.cursefall.lunaris" },
+    "animations": { "look":"animation.cursefall.humanoid.look","idle":"animation.cursefall.celestial.idle","cast":"animation.cursefall.lunaris.cast" },
+    "scripts": { "animate": ["look","idle"], "scale": "0.78" }, "render_controllers": ["controller.render.default"], "spawn_egg": { "base_color":"#222455","overlay_color":"#89e9ff" }, "enable_attachables": true
+  }}
+}

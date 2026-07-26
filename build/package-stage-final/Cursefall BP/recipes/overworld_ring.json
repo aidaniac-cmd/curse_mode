@@ -1,0 +1,20 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": { "identifier": "cursefall:overworld_ring_recipe" },
+    "unlock": { "context": "AlwaysUnlocked" },
+    "tags": ["crafting_table"],
+    "pattern": ["CWP", "I G", "DFL"],
+    "key": {
+      "C": { "item": "cursefall:cactus_ring" },
+      "W": { "item": "cursefall:wooden_ring" },
+      "P": { "item": "cursefall:copper_ring" },
+      "I": { "item": "cursefall:iron_ring" },
+      "G": { "item": "cursefall:gold_ring" },
+      "D": { "item": "cursefall:diamond_ring" },
+      "F": { "item": "cursefall:farmers_ring" },
+      "L": { "item": "cursefall:lapis_ring" }
+    },
+    "result": { "item": "cursefall:overworld_ring", "count": 1 }
+  }
+}

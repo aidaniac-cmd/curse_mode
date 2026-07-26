@@ -1,0 +1,15 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shapeless": {
+    "description": { "identifier": "cursefall:infinity_ring_recipe" },
+    "unlock": { "context": "AlwaysUnlocked" },
+    "tags": ["crafting_table"],
+    "ingredients": [
+      { "item": "cursefall:mutant_core" },
+      { "item": "cursefall:overworld_ring" },
+      { "item": "cursefall:nether_ring" },
+      { "item": "cursefall:end_ring" }
+    ],
+    "result": { "item": "cursefall:infinity_ring", "count": 1 }
+  }
+}

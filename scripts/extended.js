@@ -63,7 +63,7 @@ const idEnds = (e, list) => list.some(x => e.typeId.endsWith(x));
 const dist = (a,b) => Math.hypot(a.x-b.x,a.y-b.y,a.z-b.z);
 
 export function createExtendedRuntime(api) {
-  const { has, activeCount, valid, safe, isPlayer, hostile, dir, ready, extraDamage } = api;
+  const { has, hasBoon = () => false, activeCount, valid, safe, isPlayer, hostile, dir, ready, extraDamage } = api;
 
   const commandEquip = (e, slot, item) => safe(() => e.runCommand(`replaceitem entity @s ${slot} 0 minecraft:${item} 1`));
   const armorSet = (e, material, count=4) => {
@@ -199,7 +199,7 @@ export function createExtendedRuntime(api) {
     c.owner=owner; c.shoot({x:d.x*speed,y:d.y*speed,z:d.z*speed},{uncertainty:0});
   });
   const shockwave = (owner,center,radius,damage) => safe(()=>{
-    owner.dimension.spawnParticle("minecraft:dragon_breath_fire",center);
+    owner.dimension.spawnParticle("minecraft:mob_portal",center);
     owner.dimension.playSound("random.explode",center,{volume:1.4,pitch:.65});
     for(const p of owner.dimension.getPlayers({location:center,maxDistance:radius})){
       const d=dir(center,p.location);p.applyKnockback({x:d.x*2.2,z:d.z*2.2},.85);p.applyDamage(damage,{cause:EntityDamageCause.magic,damagingEntity:owner});
@@ -248,9 +248,9 @@ export function createExtendedRuntime(api) {
     if(has(67)&&id.endsWith("shulker")) for(const p of e.dimension.getPlayers({location:e.location,maxDistance:3})){p.addEffect("weakness",50,{amplifier:1});p.addEffect("blindness",50,{amplifier:0});}
     if(has(76)&&target&&idEnds(e,["skeleton","creeper"])&&dist(e.location,target.location)<1.7&&ready(e,"contact",20)) extraDamage(target,id.endsWith("creeper")?6:3,e);
     if(has(77)&&id.endsWith("warden")&&target&&dist(e.location,target.location)<7&&ready(e,"break",10)) safe(()=>{for(const o of [[1,0],[-1,0],[0,1],[0,-1]]){const b=e.dimension.getBlock({x:Math.floor(e.location.x+o[0]),y:Math.floor(e.location.y+1),z:Math.floor(e.location.z+o[1])});if(b&&!b.isAir&&!b.typeId.includes("bedrock")) b.setType("minecraft:air");}});
-    if(has(85)&&id.endsWith("sheep")&&target&&ready(e,"sheep_ram",30)){const d=dir(e.location,target.location);safe(()=>e.applyImpulse({x:d.x*.7,y:.15,z:d.z*.7}));if(dist(e.location,target.location)<2.2)extraDamage(target,4,e);}
+    if(has(85)&&!hasBoon(3)&&id.endsWith("sheep")&&target&&ready(e,"sheep_ram",30)){const d=dir(e.location,target.location);safe(()=>e.applyImpulse({x:d.x*.7,y:.15,z:d.z*.7}));if(dist(e.location,target.location)<2.2)extraDamage(target,4,e);}
     if(has(90)&&id.endsWith("ghast")&&target&&ready(e,"salvo_sound",50)) for(let i=0;i<3;i++)system.runTimeout(()=>{if(valid(e))safe(()=>e.dimension.playSound("cursefall.ghast_salvo",e.location,{pitch:.8+i*.12,volume:1.3}));},i*5);
-    if(has(92)&&id.endsWith("bat")&&target&&ready(e,"bat_bite",12)){const d=dir(e.location,target.location);safe(()=>e.applyImpulse({x:d.x*.45,y:d.y*.45,z:d.z*.45}));if(dist(e.location,target.location)<1.4)extraDamage(target,2,e);}
+    if(has(92)&&!hasBoon(3)&&id.endsWith("bat")&&target&&ready(e,"bat_bite",12)){const d=dir(e.location,target.location);safe(()=>e.applyImpulse({x:d.x*.45,y:d.y*.45,z:d.z*.45}));if(dist(e.location,target.location)<1.4)extraDamage(target,2,e);}
     if(has(96)&&id.endsWith("enderman")&&target&&dist(e.location,target.location)<24&&ready(target,"gaze",20)) safe(()=>{const view=target.getViewDirection(),to=dir(target.getHeadLocation(),e.getHeadLocation());if(view.x*to.x+view.y*to.y+view.z*to.z>.985)target.applyDamage(1,{cause:EntityDamageCause.magic,damagingEntity:e});});
     if(id==="cursefall:mutant"&&target){
       const count=activeCount(),previous=Number(e.getDynamicProperty("cursefall:mutant_curse_count")||0);
@@ -276,7 +276,7 @@ export function createExtendedRuntime(api) {
     if(type!=="cursefall:dragon_rift_orb"&&type!=="cursefall:wither_soul_lance")return;
     const radius=type.endsWith("dragon_rift_orb")?3.5:2.5,damage=type.endsWith("dragon_rift_orb")?5:4;
     ev.dimension.playSound(type.endsWith("dragon_rift_orb")?"mob.enderdragon.hit":"mob.wither.shoot",ev.location,{volume:1.1,pitch:.8});
-    ev.dimension.spawnParticle(type.endsWith("dragon_rift_orb")?"minecraft:dragon_breath_fire":"minecraft:basic_smoke_particle",ev.location);
+    ev.dimension.spawnParticle(type.endsWith("dragon_rift_orb")?"minecraft:mob_portal":"minecraft:basic_smoke_particle",ev.location);
     for(const p of ev.dimension.getPlayers({location:ev.location,maxDistance:radius})){
       const options=valid(ev.source)?{cause:EntityDamageCause.magic,damagingEntity:ev.source}:{cause:EntityDamageCause.magic};
       p.applyDamage(damage,options);

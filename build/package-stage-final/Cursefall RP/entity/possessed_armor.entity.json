@@ -1,0 +1,19 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "cursefall:possessed_armor",
+      "materials": { "default": "zombie" },
+      "textures": { "default": "textures/entity/possessed_armor" },
+      "geometry": { "default": "geometry.cursefall.possessed_armor" },
+      "animations": {
+        "walk": "animation.cursefall.humanoid.walk",
+        "look": "animation.cursefall.humanoid.look"
+      },
+      "scripts": { "animate": ["walk", "look"] },
+      "render_controllers": ["controller.render.default"],
+      "spawn_egg": { "base_color": "#303b3e", "overlay_color": "#32f1de" },
+      "enable_attachables": true
+    }
+  }
+}

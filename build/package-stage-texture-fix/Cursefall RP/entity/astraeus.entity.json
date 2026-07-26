@@ -1,0 +1,7 @@
+{
+  "format_version": "1.10.0", "minecraft:client_entity": { "description": {
+    "identifier": "cursefall:astraeus", "materials": { "default": "zombie" }, "textures": { "default": "textures/entity/astraeus" }, "geometry": { "default": "geometry.cursefall.astraeus" },
+    "animations": { "walk":"animation.cursefall.humanoid.walk","look":"animation.cursefall.humanoid.look","idle":"animation.cursefall.celestial.idle","slam":"animation.cursefall.astraeus.slam","cast":"animation.cursefall.astraeus.cast" },
+    "scripts": { "animate": ["walk","look","idle"], "scale": "1.25" }, "render_controllers": ["controller.render.default"], "spawn_egg": { "base_color":"#08183f","overlay_color":"#f2c65c" }, "enable_attachables": true
+  }}
+}

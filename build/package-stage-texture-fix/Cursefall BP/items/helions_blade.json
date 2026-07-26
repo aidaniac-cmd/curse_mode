@@ -1,0 +1,5 @@
+{
+ "format_version":"1.26.0","minecraft:item":{"description":{"identifier":"cursefall:helions_blade","menu_category":{"category":"equipment"}},"components":{
+  "minecraft:display_name":{"value":"§6Helion's Blade"},"minecraft:icon":{"textures":{"default":"helions_blade"}},"minecraft:max_stack_size":1,"minecraft:hover_text_color":"gold","minecraft:damage":{"value":24},"minecraft:durability":{"max_durability":1600},"minecraft:hand_equipped":true,"minecraft:enchantable":{"slot":"sword","value":20},"minecraft:interact_button":"Solar Lunge","minecraft:use_modifiers":{"use_duration":0.05,"movement_modifier":1.0},"minecraft:cooldown":{"category":"helion_lunge","duration":5.0,"type":"use"}
+ }}
+}

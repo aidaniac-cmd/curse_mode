@@ -1,0 +1,5 @@
+{
+ "format_version":"1.26.0","minecraft:item":{"description":{"identifier":"cursefall:dragon_cannon","menu_category":{"category":"equipment"}},"components":{
+  "minecraft:display_name":{"value":"§5Dragon Cannon"},"minecraft:icon":{"textures":{"default":"dragon_cannon"}},"minecraft:max_stack_size":1,"minecraft:hover_text_color":"light_purple","minecraft:interact_button":"Fire Cluster","minecraft:use_modifiers":{"use_duration":0.05,"movement_modifier":0.75},"minecraft:cooldown":{"category":"dragon_cannon","duration":0.05,"type":"use"},"minecraft:hand_equipped":true
+ }}
+}

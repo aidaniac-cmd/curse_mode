@@ -35,6 +35,22 @@
     "infinity_ring": { "textures": "textures/items/infinity_ring" },
     "void_shard": { "textures": "textures/items/void_shard" },
     "armor_polish": { "textures": "textures/items/armor_polish" },
-    "celestial_sigil": { "textures": "textures/items/celestial_sigil" }
+    "celestial_sigil": { "textures": "textures/items/celestial_sigil" },
+    "iron_heart": { "textures": "textures/items/iron_heart" },
+    "piglin_gloves": { "textures": "textures/items/piglin_gloves" },
+    "hardened_shell": { "textures": "textures/items/hardened_shell" },
+    "hermes_boots": { "textures": "textures/items/hermes_boots" },
+    "antidote": { "textures": "textures/items/antidote" },
+    "quiver": { "textures": "textures/items/quiver" },
+    "sturdy_string": { "textures": "textures/items/sturdy_string" },
+    "melee_emblem": { "textures": "textures/items/melee_emblem" },
+    "wither_cannon": { "textures": "textures/items/wither_cannon" },
+    "dragon_cannon": { "textures": "textures/items/dragon_cannon" },
+    "mutant_mace": { "textures": "textures/items/mutant_mace" },
+    "mutants_blade": { "textures": "textures/items/mutants_blade" },
+    "helions_blade": { "textures": "textures/items/helions_blade" },
+    "space_gun": { "textures": "textures/items/space_gun" },
+    "shield_of_the_cosmos": { "textures": "textures/items/shield_of_the_cosmos" },
+    "fallen_beholder_sigil": { "textures": "textures/items/fallen_beholder_sigil" }
   }
 }

@@ -1,0 +1,110 @@
+{
+  "weapons": {
+    "wither_cannon": {
+      "cubes": 8,
+      "opaque_pixels": 1490,
+      "alpha_values": [
+        0,
+        255
+      ],
+      "uv": {
+        "cubes": 8,
+        "islands": 48,
+        "painted_pixels": 1490,
+        "width": 128,
+        "height": 128
+      }
+    },
+    "dragon_cannon": {
+      "cubes": 9,
+      "opaque_pixels": 1706,
+      "alpha_values": [
+        0,
+        255
+      ],
+      "uv": {
+        "cubes": 9,
+        "islands": 54,
+        "painted_pixels": 1706,
+        "width": 128,
+        "height": 128
+      }
+    },
+    "mutant_mace": {
+      "cubes": 8,
+      "opaque_pixels": 1280,
+      "alpha_values": [
+        0,
+        255
+      ],
+      "uv": {
+        "cubes": 8,
+        "islands": 48,
+        "painted_pixels": 1280,
+        "width": 128,
+        "height": 128
+      }
+    },
+    "mutants_blade": {
+      "cubes": 7,
+      "opaque_pixels": 1004,
+      "alpha_values": [
+        0,
+        255
+      ],
+      "uv": {
+        "cubes": 7,
+        "islands": 42,
+        "painted_pixels": 1004,
+        "width": 128,
+        "height": 128
+      }
+    },
+    "helions_blade": {
+      "cubes": 6,
+      "opaque_pixels": 936,
+      "alpha_values": [
+        0,
+        255
+      ],
+      "uv": {
+        "cubes": 6,
+        "islands": 36,
+        "painted_pixels": 936,
+        "width": 128,
+        "height": 128
+      }
+    },
+    "space_gun": {
+      "cubes": 7,
+      "opaque_pixels": 1228,
+      "alpha_values": [
+        0,
+        255
+      ],
+      "uv": {
+        "cubes": 7,
+        "islands": 42,
+        "painted_pixels": 1228,
+        "width": 128,
+        "height": 128
+      }
+    },
+    "shield_of_the_cosmos": {
+      "cubes": 8,
+      "opaque_pixels": 3240,
+      "alpha_values": [
+        0,
+        255
+      ],
+      "uv": {
+        "cubes": 8,
+        "islands": 48,
+        "painted_pixels": 3240,
+        "width": 128,
+        "height": 128
+      }
+    }
+  },
+  "review_image": "build/weapon-model-review.png"
+}

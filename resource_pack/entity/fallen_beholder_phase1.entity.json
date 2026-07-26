@@ -1,0 +1,22 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "cursefall:fallen_beholder_phase1",
+      "materials": { "default": "zombie" },
+      "textures": { "default": "textures/entity/fallen_beholder_phase1" },
+      "geometry": { "default": "geometry.cursefall.fallen_beholder_phase1" },
+      "animations": {
+        "idle": "animation.cursefall.fallen.phase1.idle",
+        "walk": "animation.cursefall.fallen.phase1.walk",
+        "look": "animation.cursefall.humanoid.look",
+        "daggers": "animation.cursefall.fallen.phase1.daggers",
+        "dash": "animation.cursefall.fallen.phase1.dash",
+        "jump_slam": "animation.cursefall.fallen.phase1.jump_slam"
+      },
+      "scripts": { "animate": ["idle", { "walk": "q.is_moving" }, "look"] },
+      "render_controllers": ["controller.render.default"],
+      "spawn_egg": { "base_color": "#08080d", "overlay_color": "#c31323" }
+    }
+  }
+}

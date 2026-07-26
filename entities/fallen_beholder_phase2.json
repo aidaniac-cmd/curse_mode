@@ -1,0 +1,32 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:entity": {
+    "description": { "identifier": "cursefall:fallen_beholder_phase2", "is_spawnable": false, "is_summonable": true, "is_experimental": false },
+    "component_groups": {
+      "cursefall:rooted": { "minecraft:movement": { "value": 0.0 } }
+    },
+    "components": {
+      "minecraft:type_family": { "family": ["mob", "monster", "boss", "fallen_beholder"] },
+      "minecraft:health": { "value": 3200, "max": 3200 },
+      "minecraft:boss": { "name": "Cursefall, the Fallen Beholder — Unbound", "hud_range": 112, "should_darken_sky": true },
+      "minecraft:attack": { "damage": 38 },
+      "minecraft:knockback_resistance": { "value": 1.0 },
+      "minecraft:movement": { "value": 0.3 },
+      "minecraft:movement.amphibious": {},
+      "minecraft:navigation.generic": { "can_walk": true, "can_swim": true, "can_breach": true, "can_sink": false, "is_amphibious": true, "avoid_water": false, "can_path_over_water": true },
+      "minecraft:physics": {},
+      "minecraft:collision_box": { "width": 2.7, "height": 5.0 },
+      "minecraft:follow_range": { "value": 96, "max": 96 },
+      "minecraft:behavior.hurt_by_target": { "priority": 1 },
+      "minecraft:behavior.melee_attack": { "priority": 2, "speed_multiplier": 1.1, "track_target": true, "reach_multiplier": 2.0, "cooldown_time": 1.1 },
+      "minecraft:behavior.nearest_attackable_target": { "priority": 3, "must_see": false, "entity_types": [{ "filters": { "test": "is_family", "subject": "other", "value": "player" }, "max_dist": 96 }] },
+      "minecraft:behavior.random_stroll": { "priority": 6, "speed_multiplier": 0.75 },
+      "minecraft:persistent": {},
+      "minecraft:nameable": {}
+    },
+    "events": {
+      "cursefall:root": { "add": { "component_groups": ["cursefall:rooted"] } },
+      "cursefall:unroot": { "remove": { "component_groups": ["cursefall:rooted"] } }
+    }
+  }
+}

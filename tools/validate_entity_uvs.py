@@ -5,9 +5,25 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 TARGETS = {
     "resource_pack/models/entity/mutant.geo.json": {"geometry.cursefall.mutant"},
+    "resource_pack/models/entity/boon_master.geo.json": {"geometry.cursefall.boon_master"},
     "resource_pack/models/entity/void_skeleton.geo.json": {"geometry.cursefall.void_skeleton"},
     "resource_pack/models/entity/possessed_armor.geo.json": {"geometry.cursefall.possessed_armor"},
     "resource_pack/models/entity/celestial_boss.geo.json": {"geometry.cursefall.astraeus", "geometry.cursefall.helion", "geometry.cursefall.lunaris"},
+    "resource_pack/models/entity/held_weapons.geo.json": {
+        "geometry.cursefall.wither_cannon", "geometry.cursefall.dragon_cannon", "geometry.cursefall.mutant_mace",
+        "geometry.cursefall.mutants_blade", "geometry.cursefall.helions_blade", "geometry.cursefall.space_gun",
+        "geometry.cursefall.shield_of_the_cosmos"
+    },
+    "resource_pack/models/entity/pillager_xbowman.geo.json": {"geometry.cursefall.pillager_xbowman"},
+    "resource_pack/models/entity/pillager_hulkguard.geo.json": {"geometry.cursefall.pillager_hulkguard"},
+    "resource_pack/models/entity/pillager_healer.geo.json": {"geometry.cursefall.pillager_healer"},
+    "resource_pack/models/entity/pillager_commando.geo.json": {"geometry.cursefall.pillager_commando"},
+    "resource_pack/models/entity/pillager_king.geo.json": {"geometry.cursefall.pillager_king"},
+    "resource_pack/models/entity/fallen_beholder.geo.json": {
+        "geometry.cursefall.fallen_beholder_phase1", "geometry.cursefall.fallen_beholder_phase2",
+        "geometry.cursefall.fallen_beholder_phase3", "geometry.cursefall.fallen_beholder_dagger",
+        "geometry.cursefall.fallen_beholder_block",
+    },
 }
 
 errors = []

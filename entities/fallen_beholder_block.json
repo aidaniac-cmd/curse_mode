@@ -1,0 +1,19 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:entity": {
+    "description": { "identifier": "cursefall:fallen_beholder_block", "is_spawnable": false, "is_summonable": true },
+    "components": {
+      "minecraft:collision_box": { "width": 0.75, "height": 0.75 },
+      "minecraft:dimension_bound": {},
+      "minecraft:physics": {},
+      "minecraft:projectile": {
+        "anchor": 2, "gravity": 0.035, "inertia": 0.99, "liquid_inertia": 0.88, "power": 1.35,
+        "uncertainty_base": 0, "uncertainty_multiplier": 0,
+        "on_hit": { "impact_damage": { "damage": 22, "knockback": true, "semi_random_diff_damage": false }, "remove_on_hit": {} }
+      },
+      "minecraft:pushable": { "is_pushable": false, "is_pushable_by_piston": false },
+      "minecraft:timer": { "looping": false, "time": 10, "time_down_event": { "event": "cursefall:remove" } }
+    },
+    "events": { "cursefall:remove": { "remove": {} } }
+  }
+}

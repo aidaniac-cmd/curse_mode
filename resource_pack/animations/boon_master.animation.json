@@ -1,0 +1,82 @@
+{
+  "format_version": "1.10.0",
+  "animations": {
+    "animation.cursefall.boon_master.idle": {
+      "loop": true,
+      "bones": {
+        "body": {
+          "position": [0, "math.sin(q.life_time * 28.0) * 0.08", 0],
+          "rotation": [0, "math.sin(q.life_time * 14.0) * 0.8", 0]
+        },
+        "boiler": { "position": [0, "math.sin(q.life_time * 48.0) * 0.12", 0] },
+        "rightArm": { "rotation": ["-4 + math.sin(q.life_time * 25.0) * 1.2", 0, 7] },
+        "leftArm": { "rotation": ["-4 - math.sin(q.life_time * 25.0) * 1.2", 0, -7] }
+      }
+    },
+    "animation.cursefall.boon_master.walk": {
+      "loop": true,
+      "bones": {
+        "body": {
+          "position": [0, "math.abs(math.cos(q.modified_distance_moved * 28.0)) * 0.28", 0],
+          "rotation": [3, "math.sin(q.modified_distance_moved * 14.0) * 2.4", 0]
+        },
+        "rightLeg": { "rotation": ["math.cos(q.modified_distance_moved * 28.0) * 24.0", 0, 0] },
+        "leftLeg": { "rotation": ["-math.cos(q.modified_distance_moved * 28.0) * 24.0", 0, 0] },
+        "rightArm": { "rotation": ["-8 - math.cos(q.modified_distance_moved * 28.0) * 7.0", 0, 8] },
+        "leftArm": { "rotation": ["-8 + math.cos(q.modified_distance_moved * 28.0) * 7.0", 0, -8] }
+      }
+    },
+    "animation.cursefall.boon_master.detached_head": {
+      "loop": true,
+      "bones": {
+        "head": {
+          "position": [0, "10 + math.sin(q.life_time * 70.0) * 0.65", 0],
+          "rotation": ["math.sin(q.life_time * 41.0) * 2.5", "math.sin(q.life_time * 29.0) * 5.0", 0]
+        },
+        "boiler": { "rotation": [-9, 0, 0] }
+      }
+    },
+    "animation.cursefall.boon_master.jump_charge": {
+      "animation_length": 1.35,
+      "bones": {
+        "body": {
+          "position": {
+            "0.0": [0, 0, 0],
+            "0.25": [0, -1.0, 0],
+            "1.1": [0, -2.5, 0],
+            "1.35": [0, 0, 0]
+          },
+          "rotation": {
+            "0.0": [0, 0, 0],
+            "1.1": [14, 0, 0],
+            "1.35": [-8, 0, 0]
+          }
+        },
+        "rightLeg": { "rotation": {"0.0": [0, 0, 0], "1.1": [28, 0, 8], "1.35": [-18, 0, 0]} },
+        "leftLeg": { "rotation": {"0.0": [0, 0, 0], "1.1": [28, 0, -8], "1.35": [-18, 0, 0]} },
+        "rightArm": { "rotation": {"0.0": [0, 0, 7], "1.1": [22, 0, 34], "1.35": [-24, 0, 12]} },
+        "leftArm": { "rotation": {"0.0": [0, 0, -7], "1.1": [22, 0, -34], "1.35": [-24, 0, -12]} }
+      }
+    },
+    "animation.cursefall.boon_master.laser_recoil": {
+      "animation_length": 0.3,
+      "bones": {
+        "head": {
+          "position": {"0.0": [0, 10, 0], "0.08": [0, 10, 1.0], "0.3": [0, 10, 0]},
+          "rotation": {"0.0": [0, 0, 0], "0.08": [-7, 0, 0], "0.3": [0, 0, 0]}
+        }
+      }
+    },
+    "animation.cursefall.boon_master.land": {
+      "animation_length": 0.55,
+      "bones": {
+        "body": {
+          "position": {"0.0": [0, 1.5, 0], "0.08": [0, -2.2, 0], "0.55": [0, 0, 0]},
+          "rotation": {"0.0": [-8, 0, 0], "0.08": [18, 0, 0], "0.55": [0, 0, 0]}
+        },
+        "rightArm": { "rotation": {"0.0": [-25, 0, 15], "0.08": [-62, 0, 35], "0.55": [0, 0, 7]} },
+        "leftArm": { "rotation": {"0.0": [-25, 0, -15], "0.08": [-62, 0, -35], "0.55": [0, 0, -7]} }
+      }
+    }
+  }
+}

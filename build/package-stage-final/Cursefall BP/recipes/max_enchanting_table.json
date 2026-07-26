@@ -1,0 +1,11 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": { "identifier": "cursefall:max_enchanting_table_recipe" },
+    "unlock": { "context": "AlwaysUnlocked" },
+    "tags": ["crafting_table"],
+    "pattern": ["VVV","VEV","VVV"],
+    "key": { "V": { "item": "cursefall:void_shard" }, "E": { "item": "minecraft:enchanting_table" } },
+    "result": { "item": "cursefall:max_enchanting_table", "count": 1 }
+  }
+}
