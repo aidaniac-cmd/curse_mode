@@ -1,5 +1,7 @@
 ﻿import { world, system, ItemStack, EquipmentSlot } from "@minecraft/server";
 
+import { EntityDamageCause } from "@minecraft/server";
+
 const UNLOCKED="cursefall:ascended_raids_unlocked";
 const active=new Map();
 const adjustedShots=new Map();
@@ -114,7 +116,8 @@ function archetypeTick(){
       const tag=commando.getTags().find(t=>t.startsWith("cursefall:raid_"));
       for(let i=0;i<10;i++){const a=i*Math.PI/5;const p=dim.spawnEntity(P,raidSpawn(dim,commando.location.x+Math.cos(a)*8,commando.location.z+Math.sin(a)*8,commando.location.y));if(tag)p.addTag(tag);p.addTag("cursefall:ascended_raider");}
     }
-    if(system.currentTick%100===0)for(const p of dim.getPlayers({location:commando.location,maxDistance:10}))p.applyDamage(12,{damagingEntity:commando});
+    if(system.currentTick%100===0)for(const p of dim.getPlayers({location:commando.location,maxDistance:10}))
+      p.applyDamage(12,{cause:EntityDamageCause.entityAttack,damagingEntity:commando});
   });
   for(const king of dim.getEntities({type:K}))safe(()=>{
     const last=Number(king.getDynamicProperty("cursefall:last_royal_summon")||0);if(system.currentTick-last<2400)return;
@@ -133,7 +136,7 @@ export function installAscendedRaidSystem(){
   world.afterEvents.entityHurt.subscribe(ev=>{
     const attacker=ev.damageSource?.damagingEntity;if(attacker?.typeId!==X)return;
     if(adjustedShots.get(ev.hurtEntity.id)===system.currentTick)return;
-    const extra=Math.max(0,50-ev.damage);if(extra>0){adjustedShots.set(ev.hurtEntity.id,system.currentTick+1);system.run(()=>safe(()=>ev.hurtEntity.applyDamage(extra,{damagingEntity:attacker})));}
+    const extra=Math.max(0,50-ev.damage);if(extra>0){adjustedShots.set(ev.hurtEntity.id,system.currentTick+1);system.run(()=>safe(()=>ev.hurtEntity.applyDamage(extra,{cause:EntityDamageCause.projectile,damagingEntity:attacker})));}
   });
   system.runInterval(raidTick,20);system.runInterval(archetypeTick,20);
 }

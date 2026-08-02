@@ -1,0 +1,14 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:item": {
+    "description": { "identifier": "cursefall:ender_dragon_emblem", "menu_category": { "category": "items" } },
+    "components": {
+      "minecraft:display_name": { "value": "§5Ender Dragon Emblem" },
+      "minecraft:icon": { "textures": { "default": "ender_dragon_emblem" } },
+      "minecraft:max_stack_size": 1,
+      "minecraft:glint": true,
+      "minecraft:interact_button": "Equip Accessory",
+      "minecraft:use_modifiers": { "use_duration": 0.05, "movement_modifier": 1.0 }
+    }
+  }
+}

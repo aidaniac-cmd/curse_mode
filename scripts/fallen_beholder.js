@@ -259,7 +259,7 @@ function startEyeLasers(boss, target, current) {
   current.busyUntil = now() + 120;
   current.laserEnds = current.busyUntil;
   current.laserDirection = direction(
-    { x: boss.location.x, y: boss.location.y + 3.2, z: boss.location.z },
+    { x: boss.location.x, y: boss.location.y + 9.2, z: boss.location.z },
     { x: target.location.x, y: target.location.y + 1, z: target.location.z },
   );
   animation(boss, "animation.cursefall.fallen.phase3.eye_laser");
@@ -274,7 +274,7 @@ function tickEyeLasers(boss, current) {
   }
   const target = targetFor(boss);
   if (!target) return;
-  const origin = { x: boss.location.x, y: boss.location.y + 3.25, z: boss.location.z - .65 };
+  const origin = { x: boss.location.x, y: boss.location.y + 9.2, z: boss.location.z - 1.3 };
   const wanted = direction(origin, { x: target.location.x, y: target.location.y + 1, z: target.location.z });
   const blend = .045;
   const mixed = {
@@ -334,7 +334,7 @@ function phase3Storm(boss, target, current) {
     if (!valid(boss) || !valid(target)) return;
     for (let shot = 0; shot < 4; shot++) {
       const type = STORM_PROJECTILES[(wave + shot) % STORM_PROJECTILES.length];
-      shootAt(boss, target, type, 1.45 + Math.random() * .75, .35, 3.0);
+      shootAt(boss, target, type, 1.45 + Math.random() * .75, .35, 9.0);
     }
   }, 8 + wave * 5);
   system.runTimeout(() => valid(boss) && animation(boss, "animation.cursefall.fallen.phase3.idle"), 85);
@@ -448,14 +448,14 @@ function buildArena(player) {
   for (const [x0, z0, x1, z1] of [
     [x - 30, z - 30, x, z], [x + 1, z - 30, x + 30, z],
     [x - 30, z + 1, x, z + 30], [x + 1, z + 1, x + 30, z + 30],
-  ]) command(`fill ${x0} ${y} ${z0} ${x1} ${y + 15} ${z1} minecraft:air`);
-  command(`fill ${x - 32} ${y} ${z - 32} ${x + 32} ${y + 11} ${z - 31} minecraft:obsidian`);
-  command(`fill ${x - 32} ${y} ${z + 31} ${x + 32} ${y + 11} ${z + 32} minecraft:obsidian`);
-  command(`fill ${x - 32} ${y} ${z - 30} ${x - 31} ${y + 11} ${z + 30} minecraft:obsidian`);
-  command(`fill ${x + 31} ${y} ${z - 30} ${x + 32} ${y + 11} ${z + 30} minecraft:obsidian`);
+  ]) command(`fill ${x0} ${y} ${z0} ${x1} ${y + 24} ${z1} minecraft:air`);
+  command(`fill ${x - 32} ${y} ${z - 32} ${x + 32} ${y + 20} ${z - 31} minecraft:obsidian`);
+  command(`fill ${x - 32} ${y} ${z + 31} ${x + 32} ${y + 20} ${z + 32} minecraft:obsidian`);
+  command(`fill ${x - 32} ${y} ${z - 30} ${x - 31} ${y + 20} ${z + 30} minecraft:obsidian`);
+  command(`fill ${x + 31} ${y} ${z - 30} ${x + 32} ${y + 20} ${z + 30} minecraft:obsidian`);
   for (const [dx, dz] of [[-27, -27], [27, -27], [-27, 27], [27, 27]]) {
-    command(`fill ${x + dx - 1} ${y} ${z + dz - 1} ${x + dx + 1} ${y + 10} ${z + dz + 1} minecraft:crying_obsidian`);
-    command(`setblock ${x + dx} ${y + 11} ${z + dz} minecraft:sea_lantern`);
+    command(`fill ${x + dx - 1} ${y} ${z + dz - 1} ${x + dx + 1} ${y + 18} ${z + dz + 1} minecraft:crying_obsidian`);
+    command(`setblock ${x + dx} ${y + 19} ${z + dz} minecraft:sea_lantern`);
   }
   for (let radius = 6; radius <= 24; radius += 6)
     for (let index = 0; index < 24; index++) {
@@ -467,6 +467,7 @@ function buildArena(player) {
   system.runTimeout(() => safe(() => {
     const boss = dimension.spawnEntity(P1, { x: x + .5, y, z: z + .5 });
     boss.addTag("cursefall:final_encounter");
+    boss.addTag(`cursefall:center:${x + .5}:${y}:${z + .5}`);
     dimension.spawnParticle("minecraft:huge_explosion_emitter", boss.location);
     dimension.playSound("mob.wither.spawn", boss.location, { volume: 1.4, pitch: .55 });
     world.sendMessage("§4§lCURSEFALL, THE FALLEN BEHOLDER§r §7draws the black blade.");
@@ -474,12 +475,18 @@ function buildArena(player) {
 }
 
 function transition(dead, nextType, delay, message) {
-  const location = { ...dead.location };
+  const centerTag = safe(() => dead.getTags().find(tag => tag.startsWith("cursefall:center:")));
+  const centerParts = centerTag?.split(":").slice(2).map(Number);
+  const center = centerParts?.length === 3 && centerParts.every(Number.isFinite)
+    ? { x: centerParts[0], y: centerParts[1], z: centerParts[2] }
+    : undefined;
+  const location = nextType === P3 && center ? center : { ...dead.location };
   const dimension = dead.dimension;
   world.sendMessage(message);
   system.runTimeout(() => safe(() => {
     const next = dimension.spawnEntity(nextType, location);
     next.addTag("cursefall:final_encounter");
+    if (centerTag) next.addTag(centerTag);
     dimension.spawnParticle("minecraft:huge_explosion_emitter", location);
     dimension.playSound("mob.wither.spawn", location, { volume: 1.5, pitch: .48 });
   }), delay);

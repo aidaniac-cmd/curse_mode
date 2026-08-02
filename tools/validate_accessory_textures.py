@@ -9,6 +9,8 @@ ITEMS = ROOT / "resource_pack/textures/items"
 NAMES = (
     "iron_heart", "piglin_gloves", "hardened_shell", "hermes_boots",
     "antidote", "quiver", "sturdy_string", "melee_emblem",
+    "wither_emblem", "ender_dragon_emblem", "rubber_duck",
+    "chaotic_gloves", "cosmic_heart",
 )
 
 atlas = json.loads((ROOT / "resource_pack/textures/item_texture.json").read_text(encoding="utf-8-sig"))
@@ -16,7 +18,8 @@ texture_data = atlas["texture_data"]
 errors = []
 report = {}
 
-sheet = Image.new("RGBA", (800, 430), (18, 20, 21, 255))
+rows = (len(NAMES) + 3) // 4
+sheet = Image.new("RGBA", (800, 48 + rows * 190), (18, 20, 21, 255))
 draw = ImageDraw.Draw(sheet)
 draw.text((20, 14), "CURSEFALL ACCESSORY TEXTURE REVIEW - NATIVE 32x32 / 6x PREVIEW", fill=(235, 237, 230, 255))
 

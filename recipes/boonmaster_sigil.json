@@ -1,0 +1,14 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": { "identifier": "cursefall:boonmaster_sigil" },
+    "unlock": { "context": "AlwaysUnlocked" },
+    "tags": ["crafting_table"],
+    "pattern": ["DDD","DMD","DDD"],
+    "key": {
+      "D": { "item": "cursefall:doubloon" },
+      "M": { "item": "cursefall:mutant_core" }
+    },
+    "result": { "item": "cursefall:boonmaster_sigil", "count": 1 }
+  }
+}

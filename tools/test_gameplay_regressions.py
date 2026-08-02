@@ -34,6 +34,60 @@ class GameplayRegressionTests(unittest.TestCase):
         self.assertIn("getBiome(player.location)", script)
         self.assertNotIn("execute if biome", script)
 
+    def test_boon_dungeon_has_large_rooms_surface_entrance_and_connected_stairs(self):
+        script = (ROOT / "scripts/jungle_dungeons.js").read_text(encoding="utf-8")
+        self.assertIn("const radius = 24", script)
+        self.assertIn("function entranceTemple(", script)
+        self.assertIn("function stairFlight(", script)
+        self.assertIn("for (let level = 1; level < 5; level++)", script)
+        self.assertIn('"minecraft:mossy_stone_brick_stairs"', script)
+        self.assertNotIn('"minecraft:ladder"', script)
+        self.assertIn("tickingarea add circle", script)
+        self.assertIn("const facing = descendingSouth ? 3 : 2", script)
+        self.assertIn('"weirdo_direction"=3', script)
+        self.assertIn("const chestPositions = [", script)
+        self.assertGreaterEqual(script.count("[-20,"), 3)
+
+    def test_boon_dungeon_chests_roll_every_new_item_at_twenty_five_percent(self):
+        script = (ROOT / "scripts/jungle_dungeons.js").read_text(encoding="utf-8")
+        for item in ("cursefall:rubber_duck", "cursefall:chaotic_gloves", "cursefall:ancient_bow"):
+            self.assertIn(f'"{item}"', script)
+        self.assertIn("for (const item of rareDungeonLoot)", script)
+        self.assertIn("Math.random() < .25", script)
+        self.assertIn("8 + tier * 3", script)
+
+    def test_boon_dungeon_is_heavily_populated_on_every_floor(self):
+        script = (ROOT / "scripts/jungle_dungeons.js").read_text(encoding="utf-8")
+        self.assertIn("const count = [12,18,26,34,18][level-1]", script)
+        self.assertIn("system.runTimeout(() => populate(", script)
+        self.assertIn('"cursefall:boon_master"', script)
+
+    def test_dungeon_accessories_and_ancient_bow_have_requested_powers(self):
+        rings = (ROOT / "scripts/rings.js").read_text(encoding="utf-8")
+        weapons = (ROOT / "scripts/weapons.js").read_text(encoding="utf-8")
+        self.assertIn('hasAccessory(event.hurtEntity,"cursefall:rubber_duck") && Math.random() < .05', rings)
+        self.assertIn('hasAccessory(attacker,"cursefall:chaotic_gloves")', rings)
+        self.assertIn("createExplosion(victim.location,2.6", rings)
+        self.assertIn('held(attacker)!=="cursefall:ancient_bow"', weapons)
+        self.assertIn("victim.applyDamage(event.damage", weapons)
+
+    def test_cosmic_heart_and_boonmaster_sigil_recipes_are_exact(self):
+        heart = json.loads((ROOT / "recipes/cosmic_heart.json").read_text(encoding="utf-8"))
+        sigil = json.loads((ROOT / "recipes/boonmaster_sigil.json").read_text(encoding="utf-8"))
+        heart_recipe = heart["minecraft:recipe_shaped"]
+        sigil_recipe = sigil["minecraft:recipe_shaped"]
+        self.assertEqual(heart_recipe["pattern"], ["CCC","CIC","CCC"])
+        self.assertEqual(heart_recipe["key"]["C"]["item"], "cursefall:cosmic_crystal")
+        self.assertEqual(heart_recipe["key"]["I"]["item"], "cursefall:iron_heart")
+        self.assertEqual(sigil_recipe["pattern"], ["DDD","DMD","DDD"])
+        self.assertEqual(sigil_recipe["key"]["D"]["item"], "cursefall:doubloon")
+        self.assertEqual(sigil_recipe["key"]["M"]["item"], "cursefall:mutant_core")
+        rings = (ROOT / "scripts/rings.js").read_text(encoding="utf-8")
+        dungeon = (ROOT / "scripts/jungle_dungeons.js").read_text(encoding="utf-8")
+        self.assertIn('hasAccessory(player,"cursefall:cosmic_heart")', rings)
+        self.assertIn('amplifier:1', rings)
+        self.assertIn("function summonBoonmaster(player)", dungeon)
+
     def test_illager_walk_animation_does_not_override_weapon_arms(self):
         animations = json.loads((ROOT / "resource_pack/animations/pillagers.animation.json").read_text(encoding="utf-8"))
         walk_bones = animations["animations"]["animation.cursefall.pillager.walk"]["bones"]
@@ -118,6 +172,12 @@ class GameplayRegressionTests(unittest.TestCase):
         components = entity["minecraft:entity"]["components"]
         self.assertEqual(components["minecraft:movement"]["value"], 0.0)
         self.assertFalse(components["minecraft:pushable"]["is_pushable"])
+        cubes = [cube for bone in phase3["bones"] for cube in bone.get("cubes", [])]
+        minimum = [min(cube["origin"][axis] - cube.get("inflate", 0) for cube in cubes) for axis in range(3)]
+        maximum = [max(cube["origin"][axis] + cube["size"][axis] + cube.get("inflate", 0) for cube in cubes) for axis in range(3)]
+        size = [maximum[axis] - minimum[axis] for axis in range(3)]
+        self.assertGreaterEqual(size[1], 200)
+        self.assertGreaterEqual(size[0], 165)
 
     def test_fallen_beholder_sigil_builds_the_arena(self):
         item = json.loads((ROOT / "items/fallen_beholder_sigil.json").read_text(encoding="utf-8"))
@@ -127,6 +187,72 @@ class GameplayRegressionTests(unittest.TestCase):
         self.assertIn("function buildArena(player)", runtime)
         self.assertIn("minecraft:polished_blackstone_bricks", runtime)
         self.assertIn("dimension.spawnEntity(P1", runtime)
+        self.assertIn("nextType === P3 && center ? center", runtime)
+        recipe = json.loads((ROOT / "recipes/fallen_beholder_sigil.json").read_text(encoding="utf-8"))
+        shaped = recipe["minecraft:recipe_shaped"]
+        self.assertEqual(shaped["pattern"], ["NNN", "DMC", "NNN"])
+        self.assertEqual(shaped["key"]["N"]["item"], "minecraft:netherite_ingot")
+        self.assertEqual(shaped["key"]["D"]["item"], "cursefall:doubloon")
+        self.assertEqual(shaped["key"]["M"]["item"], "cursefall:mutant_core")
+        self.assertEqual(shaped["key"]["C"]["item"], "cursefall:cosmic_crystal")
+
+    def test_boss_music_was_fully_removed(self):
+        self.assertFalse((ROOT / "scripts/boss_music.js").exists())
+        definitions = json.loads((ROOT / "resource_pack/sounds/sound_definitions.json").read_text(encoding="utf-8"))
+        self.assertFalse(any(name.startswith("cursefall.music.") for name in definitions["sound_definitions"]))
+        self.assertFalse(any((ROOT / "resource_pack/sounds/cursefall").glob("music_*")))
+
+    def test_epic_weapons_and_ancient_bow_have_animated_attachables(self):
+        model = json.loads((ROOT / "resource_pack/models/entity/held_weapons.geo.json").read_text(encoding="utf-8"))
+        ids = {entry["description"]["identifier"]: entry for entry in model["minecraft:geometry"]}
+        for name in ("cursed_cannon", "cursefalls_blade", "ancient_bow",
+                     "boonmaster_head", "throwing_dagger", "cosmic_crystal"):
+            self.assertIn(f"geometry.cursefall.{name}", ids)
+            attachable = (ROOT / f"resource_pack/attachables/{name}.attachable.json").read_text(encoding="utf-8")
+            self.assertIn('"scripts"', attachable)
+        bow_bones = {bone["name"] for bone in ids["geometry.cursefall.ancient_bow"]["bones"]}
+        self.assertTrue({"upper_limb", "lower_limb", "upper_string", "lower_string"}.issubset(bow_bones))
+        bow_attachable = (ROOT / "resource_pack/attachables/ancient_bow.attachable.json").read_text(encoding="utf-8")
+        self.assertIn("q.is_using_item", bow_attachable)
+
+    def test_goodie_bags_are_awarded_once_per_online_player(self):
+        runtime = (ROOT / "scripts/rewards.js").read_text(encoding="utf-8")
+        self.assertIn("const players = world.getAllPlayers()", runtime)
+        self.assertIn("for (const player of players)", runtime)
+        for boss in (
+            "minecraft:wither", "minecraft:ender_dragon", "cursefall:mutant",
+            "cursefall:astraeus", "cursefall:boon_master", "cursefall:fallen_beholder_phase3",
+        ):
+            self.assertIn(f'"{boss}"', runtime)
+
+    def test_goodie_bags_contain_all_requested_rewards(self):
+        runtime = (ROOT / "scripts/rewards.js").read_text(encoding="utf-8")
+        for reward in (
+            "minecraft:netherite_ingot", "cursefall:wither_cannon", "cursefall:wither_emblem",
+            "cursefall:dragon_cannon", "minecraft:diamond", "cursefall:ender_dragon_emblem",
+            "cursefall:mutant_core", "cursefall:mutants_blade", "cursefall:mutant_mace",
+            "minecraft:enchanted_golden_apple", "cursefall:helions_blade",
+            "cursefall:shield_of_the_cosmos", "cursefall:space_gun", "cursefall:cosmic_crystal",
+            "cursefall:boonmaster_head", "cursefall:boonmaster_hat", "cursefall:doubloon",
+            "cursefall:cursefalls_blade", "cursefall:cursed_cannon",
+            "cursefall:throwing_dagger", "cursefall:cursed_apple",
+        ):
+            self.assertIn(f'"{reward}"', runtime)
+        self.assertIn("roll(10, 15)", runtime)
+        self.assertIn("roll(10, 12)", runtime)
+
+    def test_final_reward_abilities_match_design_damage_and_timing(self):
+        runtime = (ROOT / "scripts/rewards.js").read_text(encoding="utf-8")
+        blade = json.loads((ROOT / "items/cursefalls_blade.json").read_text(encoding="utf-8"))
+        laser = json.loads((ROOT / "entities/boonmaster_head_laser.json").read_text(encoding="utf-8"))
+        dagger = json.loads((ROOT / "entities/cursed_dagger_projectile.json").read_text(encoding="utf-8"))
+        self.assertEqual(blade["minecraft:item"]["components"]["minecraft:damage"]["value"], 100)
+        self.assertEqual(laser["minecraft:entity"]["components"]["minecraft:projectile"]["on_hit"]["impact_damage"]["damage"], 15)
+        self.assertEqual(dagger["minecraft:entity"]["components"]["minecraft:projectile"]["on_hit"]["impact_damage"]["damage"], 50)
+        self.assertIn('ready(player, "cursed_cannon", 10)', runtime)
+        self.assertIn("attackLine(player, 200)", runtime)
+        self.assertIn("entity.applyDamage(100", runtime)
+        self.assertIn("36000", runtime)
 
 
 if __name__ == "__main__":

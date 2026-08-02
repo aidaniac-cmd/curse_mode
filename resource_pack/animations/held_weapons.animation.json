@@ -1,0 +1,110 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.cursefall.weapon.idle": {
+      "loop": true,
+      "bones": {
+        "weapon": {
+          "rotation": [
+            0,
+            0,
+            "math.sin(q.life_time * 30.0) * 0.8"
+          ]
+        }
+      }
+    },
+    "animation.cursefall.weapon.swing": {
+      "animation_length": 0.35,
+      "bones": {
+        "weapon": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.12": [
+              -18,
+              0,
+              -34
+            ],
+            "0.24": [
+              12,
+              0,
+              18
+            ],
+            "0.35": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    },
+    "animation.cursefall.weapon.use": {
+      "animation_length": 0.3,
+      "bones": {
+        "weapon": {
+          "position": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.08": [
+              0,
+              1.1,
+              2.4
+            ],
+            "0.3": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    },
+    "animation.cursefall.ancient_bow.draw": {
+      "loop": true,
+      "bones": {
+        "upper_limb": {
+          "rotation": [
+            0,
+            0,
+            "-math.min(q.anim_time * 42.0, 15.0)"
+          ]
+        },
+        "lower_limb": {
+          "rotation": [
+            0,
+            0,
+            "math.min(q.anim_time * 42.0, 15.0)"
+          ]
+        },
+        "upper_string": {
+          "rotation": [
+            "math.min(q.anim_time * 48.0, 20.0)",
+            0,
+            0
+          ]
+        },
+        "lower_string": {
+          "rotation": [
+            "-math.min(q.anim_time * 48.0, 20.0)",
+            0,
+            0
+          ]
+        },
+        "weapon": {
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    }
+  }
+}

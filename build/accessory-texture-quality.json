@@ -158,5 +158,105 @@
       30,
       31
     ]
+  },
+  "wither_emblem": {
+    "checks": {
+      "native_32px": true,
+      "has_visible_art": true,
+      "transparent_corners": true,
+      "clean_binary_alpha": true,
+      "healthy_coverage": true,
+      "detailed_palette": true,
+      "atlas_binding": true,
+      "item_binding": true
+    },
+    "coverage": 0.6729,
+    "colors": 28,
+    "bbox": [
+      1,
+      1,
+      30,
+      31
+    ]
+  },
+  "ender_dragon_emblem": {
+    "checks": {
+      "native_32px": true,
+      "has_visible_art": true,
+      "transparent_corners": true,
+      "clean_binary_alpha": true,
+      "healthy_coverage": true,
+      "detailed_palette": true,
+      "atlas_binding": true,
+      "item_binding": true
+    },
+    "coverage": 0.6006,
+    "colors": 31,
+    "bbox": [
+      2,
+      1,
+      29,
+      31
+    ]
+  },
+  "rubber_duck": {
+    "checks": {
+      "native_32px": true,
+      "has_visible_art": true,
+      "transparent_corners": true,
+      "clean_binary_alpha": true,
+      "healthy_coverage": true,
+      "detailed_palette": true,
+      "atlas_binding": true,
+      "item_binding": true
+    },
+    "coverage": 0.6191,
+    "colors": 33,
+    "bbox": [
+      1,
+      1,
+      31,
+      30
+    ]
+  },
+  "chaotic_gloves": {
+    "checks": {
+      "native_32px": true,
+      "has_visible_art": true,
+      "transparent_corners": true,
+      "clean_binary_alpha": true,
+      "healthy_coverage": true,
+      "detailed_palette": true,
+      "atlas_binding": true,
+      "item_binding": true
+    },
+    "coverage": 0.4922,
+    "colors": 31,
+    "bbox": [
+      1,
+      2,
+      31,
+      29
+    ]
+  },
+  "cosmic_heart": {
+    "checks": {
+      "native_32px": true,
+      "has_visible_art": true,
+      "transparent_corners": true,
+      "clean_binary_alpha": true,
+      "healthy_coverage": true,
+      "detailed_palette": true,
+      "atlas_binding": true,
+      "item_binding": true
+    },
+    "coverage": 0.5566,
+    "colors": 32,
+    "bbox": [
+      1,
+      1,
+      31,
+      30
+    ]
   }
 }

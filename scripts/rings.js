@@ -52,6 +52,11 @@ export const ACCESSORIES = Object.freeze({
   "cursefall:quiver": { name: "Quiver", lore: "Bows reach full power 10% faster." },
   "cursefall:sturdy_string": { name: "Sturdy String", lore: "Arrows deal +10% damage." },
   "cursefall:melee_emblem": { name: "Melee Emblem", lore: "Melee attacks deal +10% damage." }
+  ,"cursefall:wither_emblem": { name: "Wither Emblem", lore: "Wither immunity and double player damage in the Nether." }
+  ,"cursefall:ender_dragon_emblem": { name: "Ender Dragon Emblem", lore: "Walk safely across the End void in Survival." }
+  ,"cursefall:rubber_duck": { name: "Rubber Duck", lore: "5% chance for an incoming attack to deal no damage." }
+  ,"cursefall:chaotic_gloves": { name: "Chaotic Gloves", lore: "Melee attacks erupt in a block-safe explosion." }
+  ,"cursefall:cosmic_heart": { name: "Cosmic Heart", lore: "Permanent Resistance II while equipped." }
 });
 
 const POUCH = "cursefall:ring_pouch";
@@ -351,6 +356,13 @@ export function installRingSystem() {
   safe(() => world.beforeEvents.entityHurt?.subscribe(event => {
     if (event.hurtEntity?.typeId === "minecraft:player" && event.damageSource?.cause === EntityDamageCause.lightning && grants(event.hurtEntity, "cursefall:copper_ring")) event.cancel = true;
     if (event.hurtEntity?.typeId === "minecraft:player" && event.damageSource?.cause === EntityDamageCause.fall && grants(event.hurtEntity, "cursefall:phantom_ring")) event.cancel = true;
+    if (event.hurtEntity?.typeId === "minecraft:player" && (event.damageSource?.damagingEntity || event.damageSource?.damagingProjectile) && hasAccessory(event.hurtEntity,"cursefall:rubber_duck") && Math.random() < .05) {
+      event.cancel = true;
+      system.run(() => safe(() => {
+        event.hurtEntity.playSound("mob.chicken.say", { volume: .8, pitch: 1.8 });
+        event.hurtEntity.sendMessage("§e[Rubber Duck]§r §6Quack!§r The attack dealt no damage.");
+      }));
+    }
   }));
 
   const damageGuard = new Set();
@@ -400,6 +412,13 @@ export function installRingSystem() {
       if(!projectile&&hasAccessory(attacker,"cursefall:melee_emblem")) accessoryBonus+=event.damage*.10;
       if(!projectile&&heldAxe(attacker)&&hasAccessory(attacker,"cursefall:piglin_gloves")) accessoryBonus+=event.damage*.50;
       if(accessoryBonus>0){damageGuard.add(victim.id);system.run(()=>{safe(()=>victim.applyDamage(accessoryBonus,{cause:EntityDamageCause.entityAttack,damagingEntity:attacker}));damageGuard.delete(victim.id);});}
+      const heldItem=attacker.getComponent("minecraft:equippable")?.getEquipment(EquipmentSlot.Mainhand)?.typeId;
+      if(!projectile&&event.damageSource?.cause===EntityDamageCause.entityAttack&&heldItem!=="cursefall:ancient_bow"&&hasAccessory(attacker,"cursefall:chaotic_gloves")){
+        system.run(()=>safe(()=>{
+          victim.dimension.createExplosion(victim.location,2.6,{breaksBlocks:false,causesFire:false,source:attacker});
+          victim.dimension.spawnParticle("minecraft:huge_explosion_emitter",victim.location);
+        }));
+      }
     }
     let endBonus = 0;
     if (attacker?.typeId === "minecraft:player" && projectile && grants(attacker, "cursefall:endstone_ring")) endBonus += event.damage * 0.12;
@@ -470,6 +489,7 @@ export function installRingSystem() {
     for (const player of world.getAllPlayers()) safe(() => {
       if (grants(player, "cursefall:iron_ring")) player.addEffect("resistance", 25, { amplifier: 0, showParticles: false });
       if (hasAccessory(player,"cursefall:iron_heart")) player.addEffect("resistance",25,{amplifier:0,showParticles:false});
+      if (hasAccessory(player,"cursefall:cosmic_heart")) player.addEffect("resistance",25,{amplifier:1,showParticles:false});
       if (hasAccessory(player,"cursefall:antidote")) safe(()=>player.removeEffect("poison"));
       const wearingHermes=hasAccessory(player,"cursefall:hermes_boots");
       const previousHermes=hermesState.get(player.id);

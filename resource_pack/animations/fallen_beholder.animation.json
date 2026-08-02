@@ -99,6 +99,10 @@
       "bones": {
         "body": { "position": [0, "math.sin(q.life_time * 18.0) * 0.18", 0] },
         "head": { "rotation": ["math.sin(q.life_time * 17.0) * 1.4", "math.sin(q.life_time * 11.0) * 3.0", 0] },
+        "jaw": { "rotation": ["4 + math.sin(q.life_time * 13.0) * 2.5", 0, 0] },
+        "crown": { "position": [0, "math.sin(q.life_time * 16.0) * 0.12", 0] },
+        "rib_cage": { "position": [0, 0, "math.sin(q.life_time * 18.0) * 0.16"] },
+        "core": { "scale": ["1 + math.sin(q.life_time * 40.0) * 0.04", "1 + math.sin(q.life_time * 40.0) * 0.04", "1 + math.sin(q.life_time * 40.0) * 0.04"] },
         "rightArm": { "rotation": ["math.sin(q.life_time * 15.0) * 1.5", 0, 5] },
         "leftArm": { "rotation": ["-math.sin(q.life_time * 15.0) * 1.5", 0, -5] }
       }

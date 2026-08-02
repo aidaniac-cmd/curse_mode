@@ -104,6 +104,96 @@
         "width": 128,
         "height": 128
       }
+    },
+    "cursed_cannon": {
+      "cubes": 10,
+      "opaque_pixels": 3306,
+      "alpha_values": [
+        0,
+        255
+      ],
+      "uv": {
+        "cubes": 10,
+        "islands": 60,
+        "painted_pixels": 3306,
+        "width": 128,
+        "height": 128
+      }
+    },
+    "cursefalls_blade": {
+      "cubes": 8,
+      "opaque_pixels": 2911,
+      "alpha_values": [
+        0,
+        255
+      ],
+      "uv": {
+        "cubes": 8,
+        "islands": 48,
+        "painted_pixels": 2910,
+        "width": 128,
+        "height": 128
+      }
+    },
+    "ancient_bow": {
+      "cubes": 7,
+      "opaque_pixels": 1112,
+      "alpha_values": [
+        0,
+        255
+      ],
+      "uv": {
+        "cubes": 7,
+        "islands": 42,
+        "painted_pixels": 1112,
+        "width": 128,
+        "height": 128
+      }
+    },
+    "boonmaster_head": {
+      "cubes": 12,
+      "opaque_pixels": 1956,
+      "alpha_values": [
+        0,
+        255
+      ],
+      "uv": {
+        "cubes": 12,
+        "islands": 72,
+        "painted_pixels": 1944,
+        "width": 128,
+        "height": 128
+      }
+    },
+    "throwing_dagger": {
+      "cubes": 6,
+      "opaque_pixels": 732,
+      "alpha_values": [
+        0,
+        255
+      ],
+      "uv": {
+        "cubes": 6,
+        "islands": 36,
+        "painted_pixels": 732,
+        "width": 128,
+        "height": 128
+      }
+    },
+    "cosmic_crystal": {
+      "cubes": 6,
+      "opaque_pixels": 2304,
+      "alpha_values": [
+        0,
+        255
+      ],
+      "uv": {
+        "cubes": 6,
+        "islands": 36,
+        "painted_pixels": 2304,
+        "width": 128,
+        "height": 128
+      }
     }
   },
   "review_image": "build/weapon-model-review.png"

@@ -64,27 +64,29 @@
         "has_head_body_arms": true,
         "no_legs": true,
         "emerges_from_ground": true,
+        "three_times_taller": true,
+        "twice_as_wide": true,
         "giant_upper_half": true
       },
       "bounds": {
         "minimum": [
-          -43.4,
-          -2,
-          -13
+          -89,
+          -5,
+          -28.15
         ],
         "maximum": [
-          43.4,
-          72,
-          12.4
+          89,
+          217,
+          20.4
         ],
         "size": [
-          86.8,
-          74,
-          25.4
+          178,
+          222,
+          48.55
         ]
       },
-      "texture_colors": 34,
-      "texture_sha256": "b7e14bcfdd6930abb96bfcd300554269a838109db6e621d9457cc87f350bc7a8"
+      "texture_colors": 52,
+      "texture_sha256": "dae22d51fd90edfcbc8288cdd5d10276a36f70709bec2894484e0205bf2db51d"
     }
   },
   "runtime": {
@@ -97,6 +99,7 @@
     "boss_every_two_minutes": true,
     "planets_deal_100": true,
     "arena_is_65_blocks": true,
+    "phase3_returns_to_arena_center": true,
     "stunning_thrown_block": true
   },
   "sigil": {

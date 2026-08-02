@@ -1,0 +1,14 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:item": {
+    "description": { "identifier": "cursefall:throwing_dagger", "menu_category": { "category": "equipment" } },
+    "components": {
+      "minecraft:display_name": { "value": "§cCursefall Throwing Dagger" },
+      "minecraft:icon": { "textures": { "default": "throwing_dagger" } },
+      "minecraft:max_stack_size": 16,
+      "minecraft:hand_equipped": true,
+      "minecraft:interact_button": "Throw — 50 Damage",
+      "minecraft:use_modifiers": { "use_duration": 0.05, "movement_modifier": 1.0 }
+    }
+  }
+}

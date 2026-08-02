@@ -1,0 +1,11 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:item": {
+    "description": { "identifier": "cursefall:doubloon", "menu_category": { "category": "items" } },
+    "components": {
+      "minecraft:display_name": { "value": "§6Boonmaster Doubloon" },
+      "minecraft:icon": { "textures": { "default": "doubloon" } },
+      "minecraft:max_stack_size": 64
+    }
+  }
+}

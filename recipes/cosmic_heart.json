@@ -1,0 +1,14 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": { "identifier": "cursefall:cosmic_heart" },
+    "unlock": { "context": "AlwaysUnlocked" },
+    "tags": ["crafting_table"],
+    "pattern": ["CCC","CIC","CCC"],
+    "key": {
+      "C": { "item": "cursefall:cosmic_crystal" },
+      "I": { "item": "cursefall:iron_heart" }
+    },
+    "result": { "item": "cursefall:cosmic_heart", "count": 1 }
+  }
+}

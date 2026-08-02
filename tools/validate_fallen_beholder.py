@@ -57,7 +57,9 @@ for phase, identifier in EXPECTED.items():
     else:
         checks["no_legs"] = "rightLeg" not in bones and "leftLeg" not in bones
         checks["emerges_from_ground"] = minimum[1] <= 0
-        checks["giant_upper_half"] = size[0] >= 80 and size[1] >= 65
+        checks["three_times_taller"] = size[1] >= 200
+        checks["twice_as_wide"] = size[0] >= 165
+        checks["giant_upper_half"] = size[0] >= 165 and size[1] >= 200
     if not all(checks.values()):
         errors.append(f"{phase}: " + ", ".join(key for key, passed in checks.items() if not passed))
     report["phases"][phase] = {
@@ -81,6 +83,7 @@ runtime_checks = {
     "boss_every_two_minutes": "current.nextSummon = now() + 2400" in runtime,
     "planets_deal_100": "hurtPlayers(current.owner, current.impact, 5.2, 100" in runtime,
     "arena_is_65_blocks": "x - 32" in runtime and "x + 32" in runtime and "buildArena(player)" in runtime,
+    "phase3_returns_to_arena_center": "nextType === P3 && center ? center" in runtime and "cursefall:center:" in runtime,
     "stunning_thrown_block": 'typeId !== "cursefall:fallen_beholder_block"' in runtime and '"slowness", 70' in runtime,
 }
 if not all(runtime_checks.values()):

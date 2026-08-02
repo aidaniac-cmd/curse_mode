@@ -91,3 +91,68 @@ projectile storm.
 `tools/validate_fallen_beholder.py` renders the three-phase review sheet and
 gates silhouettes, attack timings, transformations, planet damage, and item
 bindings.
+
+## Multiplayer boss goodie bags
+
+The Wither, Ender Dragon, Mutant, Astraeus, Boonmaster, and final Cursefall
+phase award one physical goodie bag to every online player. A one-player server
+receives one bag; four online players receive four bags, each dropped at its
+recipient's feet. Opening a bag consumes it and grants that boss's reward set.
+
+The Wither and Ender Dragon emblems use the Ring Pouch's three accessory slots.
+The Wither Emblem blocks Wither damage and doubles player damage in the Nether.
+The Ender Dragon Emblem supports its wearer over the End void in Survival.
+Boonmaster's wearable hat rolls a positive level-II effect every minute, while
+its detached head fires 15-damage rapid lasers.
+
+Cursefall's rewards include a 100-damage blade (use for leap slam, sneak and
+use for a 200-damage dash), the half-second Cursed Cannon barrage, 50-damage
+throwing daggers, and Cursed Apples that grant level V beneficial effects for
+30 minutes.
+
+`tools/build_reward_items.py` converts the approved reward concept sheet into
+native 32x32 sprites and normalizes every bound custom icon to a binary alpha
+mask. `tools/validate_item_texture_quality.py` rejects opaque backgrounds,
+partial alpha, missing-pixel pinholes, invalid bindings, and unreadable icons.
+
+## Ancient Boon Dungeon overhaul
+
+The jungle dungeon is now a 49-by-49, five-floor complex beneath a visible
+25-by-25 ruined surface temple. A broad staircase enters from the open top
+gate, and alternating twelve-block stair flights connect every underground
+floor. Fifty chests and 108 guards are distributed through the halls and side
+rooms before the Boonmaster chamber.
+
+Every chest has independent 25% rolls for the Rubber Duck, Chaotic Gloves, and
+Ancient Bow. The Duck negates 5% of incoming attacks, the gloves make melee
+hits explode without breaking blocks, and the bow deals double arrow damage.
+Eight Cosmic Crystals around an Iron Heart craft a Resistance-II Cosmic Heart.
+Eight Doubloons around a Mutant Core craft a Boonmaster Sigil, usable inside
+the dungeon to refight the boss in its deepest chamber.
+
+`tools/validate_boon_dungeon.py` gates room size, entrance and stair continuity,
+chest and monster density, special-item probabilities, recipes, and the refight
+flow. It renders `build/boon-dungeon-layout-review.png`.
+
+## Version 3.6.2 release polish
+
+Cursefall's stationary final phase now uses a fourteen-block clean-panel horror
+model with tapered armor, an exposed rib/core cavity, four-eye skull, split jaw,
+crown spikes, segmented arms, and articulated claws. The approved production
+concept is `tools/concept_art/cursefall_phase3_polished_concept.png`.
+
+Thirteen custom held items now use animated attachables. The Ancient Bow stands
+upright, bends both
+limbs and pulls its physical string while drawing; the Cursed Cannon and
+Cursefall's Blade have dedicated high-detail held geometry. The Cosmos Shield,
+Space Gun, Dragon Cannon, Cosmic Crystal, Wither Cannon, Cursed Cannon, and
+Cursefall Blade inventory sprites are derived from
+`tools/concept_art/polished_arsenal_reference.png`.
+
+The final sigil recipe is six Netherite Ingots around one Doubloon, one Mutant
+Core, and one Cosmic Crystal.
+
+The release repair expands this to thirteen physical held models, removes
+unsupported attachable Molang, force-loads dungeon chunks throughout staged
+construction, and corrects every descending stair orientation. Boss music was
+removed entirely in 3.6.2.

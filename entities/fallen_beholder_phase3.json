@@ -11,7 +11,7 @@
       "minecraft:movement": { "value": 0.0 },
       "minecraft:physics": {},
       "minecraft:pushable": { "is_pushable": false, "is_pushable_by_piston": false },
-      "minecraft:collision_box": { "width": 4.6, "height": 4.2 },
+      "minecraft:collision_box": { "width": 9.2, "height": 13.5 },
       "minecraft:follow_range": { "value": 112, "max": 112 },
       "minecraft:behavior.hurt_by_target": { "priority": 1 },
       "minecraft:behavior.nearest_attackable_target": { "priority": 2, "must_see": false, "entity_types": [{ "filters": { "test": "is_family", "subject": "other", "value": "player" }, "max_dist": 112 }] },

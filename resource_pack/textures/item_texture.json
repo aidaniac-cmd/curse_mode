@@ -51,6 +51,27 @@
     "helions_blade": { "textures": "textures/items/helions_blade" },
     "space_gun": { "textures": "textures/items/space_gun" },
     "shield_of_the_cosmos": { "textures": "textures/items/shield_of_the_cosmos" },
-    "fallen_beholder_sigil": { "textures": "textures/items/fallen_beholder_sigil" }
+    "fallen_beholder_sigil": { "textures": "textures/items/fallen_beholder_sigil" },
+    "goodiebag_wither": { "textures": "textures/items/goodiebag_wither" },
+    "goodiebag_dragon": { "textures": "textures/items/goodiebag_dragon" },
+    "goodiebag_mutant": { "textures": "textures/items/goodiebag_mutant" },
+    "goodiebag_astraeus": { "textures": "textures/items/goodiebag_astraeus" },
+    "goodiebag_boonmaster": { "textures": "textures/items/goodiebag_boonmaster" },
+    "goodiebag_cursefall": { "textures": "textures/items/goodiebag_cursefall" },
+    "wither_emblem": { "textures": "textures/items/wither_emblem" },
+    "ender_dragon_emblem": { "textures": "textures/items/ender_dragon_emblem" },
+    "cosmic_crystal": { "textures": "textures/items/cosmic_crystal" },
+    "boonmaster_head": { "textures": "textures/items/boonmaster_head" },
+    "boonmaster_hat": { "textures": "textures/items/boonmaster_hat" },
+    "doubloon": { "textures": "textures/items/doubloon" },
+    "cursefalls_blade": { "textures": "textures/items/cursefalls_blade" },
+    "cursed_cannon": { "textures": "textures/items/cursed_cannon" },
+    "throwing_dagger": { "textures": "textures/items/throwing_dagger" },
+    "cursed_apple": { "textures": "textures/items/cursed_apple" },
+    "rubber_duck": { "textures": "textures/items/rubber_duck" },
+    "chaotic_gloves": { "textures": "textures/items/chaotic_gloves" },
+    "ancient_bow": { "textures": "textures/items/ancient_bow" },
+    "cosmic_heart": { "textures": "textures/items/cosmic_heart" },
+    "boonmaster_sigil": { "textures": "textures/items/boonmaster_sigil" }
   }
 }

@@ -4,12 +4,12 @@ import math, random, struct, wave
 
 OUT=Path(__file__).resolve().parents[1]/"resource_pack"/"sounds"/"cursefall"
 OUT.mkdir(parents=True,exist_ok=True); RATE=44100
-def write(name,duration,fn):
+def write(name,duration,fn,rate=RATE,gain=.82):
     with wave.open(str(OUT/f"{name}.wav"),"wb") as f:
-        f.setparams((1,2,RATE,int(RATE*duration),"NONE","not compressed"))
+        f.setparams((1,2,rate,int(rate*duration),"NONE","not compressed"))
         data=[]
-        for i in range(int(RATE*duration)):
-            t=i/RATE;v=max(-1,min(1,fn(t,duration)))*.82;data.append(struct.pack("<h",int(v*32767)))
+        for i in range(int(rate*duration)):
+            t=i/rate;v=max(-1,min(1,fn(t,duration)*gain));data.append(struct.pack("<h",int(v*32767)))
         f.writeframes(b"".join(data))
 def env(t,d,a=.03):return min(1,t/a)*max(0,(d-t)/max(.05,d*.3))
 r=random.Random(7319)
@@ -20,4 +20,5 @@ write("planet_fall",2.1,lambda t,d:env(t,d,.08)*(.35*math.sin(2*math.pi*(340-125
 write("astraeus_convergence",1.8,lambda t,d:env(t,d,.12)*sum(.16*math.sin(2*math.pi*f*t) for f in (110,165,220,330)))
 write("shield_break",.75,lambda t,d:env(t,d,.01)*(.35*(r.random()*2-1)+.35*math.sin(2*math.pi*(950-800*t)*t)))
 write("helion_dash",.55,lambda t,d:env(t,d,.02)*(.35*math.sin(2*math.pi*(180+900*t)*t)+.2*(r.random()*2-1)))
-print("Built seven original celestial sound effects.")
+
+print("Built seven original combat sound effects.")

@@ -1,0 +1,12 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:item": {
+    "description": { "identifier": "cursefall:cosmic_crystal", "menu_category": { "category": "items" } },
+    "components": {
+      "minecraft:display_name": { "value": "§bCosmic Crystal" },
+      "minecraft:icon": { "textures": { "default": "cosmic_crystal" } },
+      "minecraft:max_stack_size": 64,
+      "minecraft:glint": true
+    }
+  }
+}

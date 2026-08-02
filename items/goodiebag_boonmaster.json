@@ -1,0 +1,14 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:item": {
+    "description": { "identifier": "cursefall:goodiebag_boonmaster", "menu_category": { "category": "items" } },
+    "components": {
+      "minecraft:display_name": { "value": "§aBoonmaster Goodie Bag" },
+      "minecraft:icon": { "textures": { "default": "goodiebag_boonmaster" } },
+      "minecraft:max_stack_size": 1,
+      "minecraft:glint": true,
+      "minecraft:interact_button": "Open Boonmaster Rewards",
+      "minecraft:use_modifiers": { "use_duration": 0.1, "movement_modifier": 1.0 }
+    }
+  }
+}

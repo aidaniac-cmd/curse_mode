@@ -5,11 +5,11 @@
     "description": "Models and textures for Cursefall's custom monsters.",
     "uuid": "3419a7ab-cc27-4fd5-949c-5c0c64039375",
     "pack_scope": "world",
-    "version": [3, 3, 0],
+    "version": [3, 6, 2],
     "min_engine_version": [1, 21, 80]
   },
   "modules": [
-    { "type": "resources", "uuid": "1d9a139d-74a5-48ed-bb0c-a2f8b6e5ca9d", "version": [3, 3, 0] }
+    { "type": "resources", "uuid": "1d9a139d-74a5-48ed-bb0c-a2f8b6e5ca9d", "version": [3, 6, 2] }
   ],
   "metadata": { "authors": ["Aidan + Codex"], "product_type": "addon" }
 }

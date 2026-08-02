@@ -4,13 +4,12 @@
     "description": { "identifier": "cursefall:fallen_beholder_sigil" },
     "unlock": { "context": "AlwaysUnlocked" },
     "tags": ["crafting_table"],
-    "pattern": ["MCM", "NSN", "MDM"],
+    "pattern": ["NNN", "DMC", "NNN"],
     "key": {
       "M": { "item": "cursefall:mutant_core" },
-      "C": { "item": "cursefall:celestial_sigil" },
-      "N": { "item": "minecraft:netherite_block" },
-      "S": { "item": "minecraft:nether_star" },
-      "D": { "item": "minecraft:dragon_egg" }
+      "C": { "item": "cursefall:cosmic_crystal" },
+      "N": { "item": "minecraft:netherite_ingot" },
+      "D": { "item": "cursefall:doubloon" }
     },
     "result": { "item": "cursefall:fallen_beholder_sigil", "count": 1 }
   }

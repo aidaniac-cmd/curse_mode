@@ -1,0 +1,19 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:entity": {
+    "description": { "identifier": "cursefall:cursed_dagger_projectile", "is_spawnable": false, "is_summonable": true },
+    "components": {
+      "minecraft:collision_box": { "width": 0.2, "height": 0.2 },
+      "minecraft:dimension_bound": {},
+      "minecraft:physics": {},
+      "minecraft:projectile": {
+        "anchor": 2, "gravity": 0.012, "inertia": 0.995, "liquid_inertia": 0.9, "power": 2.65,
+        "uncertainty_base": 0, "uncertainty_multiplier": 0,
+        "on_hit": { "impact_damage": { "damage": 50, "knockback": true, "semi_random_diff_damage": false }, "remove_on_hit": {} }
+      },
+      "minecraft:pushable": { "is_pushable": false, "is_pushable_by_piston": false },
+      "minecraft:timer": { "looping": false, "time": 8, "time_down_event": { "event": "cursefall:remove" } }
+    },
+    "events": { "cursefall:remove": { "remove": {} } }
+  }
+}

@@ -1,0 +1,1378 @@
+{
+  "cursefall:ancient_bow": {
+    "checks": {
+      "atlas_binding": true,
+      "texture_exists": true,
+      "native_32px": true,
+      "visible_pixels": true,
+      "transparent_corners": true,
+      "binary_alpha": true,
+      "no_black_background": true,
+      "no_isolated_missing_pixels": true,
+      "readable_palette": true,
+      "weapon_complete_silhouette": true,
+      "material_detail_not_flat_paint": true
+    },
+    "coverage": 0.2432,
+    "colors": 22,
+    "opaque_pixels": 249,
+    "translucent_pixels": 0,
+    "pure_black_pixels": 0,
+    "pinholes": 0
+  },
+  "cursefall:antidote": {
+    "checks": {
+      "atlas_binding": true,
+      "texture_exists": true,
+      "native_32px": true,
+      "visible_pixels": true,
+      "transparent_corners": true,
+      "binary_alpha": true,
+      "no_black_background": true,
+      "no_isolated_missing_pixels": true,
+      "readable_palette": true
+    },
+    "coverage": 0.3896,
+    "colors": 25,
+    "opaque_pixels": 399,
+    "translucent_pixels": 0,
+    "pure_black_pixels": 0,
+    "pinholes": 0
+  },
+  "cursefall:armor_polish": {
+    "checks": {
+      "atlas_binding": true,
+      "texture_exists": true,
+      "native_32px": true,
+      "visible_pixels": true,
+      "transparent_corners": true,
+      "binary_alpha": true,
+      "no_black_background": true,
+      "no_isolated_missing_pixels": true,
+      "readable_palette": true
+    },
+    "coverage": 0.4707,
+    "colors": 15,
+    "opaque_pixels": 482,
+    "translucent_pixels": 0,
+    "pure_black_pixels": 0,
+    "pinholes": 0
+  },
+  "cursefall:basalt_ring": {
+    "checks": {
+      "atlas_binding": true,
+      "texture_exists": true,
+      "native_32px": true,
+      "visible_pixels": true,
+      "transparent_corners": true,
+      "binary_alpha": true,
+      "no_black_background": true,
+      "no_isolated_missing_pixels": true,
+      "readable_palette": true
+    },
+    "coverage": 0.5039,
+    "colors": 375,
+    "opaque_pixels": 516,
+    "translucent_pixels": 0,
+    "pure_black_pixels": 0,
+    "pinholes": 0
+  },
+  "cursefall:blaze_ring": {
+    "checks": {
+      "atlas_binding": true,
+      "texture_exists": true,
+      "native_32px": true,
+      "visible_pixels": true,
+      "transparent_corners": true,
+      "binary_alpha": true,
+      "no_black_background": true,
+      "no_isolated_missing_pixels": true,
+      "readable_palette": true
+    },
+    "coverage": 0.4658,
+    "colors": 459,
+    "opaque_pixels": 477,
+    "translucent_pixels": 0,
+    "pure_black_pixels": 0,
+    "pinholes": 0
+  },
+  "cursefall:boonmaster_hat": {
+    "checks": {
+      "atlas_binding": true,
+      "texture_exists": true,
+      "native_32px": true,
+      "visible_pixels": true,
+      "transparent_corners": true,
+      "binary_alpha": true,
+      "no_black_background": true,
+      "no_isolated_missing_pixels": true,
+      "readable_palette": true
+    },
+    "coverage": 0.6055,
+    "colors": 30,
+    "opaque_pixels": 620,
+    "translucent_pixels": 0,
+    "pure_black_pixels": 0,
+    "pinholes": 0
+  },
+  "cursefall:boonmaster_head": {
+    "checks": {
+      "atlas_binding": true,
+      "texture_exists": true,
+      "native_32px": true,
+      "visible_pixels": true,
+      "transparent_corners": true,
+      "binary_alpha": true,
+      "no_black_background": true,
+      "no_isolated_missing_pixels": true,
+      "readable_palette": true,
+      "weapon_complete_silhouette": true
+    },
+    "coverage": 0.6182,
+    "colors": 30,
+    "opaque_pixels": 633,
+    "translucent_pixels": 0,
+    "pure_black_pixels": 0,
+    "pinholes": 0
+  },
+  "cursefall:boonmaster_sigil": {
+    "checks": {
+      "atlas_binding": true,
+      "texture_exists": true,
+      "native_32px": true,
+      "visible_pixels": true,
+      "transparent_corners": true,
+      "binary_alpha": true,
+      "no_black_background": true,
+      "no_isolated_missing_pixels": true,
+      "readable_palette": true,
+      "material_detail_not_flat_paint": true
+    },
+    "coverage": 0.498,
+    "colors": 31,
+    "opaque_pixels": 510,
+    "translucent_pixels": 0,
+    "pure_black_pixels": 0,
+    "pinholes": 0
+  },
+  "cursefall:cactus_ring": {
+    "checks": {
+      "atlas_binding": true,
+      "texture_exists": true,
+      "native_32px": true,
+      "visible_pixels": true,
+      "transparent_corners": true,
+      "binary_alpha": true,
+      "no_black_background": true,
+      "no_isolated_missing_pixels": true,
+      "readable_palette": true
+    },
+    "coverage": 0.5938,
+    "colors": 584,
+    "opaque_pixels": 608,
+    "translucent_pixels": 0,
+    "pure_black_pixels": 0,
+    "pinholes": 0
+  },
+  "cursefall:celestial_sigil": {
+    "checks": {
+      "atlas_binding": true,
+      "texture_exists": true,
+      "native_32px": true,
+      "visible_pixels": true,
+      "transparent_corners": true,
+      "binary_alpha": true,
+      "no_black_background": true,
+      "no_isolated_missing_pixels": true,
+      "readable_palette": true
+    },
+    "coverage": 0.3135,
+    "colors": 318,
+    "opaque_pixels": 321,
+    "translucent_pixels": 0,
+    "pure_black_pixels": 0,
+    "pinholes": 0
+  },
+  "cursefall:chaotic_gloves": {
+    "checks": {
+      "atlas_binding": true,
+      "texture_exists": true,
+      "native_32px": true,
+      "visible_pixels": true,
+      "transparent_corners": true,
+      "binary_alpha": true,
+      "no_black_background": true,
+      "no_isolated_missing_pixels": true,
+      "readable_palette": true,
+      "material_detail_not_flat_paint": true
+    },
+    "coverage": 0.4922,
+    "colors": 31,
+    "opaque_pixels": 504,
+    "translucent_pixels": 0,
+    "pure_black_pixels": 0,
+    "pinholes": 0
+  },
+  "cursefall:copper_ring": {
+    "checks": {
+      "atlas_binding": true,
+      "texture_exists": true,
+      "native_32px": true,
+      "visible_pixels": true,
+      "transparent_corners": true,
+      "binary_alpha": true,
+      "no_black_background": true,
+      "no_isolated_missing_pixels": true,
+      "readable_palette": true
+    },
+    "coverage": 0.5283,
+    "colors": 536,
+    "opaque_pixels": 541,
+    "translucent_pixels": 0,
+    "pure_black_pixels": 0,
+    "pinholes": 0
+  },
+  "cursefall:cosmic_crystal": {
+    "checks": {
+      "atlas_binding": true,
+      "texture_exists": true,
+      "native_32px": true,
+      "visible_pixels": true,
+      "transparent_corners": true,
+      "binary_alpha": true,
+      "no_black_background": true,
+      "no_isolated_missing_pixels": true,
+      "readable_palette": true,
+      "material_detail_not_flat_paint": true
+    },
+    "coverage": 0.2881,
+    "colors": 33,
+    "opaque_pixels": 295,
+    "translucent_pixels": 0,
+    "pure_black_pixels": 0,
+    "pinholes": 0
+  },
+  "cursefall:cosmic_heart": {
+    "checks": {
+      "atlas_binding": true,
+      "texture_exists": true,
+      "native_32px": true,
+      "visible_pixels": true,
+      "transparent_corners": true,
+      "binary_alpha": true,
+      "no_black_background": true,
+      "no_isolated_missing_pixels": true,
+      "readable_palette": true,
+      "material_detail_not_flat_paint": true
+    },
+    "coverage": 0.5566,
+    "colors": 32,
+    "opaque_pixels": 570,
+    "translucent_pixels": 0,
+    "pure_black_pixels": 0,
+    "pinholes": 0
+  },
+  "cursefall:crying_obsidian_ring": {
+    "checks": {
+      "atlas_binding": true,
+      "texture_exists": true,
+      "native_32px": true,
+      "visible_pixels": true,
+      "transparent_corners": true,
+      "binary_alpha": true,
+      "no_black_background": true,
+      "no_isolated_missing_pixels": true,
+      "readable_palette": true
+    },
+    "coverage": 0.3477,
+    "colors": 319,
+    "opaque_pixels": 356,
+    "translucent_pixels": 0,
+    "pure_black_pixels": 0,
+    "pinholes": 0
+  },
+  "cursefall:cursed_apple": {
+    "checks": {
+      "atlas_binding": true,
+      "texture_exists": true,
+      "native_32px": true,
+      "visible_pixels": true,
+      "transparent_corners": true,
+      "binary_alpha": true,
+      "no_black_background": true,
+      "no_isolated_missing_pixels": true,
+      "readable_palette": true
+    },
+    "coverage": 0.4932,
+    "colors": 31,
+    "opaque_pixels": 505,
+    "translucent_pixels": 0,
+    "pure_black_pixels": 0,
+    "pinholes": 0
+  },
+  "cursefall:cursed_cannon": {
+    "checks": {
+      "atlas_binding": true,
+      "texture_exists": true,
+      "native_32px": true,
+      "visible_pixels": true,
+      "transparent_corners": true,
+      "binary_alpha": true,
+      "no_black_background": true,
+      "no_isolated_missing_pixels": true,
+      "readable_palette": true,
+      "weapon_complete_silhouette": true,
+      "material_detail_not_flat_paint": true
+    },
+    "coverage": 0.2744,
+    "colors": 34,
+    "opaque_pixels": 281,
+    "translucent_pixels": 0,
+    "pure_black_pixels": 0,
+    "pinholes": 0
+  },
+  "cursefall:cursefalls_blade": {
+    "checks": {
+      "atlas_binding": true,
+      "texture_exists": true,
+      "native_32px": true,
+      "visible_pixels": true,
+      "transparent_corners": true,
+      "binary_alpha": true,
+      "no_black_background": true,
+      "no_isolated_missing_pixels": true,
+      "readable_palette": true,
+      "weapon_complete_silhouette": true,
+      "material_detail_not_flat_paint": true
+    },
+    "coverage": 0.1211,
+    "colors": 28,
+    "opaque_pixels": 124,
+    "translucent_pixels": 0,
+    "pure_black_pixels": 0,
+    "pinholes": 0
+  },
+  "cursefall:diamond_ring": {
+    "checks": {
+      "atlas_binding": true,
+      "texture_exists": true,
+      "native_32px": true,
+      "visible_pixels": true,
+      "transparent_corners": true,
+      "binary_alpha": true,
+      "no_black_background": true,
+      "no_isolated_missing_pixels": true,
+      "readable_palette": true
+    },
+    "coverage": 0.5,
+    "colors": 498,
+    "opaque_pixels": 512,
+    "translucent_pixels": 0,
+    "pure_black_pixels": 0,
+    "pinholes": 0
+  },
+  "cursefall:doubloon": {
+    "checks": {
+      "atlas_binding": true,
+      "texture_exists": true,
+      "native_32px": true,
+      "visible_pixels": true,
+      "transparent_corners": true,
+      "binary_alpha": true,
+      "no_black_background": true,
+      "no_isolated_missing_pixels": true,
+      "readable_palette": true
+    },
+    "coverage": 0.665,
+    "colors": 30,
+    "opaque_pixels": 681,
+    "translucent_pixels": 0,
+    "pure_black_pixels": 0,
+    "pinholes": 0
+  },
+  "cursefall:dragon_breath_ring": {
+    "checks": {
+      "atlas_binding": true,
+      "texture_exists": true,
+      "native_32px": true,
+      "visible_pixels": true,
+      "transparent_corners": true,
+      "binary_alpha": true,
+      "no_black_background": true,
+      "no_isolated_missing_pixels": true,
+      "readable_palette": true
+    },
+    "coverage": 0.4014,
+    "colors": 390,
+    "opaque_pixels": 411,
+    "translucent_pixels": 0,
+    "pure_black_pixels": 0,
+    "pinholes": 0
+  },
+  "cursefall:dragon_cannon": {
+    "checks": {
+      "atlas_binding": true,
+      "texture_exists": true,
+      "native_32px": true,
+      "visible_pixels": true,
+      "transparent_corners": true,
+      "binary_alpha": true,
+      "no_black_background": true,
+      "no_isolated_missing_pixels": true,
+      "readable_palette": true,
+      "weapon_complete_silhouette": true,
+      "material_detail_not_flat_paint": true
+    },
+    "coverage": 0.2598,
+    "colors": 35,
+    "opaque_pixels": 266,
+    "translucent_pixels": 0,
+    "pure_black_pixels": 0,
+    "pinholes": 0
+  },
+  "cursefall:end_ring": {
+    "checks": {
+      "atlas_binding": true,
+      "texture_exists": true,
+      "native_32px": true,
+      "visible_pixels": true,
+      "transparent_corners": true,
+      "binary_alpha": true,
+      "no_black_background": true,
+      "no_isolated_missing_pixels": true,
+      "readable_palette": true
+    },
+    "coverage": 0.6123,
+    "colors": 611,
+    "opaque_pixels": 627,
+    "translucent_pixels": 0,
+    "pure_black_pixels": 0,
+    "pinholes": 0
+  },
+  "cursefall:endcrystal_ring": {
+    "checks": {
+      "atlas_binding": true,
+      "texture_exists": true,
+      "native_32px": true,
+      "visible_pixels": true,
+      "transparent_corners": true,
+      "binary_alpha": true,
+      "no_black_background": true,
+      "no_isolated_missing_pixels": true,
+      "readable_palette": true
+    },
+    "coverage": 0.4971,
+    "colors": 504,
+    "opaque_pixels": 509,
+    "translucent_pixels": 0,
+    "pure_black_pixels": 0,
+    "pinholes": 0
+  },
+  "cursefall:ender_dragon_emblem": {
+    "checks": {
+      "atlas_binding": true,
+      "texture_exists": true,
+      "native_32px": true,
+      "visible_pixels": true,
+      "transparent_corners": true,
+      "binary_alpha": true,
+      "no_black_background": true,
+      "no_isolated_missing_pixels": true,
+      "readable_palette": true
+    },
+    "coverage": 0.6006,
+    "colors": 31,
+    "opaque_pixels": 615,
+    "translucent_pixels": 0,
+    "pure_black_pixels": 0,
+    "pinholes": 0
+  },
+  "cursefall:enderpearl_ring": {
+    "checks": {
+      "atlas_binding": true,
+      "texture_exists": true,
+      "native_32px": true,
+      "visible_pixels": true,
+      "transparent_corners": true,
+      "binary_alpha": true,
+      "no_black_background": true,
+      "no_isolated_missing_pixels": true,
+      "readable_palette": true
+    },
+    "coverage": 0.499,
+    "colors": 452,
+    "opaque_pixels": 511,
+    "translucent_pixels": 0,
+    "pure_black_pixels": 0,
+    "pinholes": 0
+  },
+  "cursefall:endstone_ring": {
+    "checks": {
+      "atlas_binding": true,
+      "texture_exists": true,
+      "native_32px": true,
+      "visible_pixels": true,
+      "transparent_corners": true,
+      "binary_alpha": true,
+      "no_black_background": true,
+      "no_isolated_missing_pixels": true,
+      "readable_palette": true
+    },
+    "coverage": 0.5303,
+    "colors": 510,
+    "opaque_pixels": 543,
+    "translucent_pixels": 0,
+    "pure_black_pixels": 0,
+    "pinholes": 0
+  },
+  "cursefall:fallen_beholder_sigil": {
+    "checks": {
+      "atlas_binding": true,
+      "texture_exists": true,
+      "native_32px": true,
+      "visible_pixels": true,
+      "transparent_corners": true,
+      "binary_alpha": true,
+      "no_black_background": true,
+      "no_isolated_missing_pixels": true,
+      "readable_palette": true
+    },
+    "coverage": 0.6357,
+    "colors": 9,
+    "opaque_pixels": 651,
+    "translucent_pixels": 0,
+    "pure_black_pixels": 0,
+    "pinholes": 0
+  },
+  "cursefall:farmers_ring": {
+    "checks": {
+      "atlas_binding": true,
+      "texture_exists": true,
+      "native_32px": true,
+      "visible_pixels": true,
+      "transparent_corners": true,
+      "binary_alpha": true,
+      "no_black_background": true,
+      "no_isolated_missing_pixels": true,
+      "readable_palette": true
+    },
+    "coverage": 0.5234,
+    "colors": 530,
+    "opaque_pixels": 536,
+    "translucent_pixels": 0,
+    "pure_black_pixels": 0,
+    "pinholes": 0
+  },
+  "cursefall:feather_ring": {
+    "checks": {
+      "atlas_binding": true,
+      "texture_exists": true,
+      "native_32px": true,
+      "visible_pixels": true,
+      "transparent_corners": true,
+      "binary_alpha": true,
+      "no_black_background": true,
+      "no_isolated_missing_pixels": true,
+      "readable_palette": true
+    },
+    "coverage": 0.3477,
+    "colors": 340,
+    "opaque_pixels": 356,
+    "translucent_pixels": 0,
+    "pure_black_pixels": 0,
+    "pinholes": 0
+  },
+  "cursefall:ghast_ring": {
+    "checks": {
+      "atlas_binding": true,
+      "texture_exists": true,
+      "native_32px": true,
+      "visible_pixels": true,
+      "transparent_corners": true,
+      "binary_alpha": true,
+      "no_black_background": true,
+      "no_isolated_missing_pixels": true,
+      "readable_palette": true
+    },
+    "coverage": 0.4932,
+    "colors": 492,
+    "opaque_pixels": 505,
+    "translucent_pixels": 0,
+    "pure_black_pixels": 0,
+    "pinholes": 0
+  },
+  "cursefall:gold_ring": {
+    "checks": {
+      "atlas_binding": true,
+      "texture_exists": true,
+      "native_32px": true,
+      "visible_pixels": true,
+      "transparent_corners": true,
+      "binary_alpha": true,
+      "no_black_background": true,
+      "no_isolated_missing_pixels": true,
+      "readable_palette": true
+    },
+    "coverage": 0.5186,
+    "colors": 520,
+    "opaque_pixels": 531,
+    "translucent_pixels": 0,
+    "pure_black_pixels": 0,
+    "pinholes": 0
+  },
+  "cursefall:goodiebag_astraeus": {
+    "checks": {
+      "atlas_binding": true,
+      "texture_exists": true,
+      "native_32px": true,
+      "visible_pixels": true,
+      "transparent_corners": true,
+      "binary_alpha": true,
+      "no_black_background": true,
+      "no_isolated_missing_pixels": true,
+      "readable_palette": true
+    },
+    "coverage": 0.5312,
+    "colors": 29,
+    "opaque_pixels": 544,
+    "translucent_pixels": 0,
+    "pure_black_pixels": 0,
+    "pinholes": 0
+  },
+  "cursefall:goodiebag_boonmaster": {
+    "checks": {
+      "atlas_binding": true,
+      "texture_exists": true,
+      "native_32px": true,
+      "visible_pixels": true,
+      "transparent_corners": true,
+      "binary_alpha": true,
+      "no_black_background": true,
+      "no_isolated_missing_pixels": true,
+      "readable_palette": true
+    },
+    "coverage": 0.5635,
+    "colors": 31,
+    "opaque_pixels": 577,
+    "translucent_pixels": 0,
+    "pure_black_pixels": 0,
+    "pinholes": 0
+  },
+  "cursefall:goodiebag_cursefall": {
+    "checks": {
+      "atlas_binding": true,
+      "texture_exists": true,
+      "native_32px": true,
+      "visible_pixels": true,
+      "transparent_corners": true,
+      "binary_alpha": true,
+      "no_black_background": true,
+      "no_isolated_missing_pixels": true,
+      "readable_palette": true
+    },
+    "coverage": 0.5371,
+    "colors": 32,
+    "opaque_pixels": 550,
+    "translucent_pixels": 0,
+    "pure_black_pixels": 0,
+    "pinholes": 0
+  },
+  "cursefall:goodiebag_dragon": {
+    "checks": {
+      "atlas_binding": true,
+      "texture_exists": true,
+      "native_32px": true,
+      "visible_pixels": true,
+      "transparent_corners": true,
+      "binary_alpha": true,
+      "no_black_background": true,
+      "no_isolated_missing_pixels": true,
+      "readable_palette": true
+    },
+    "coverage": 0.5742,
+    "colors": 28,
+    "opaque_pixels": 588,
+    "translucent_pixels": 0,
+    "pure_black_pixels": 0,
+    "pinholes": 0
+  },
+  "cursefall:goodiebag_mutant": {
+    "checks": {
+      "atlas_binding": true,
+      "texture_exists": true,
+      "native_32px": true,
+      "visible_pixels": true,
+      "transparent_corners": true,
+      "binary_alpha": true,
+      "no_black_background": true,
+      "no_isolated_missing_pixels": true,
+      "readable_palette": true
+    },
+    "coverage": 0.5332,
+    "colors": 31,
+    "opaque_pixels": 546,
+    "translucent_pixels": 0,
+    "pure_black_pixels": 0,
+    "pinholes": 0
+  },
+  "cursefall:goodiebag_wither": {
+    "checks": {
+      "atlas_binding": true,
+      "texture_exists": true,
+      "native_32px": true,
+      "visible_pixels": true,
+      "transparent_corners": true,
+      "binary_alpha": true,
+      "no_black_background": true,
+      "no_isolated_missing_pixels": true,
+      "readable_palette": true
+    },
+    "coverage": 0.5449,
+    "colors": 29,
+    "opaque_pixels": 558,
+    "translucent_pixels": 0,
+    "pure_black_pixels": 0,
+    "pinholes": 0
+  },
+  "cursefall:hardened_shell": {
+    "checks": {
+      "atlas_binding": true,
+      "texture_exists": true,
+      "native_32px": true,
+      "visible_pixels": true,
+      "transparent_corners": true,
+      "binary_alpha": true,
+      "no_black_background": true,
+      "no_isolated_missing_pixels": true,
+      "readable_palette": true
+    },
+    "coverage": 0.2627,
+    "colors": 30,
+    "opaque_pixels": 269,
+    "translucent_pixels": 0,
+    "pure_black_pixels": 0,
+    "pinholes": 0
+  },
+  "cursefall:helions_blade": {
+    "checks": {
+      "atlas_binding": true,
+      "texture_exists": true,
+      "native_32px": true,
+      "visible_pixels": true,
+      "transparent_corners": true,
+      "binary_alpha": true,
+      "no_black_background": true,
+      "no_isolated_missing_pixels": true,
+      "readable_palette": true,
+      "weapon_complete_silhouette": true,
+      "material_detail_not_flat_paint": true
+    },
+    "coverage": 0.3086,
+    "colors": 27,
+    "opaque_pixels": 316,
+    "translucent_pixels": 0,
+    "pure_black_pixels": 0,
+    "pinholes": 0
+  },
+  "cursefall:hermes_boots": {
+    "checks": {
+      "atlas_binding": true,
+      "texture_exists": true,
+      "native_32px": true,
+      "visible_pixels": true,
+      "transparent_corners": true,
+      "binary_alpha": true,
+      "no_black_background": true,
+      "no_isolated_missing_pixels": true,
+      "readable_palette": true
+    },
+    "coverage": 0.4814,
+    "colors": 24,
+    "opaque_pixels": 493,
+    "translucent_pixels": 0,
+    "pure_black_pixels": 0,
+    "pinholes": 0
+  },
+  "cursefall:infinity_ring": {
+    "checks": {
+      "atlas_binding": true,
+      "texture_exists": true,
+      "native_32px": true,
+      "visible_pixels": true,
+      "transparent_corners": true,
+      "binary_alpha": true,
+      "no_black_background": true,
+      "no_isolated_missing_pixels": true,
+      "readable_palette": true
+    },
+    "coverage": 0.6133,
+    "colors": 558,
+    "opaque_pixels": 628,
+    "translucent_pixels": 0,
+    "pure_black_pixels": 0,
+    "pinholes": 0
+  },
+  "cursefall:iron_heart": {
+    "checks": {
+      "atlas_binding": true,
+      "texture_exists": true,
+      "native_32px": true,
+      "visible_pixels": true,
+      "transparent_corners": true,
+      "binary_alpha": true,
+      "no_black_background": true,
+      "no_isolated_missing_pixels": true,
+      "readable_palette": true
+    },
+    "coverage": 0.4307,
+    "colors": 29,
+    "opaque_pixels": 441,
+    "translucent_pixels": 0,
+    "pure_black_pixels": 0,
+    "pinholes": 0
+  },
+  "cursefall:iron_ring": {
+    "checks": {
+      "atlas_binding": true,
+      "texture_exists": true,
+      "native_32px": true,
+      "visible_pixels": true,
+      "transparent_corners": true,
+      "binary_alpha": true,
+      "no_black_background": true,
+      "no_isolated_missing_pixels": true,
+      "readable_palette": true
+    },
+    "coverage": 0.499,
+    "colors": 474,
+    "opaque_pixels": 511,
+    "translucent_pixels": 0,
+    "pure_black_pixels": 0,
+    "pinholes": 0
+  },
+  "cursefall:lapis_ring": {
+    "checks": {
+      "atlas_binding": true,
+      "texture_exists": true,
+      "native_32px": true,
+      "visible_pixels": true,
+      "transparent_corners": true,
+      "binary_alpha": true,
+      "no_black_background": true,
+      "no_isolated_missing_pixels": true,
+      "readable_palette": true
+    },
+    "coverage": 0.5176,
+    "colors": 527,
+    "opaque_pixels": 530,
+    "translucent_pixels": 0,
+    "pure_black_pixels": 0,
+    "pinholes": 0
+  },
+  "cursefall:magma_ring": {
+    "checks": {
+      "atlas_binding": true,
+      "texture_exists": true,
+      "native_32px": true,
+      "visible_pixels": true,
+      "transparent_corners": true,
+      "binary_alpha": true,
+      "no_black_background": true,
+      "no_isolated_missing_pixels": true,
+      "readable_palette": true
+    },
+    "coverage": 0.5078,
+    "colors": 511,
+    "opaque_pixels": 520,
+    "translucent_pixels": 0,
+    "pure_black_pixels": 0,
+    "pinholes": 0
+  },
+  "cursefall:melee_emblem": {
+    "checks": {
+      "atlas_binding": true,
+      "texture_exists": true,
+      "native_32px": true,
+      "visible_pixels": true,
+      "transparent_corners": true,
+      "binary_alpha": true,
+      "no_black_background": true,
+      "no_isolated_missing_pixels": true,
+      "readable_palette": true
+    },
+    "coverage": 0.4834,
+    "colors": 40,
+    "opaque_pixels": 495,
+    "translucent_pixels": 0,
+    "pure_black_pixels": 0,
+    "pinholes": 0
+  },
+  "cursefall:mutant_core": {
+    "checks": {
+      "atlas_binding": true,
+      "texture_exists": true,
+      "native_32px": true,
+      "visible_pixels": true,
+      "transparent_corners": true,
+      "binary_alpha": true,
+      "no_black_background": true,
+      "no_isolated_missing_pixels": true,
+      "readable_palette": true
+    },
+    "coverage": 0.4912,
+    "colors": 420,
+    "opaque_pixels": 503,
+    "translucent_pixels": 0,
+    "pure_black_pixels": 0,
+    "pinholes": 0
+  },
+  "cursefall:mutant_mace": {
+    "checks": {
+      "atlas_binding": true,
+      "texture_exists": true,
+      "native_32px": true,
+      "visible_pixels": true,
+      "transparent_corners": true,
+      "binary_alpha": true,
+      "no_black_background": true,
+      "no_isolated_missing_pixels": true,
+      "readable_palette": true,
+      "weapon_complete_silhouette": true,
+      "material_detail_not_flat_paint": true
+    },
+    "coverage": 0.3428,
+    "colors": 27,
+    "opaque_pixels": 351,
+    "translucent_pixels": 0,
+    "pure_black_pixels": 0,
+    "pinholes": 0
+  },
+  "cursefall:mutant_sigil": {
+    "checks": {
+      "atlas_binding": true,
+      "texture_exists": true,
+      "native_32px": true,
+      "visible_pixels": true,
+      "transparent_corners": true,
+      "binary_alpha": true,
+      "no_black_background": true,
+      "no_isolated_missing_pixels": true,
+      "readable_palette": true
+    },
+    "coverage": 0.6797,
+    "colors": 13,
+    "opaque_pixels": 696,
+    "translucent_pixels": 0,
+    "pure_black_pixels": 0,
+    "pinholes": 0
+  },
+  "cursefall:mutants_blade": {
+    "checks": {
+      "atlas_binding": true,
+      "texture_exists": true,
+      "native_32px": true,
+      "visible_pixels": true,
+      "transparent_corners": true,
+      "binary_alpha": true,
+      "no_black_background": true,
+      "no_isolated_missing_pixels": true,
+      "readable_palette": true,
+      "weapon_complete_silhouette": true,
+      "material_detail_not_flat_paint": true
+    },
+    "coverage": 0.3115,
+    "colors": 27,
+    "opaque_pixels": 319,
+    "translucent_pixels": 0,
+    "pure_black_pixels": 0,
+    "pinholes": 0
+  },
+  "cursefall:nether_ring": {
+    "checks": {
+      "atlas_binding": true,
+      "texture_exists": true,
+      "native_32px": true,
+      "visible_pixels": true,
+      "transparent_corners": true,
+      "binary_alpha": true,
+      "no_black_background": true,
+      "no_isolated_missing_pixels": true,
+      "readable_palette": true
+    },
+    "coverage": 0.5469,
+    "colors": 544,
+    "opaque_pixels": 560,
+    "translucent_pixels": 0,
+    "pure_black_pixels": 0,
+    "pinholes": 0
+  },
+  "cursefall:netherite_ring": {
+    "checks": {
+      "atlas_binding": true,
+      "texture_exists": true,
+      "native_32px": true,
+      "visible_pixels": true,
+      "transparent_corners": true,
+      "binary_alpha": true,
+      "no_black_background": true,
+      "no_isolated_missing_pixels": true,
+      "readable_palette": true
+    },
+    "coverage": 0.5225,
+    "colors": 448,
+    "opaque_pixels": 535,
+    "translucent_pixels": 0,
+    "pure_black_pixels": 0,
+    "pinholes": 0
+  },
+  "cursefall:obsidian_ring": {
+    "checks": {
+      "atlas_binding": true,
+      "texture_exists": true,
+      "native_32px": true,
+      "visible_pixels": true,
+      "transparent_corners": true,
+      "binary_alpha": true,
+      "no_black_background": true,
+      "no_isolated_missing_pixels": true,
+      "readable_palette": true
+    },
+    "coverage": 0.4658,
+    "colors": 366,
+    "opaque_pixels": 477,
+    "translucent_pixels": 0,
+    "pure_black_pixels": 0,
+    "pinholes": 0
+  },
+  "cursefall:overworld_ring": {
+    "checks": {
+      "atlas_binding": true,
+      "texture_exists": true,
+      "native_32px": true,
+      "visible_pixels": true,
+      "transparent_corners": true,
+      "binary_alpha": true,
+      "no_black_background": true,
+      "no_isolated_missing_pixels": true,
+      "readable_palette": true
+    },
+    "coverage": 0.5996,
+    "colors": 596,
+    "opaque_pixels": 614,
+    "translucent_pixels": 0,
+    "pure_black_pixels": 0,
+    "pinholes": 0
+  },
+  "cursefall:phantom_ring": {
+    "checks": {
+      "atlas_binding": true,
+      "texture_exists": true,
+      "native_32px": true,
+      "visible_pixels": true,
+      "transparent_corners": true,
+      "binary_alpha": true,
+      "no_black_background": true,
+      "no_isolated_missing_pixels": true,
+      "readable_palette": true
+    },
+    "coverage": 0.3994,
+    "colors": 396,
+    "opaque_pixels": 409,
+    "translucent_pixels": 0,
+    "pure_black_pixels": 0,
+    "pinholes": 0
+  },
+  "cursefall:piglin_gloves": {
+    "checks": {
+      "atlas_binding": true,
+      "texture_exists": true,
+      "native_32px": true,
+      "visible_pixels": true,
+      "transparent_corners": true,
+      "binary_alpha": true,
+      "no_black_background": true,
+      "no_isolated_missing_pixels": true,
+      "readable_palette": true
+    },
+    "coverage": 0.5156,
+    "colors": 28,
+    "opaque_pixels": 528,
+    "translucent_pixels": 0,
+    "pure_black_pixels": 0,
+    "pinholes": 0
+  },
+  "cursefall:quartz_ring": {
+    "checks": {
+      "atlas_binding": true,
+      "texture_exists": true,
+      "native_32px": true,
+      "visible_pixels": true,
+      "transparent_corners": true,
+      "binary_alpha": true,
+      "no_black_background": true,
+      "no_isolated_missing_pixels": true,
+      "readable_palette": true
+    },
+    "coverage": 0.4346,
+    "colors": 428,
+    "opaque_pixels": 445,
+    "translucent_pixels": 0,
+    "pure_black_pixels": 0,
+    "pinholes": 0
+  },
+  "cursefall:quiver": {
+    "checks": {
+      "atlas_binding": true,
+      "texture_exists": true,
+      "native_32px": true,
+      "visible_pixels": true,
+      "transparent_corners": true,
+      "binary_alpha": true,
+      "no_black_background": true,
+      "no_isolated_missing_pixels": true,
+      "readable_palette": true
+    },
+    "coverage": 0.416,
+    "colors": 25,
+    "opaque_pixels": 426,
+    "translucent_pixels": 0,
+    "pure_black_pixels": 0,
+    "pinholes": 0
+  },
+  "cursefall:ring_pouch": {
+    "checks": {
+      "atlas_binding": true,
+      "texture_exists": true,
+      "native_32px": true,
+      "visible_pixels": true,
+      "transparent_corners": true,
+      "binary_alpha": true,
+      "no_black_background": true,
+      "no_isolated_missing_pixels": true,
+      "readable_palette": true
+    },
+    "coverage": 0.5156,
+    "colors": 16,
+    "opaque_pixels": 528,
+    "translucent_pixels": 0,
+    "pure_black_pixels": 0,
+    "pinholes": 0
+  },
+  "cursefall:rubber_duck": {
+    "checks": {
+      "atlas_binding": true,
+      "texture_exists": true,
+      "native_32px": true,
+      "visible_pixels": true,
+      "transparent_corners": true,
+      "binary_alpha": true,
+      "no_black_background": true,
+      "no_isolated_missing_pixels": true,
+      "readable_palette": true,
+      "material_detail_not_flat_paint": true
+    },
+    "coverage": 0.6191,
+    "colors": 33,
+    "opaque_pixels": 634,
+    "translucent_pixels": 0,
+    "pure_black_pixels": 0,
+    "pinholes": 0
+  },
+  "cursefall:shield_of_the_cosmos": {
+    "checks": {
+      "atlas_binding": true,
+      "texture_exists": true,
+      "native_32px": true,
+      "visible_pixels": true,
+      "transparent_corners": true,
+      "binary_alpha": true,
+      "no_black_background": true,
+      "no_isolated_missing_pixels": true,
+      "readable_palette": true,
+      "weapon_complete_silhouette": true,
+      "material_detail_not_flat_paint": true
+    },
+    "coverage": 0.4395,
+    "colors": 30,
+    "opaque_pixels": 450,
+    "translucent_pixels": 0,
+    "pure_black_pixels": 0,
+    "pinholes": 0
+  },
+  "cursefall:shulker_ring": {
+    "checks": {
+      "atlas_binding": true,
+      "texture_exists": true,
+      "native_32px": true,
+      "visible_pixels": true,
+      "transparent_corners": true,
+      "binary_alpha": true,
+      "no_black_background": true,
+      "no_isolated_missing_pixels": true,
+      "readable_palette": true
+    },
+    "coverage": 0.4824,
+    "colors": 473,
+    "opaque_pixels": 494,
+    "translucent_pixels": 0,
+    "pure_black_pixels": 0,
+    "pinholes": 0
+  },
+  "cursefall:soul_ring": {
+    "checks": {
+      "atlas_binding": true,
+      "texture_exists": true,
+      "native_32px": true,
+      "visible_pixels": true,
+      "transparent_corners": true,
+      "binary_alpha": true,
+      "no_black_background": true,
+      "no_isolated_missing_pixels": true,
+      "readable_palette": true
+    },
+    "coverage": 0.3369,
+    "colors": 337,
+    "opaque_pixels": 345,
+    "translucent_pixels": 0,
+    "pure_black_pixels": 0,
+    "pinholes": 0
+  },
+  "cursefall:space_gun": {
+    "checks": {
+      "atlas_binding": true,
+      "texture_exists": true,
+      "native_32px": true,
+      "visible_pixels": true,
+      "transparent_corners": true,
+      "binary_alpha": true,
+      "no_black_background": true,
+      "no_isolated_missing_pixels": true,
+      "readable_palette": true,
+      "weapon_complete_silhouette": true,
+      "material_detail_not_flat_paint": true
+    },
+    "coverage": 0.2305,
+    "colors": 32,
+    "opaque_pixels": 236,
+    "translucent_pixels": 0,
+    "pure_black_pixels": 0,
+    "pinholes": 0
+  },
+  "cursefall:sturdy_string": {
+    "checks": {
+      "atlas_binding": true,
+      "texture_exists": true,
+      "native_32px": true,
+      "visible_pixels": true,
+      "transparent_corners": true,
+      "binary_alpha": true,
+      "no_black_background": true,
+      "no_isolated_missing_pixels": true,
+      "readable_palette": true
+    },
+    "coverage": 0.4834,
+    "colors": 23,
+    "opaque_pixels": 495,
+    "translucent_pixels": 0,
+    "pure_black_pixels": 0,
+    "pinholes": 0
+  },
+  "cursefall:throwing_dagger": {
+    "checks": {
+      "atlas_binding": true,
+      "texture_exists": true,
+      "native_32px": true,
+      "visible_pixels": true,
+      "transparent_corners": true,
+      "binary_alpha": true,
+      "no_black_background": true,
+      "no_isolated_missing_pixels": true,
+      "readable_palette": true,
+      "weapon_complete_silhouette": true
+    },
+    "coverage": 0.2686,
+    "colors": 29,
+    "opaque_pixels": 275,
+    "translucent_pixels": 0,
+    "pure_black_pixels": 0,
+    "pinholes": 0
+  },
+  "cursefall:void_shard": {
+    "checks": {
+      "atlas_binding": true,
+      "texture_exists": true,
+      "native_32px": true,
+      "visible_pixels": true,
+      "transparent_corners": true,
+      "binary_alpha": true,
+      "no_black_background": true,
+      "no_isolated_missing_pixels": true,
+      "readable_palette": true
+    },
+    "coverage": 0.4219,
+    "colors": 11,
+    "opaque_pixels": 432,
+    "translucent_pixels": 0,
+    "pure_black_pixels": 0,
+    "pinholes": 0
+  },
+  "cursefall:wither_cannon": {
+    "checks": {
+      "atlas_binding": true,
+      "texture_exists": true,
+      "native_32px": true,
+      "visible_pixels": true,
+      "transparent_corners": true,
+      "binary_alpha": true,
+      "no_black_background": true,
+      "no_isolated_missing_pixels": true,
+      "readable_palette": true,
+      "weapon_complete_silhouette": true,
+      "material_detail_not_flat_paint": true
+    },
+    "coverage": 0.2852,
+    "colors": 34,
+    "opaque_pixels": 292,
+    "translucent_pixels": 0,
+    "pure_black_pixels": 0,
+    "pinholes": 0
+  },
+  "cursefall:wither_emblem": {
+    "checks": {
+      "atlas_binding": true,
+      "texture_exists": true,
+      "native_32px": true,
+      "visible_pixels": true,
+      "transparent_corners": true,
+      "binary_alpha": true,
+      "no_black_background": true,
+      "no_isolated_missing_pixels": true,
+      "readable_palette": true
+    },
+    "coverage": 0.6729,
+    "colors": 28,
+    "opaque_pixels": 689,
+    "translucent_pixels": 0,
+    "pure_black_pixels": 0,
+    "pinholes": 0
+  },
+  "cursefall:wooden_ring": {
+    "checks": {
+      "atlas_binding": true,
+      "texture_exists": true,
+      "native_32px": true,
+      "visible_pixels": true,
+      "transparent_corners": true,
+      "binary_alpha": true,
+      "no_black_background": true,
+      "no_isolated_missing_pixels": true,
+      "readable_palette": true
+    },
+    "coverage": 0.5146,
+    "colors": 512,
+    "opaque_pixels": 527,
+    "translucent_pixels": 0,
+    "pure_black_pixels": 0,
+    "pinholes": 0
+  }
+}

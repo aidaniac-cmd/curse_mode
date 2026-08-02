@@ -1,0 +1,25 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:item": {
+    "description": { "identifier": "cursefall:ancient_bow", "menu_category": { "category": "equipment" } },
+    "components": {
+      "minecraft:display_name": { "value": "§3Ancient Bow" },
+      "minecraft:icon": { "textures": { "default": "ancient_bow" } },
+      "minecraft:max_stack_size": 1,
+      "minecraft:glint": true,
+      "minecraft:hand_equipped": true,
+      "minecraft:durability": { "max_durability": 1536 },
+      "minecraft:enchantable": { "slot": "bow", "value": 25 },
+      "minecraft:use_animation": "bow",
+      "minecraft:use_modifiers": { "use_duration": 72000, "movement_modifier": 0.35 },
+      "minecraft:shooter": {
+        "max_draw_duration": 1.0,
+        "scale_power_by_draw_duration": true,
+        "charge_on_draw": false,
+        "ammunition": [
+          { "item": "minecraft:arrow", "use_offhand": true, "search_inventory": true, "use_in_creative": true }
+        ]
+      }
+    }
+  }
+}

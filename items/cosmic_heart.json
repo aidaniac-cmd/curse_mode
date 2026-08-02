@@ -1,0 +1,15 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:item": {
+    "description": { "identifier": "cursefall:cosmic_heart", "menu_category": { "category": "items" } },
+    "components": {
+      "minecraft:display_name": { "value": "§bCosmic Heart" },
+      "minecraft:icon": { "textures": { "default": "cosmic_heart" } },
+      "minecraft:max_stack_size": 1,
+      "minecraft:glint": true,
+      "minecraft:interact_button": "Equip Accessory",
+      "minecraft:use_modifiers": { "use_duration": 0.05, "movement_modifier": 1.0 },
+      "minecraft:hover_text_color": "aqua"
+    }
+  }
+}

@@ -10,37 +10,40 @@ $stage = Join-Path ([IO.Path]::GetTempPath()) ("cursefall-addon-" + [guid]::NewG
 $behavior = Join-Path $stage "Cursefall BP"
 $resources = Join-Path $stage "Cursefall RP"
 
+function Invoke-PythonStage([string]$RelativeScript, [string]$FailureMessage) {
+  $scriptPath = Join-Path $PSScriptRoot $RelativeScript
+  for ($attempt = 1; $attempt -le 3; $attempt++) {
+    & $python $scriptPath
+    if ($LASTEXITCODE -eq 0) { return }
+    if ($attempt -lt 3) {
+      Write-Warning "$FailureMessage Retrying transient file write ($attempt/3)."
+      Start-Sleep -Milliseconds 750
+    }
+  }
+  throw $FailureMessage
+}
+
 try {
-  & $python (Join-Path $PSScriptRoot "tools\build_textures.py")
-  if ($LASTEXITCODE -ne 0) { throw "Texture generation failed." }
-  & $python (Join-Path $PSScriptRoot "tools\validate_accessory_textures.py")
-  if ($LASTEXITCODE -ne 0) { throw "Accessory texture validation failed." }
-  & $python (Join-Path $PSScriptRoot "tools\build_weapons.py")
-  if ($LASTEXITCODE -ne 0) { throw "Weapon asset generation failed." }
-  & $python (Join-Path $PSScriptRoot "tools\boss_attack_studio.py")
-  if ($LASTEXITCODE -ne 0) { throw "Boss attack studio generation failed." }
-  & $python (Join-Path $PSScriptRoot "tools\build_pillagers.py")
-  if ($LASTEXITCODE -ne 0) { throw "Pillager asset generation failed." }
-  & $python (Join-Path $PSScriptRoot "tools\validate_pillager_quality.py")
-  if ($LASTEXITCODE -ne 0) { throw "Pillager art quality validation failed." }
-  & $python (Join-Path $PSScriptRoot "tools\upgrade_concept_geometry.py")
-  if ($LASTEXITCODE -ne 0) { throw "Concept geometry upgrade failed." }
-  & $python (Join-Path $PSScriptRoot "tools\build_boon_master.py")
-  if ($LASTEXITCODE -ne 0) { throw "Boon Master model generation failed." }
-  & $python (Join-Path $PSScriptRoot "tools\build_fallen_beholder.py")
-  if ($LASTEXITCODE -ne 0) { throw "Fallen Beholder asset generation failed." }
-  & $python (Join-Path $PSScriptRoot "tools\paint_concept_atlases.py")
-  if ($LASTEXITCODE -ne 0) { throw "Concept atlas painting failed." }
-  & $python (Join-Path $PSScriptRoot "tools\validate_mutant_texture.py")
-  if ($LASTEXITCODE -ne 0) { throw "Mutant concept texture validation failed." }
-  & $python (Join-Path $PSScriptRoot "tools\validate_fallen_beholder.py")
-  if ($LASTEXITCODE -ne 0) { throw "Fallen Beholder validation failed." }
-  & $python (Join-Path $PSScriptRoot "tools\validate_entity_uvs.py")
-  if ($LASTEXITCODE -ne 0) { throw "Entity UV validation failed." }
-  & $python (Join-Path $PSScriptRoot "tools\validate_resource_bindings.py")
-  if ($LASTEXITCODE -ne 0) { throw "Resource binding validation failed." }
-  & $python (Join-Path $PSScriptRoot "tools\build_sounds.py")
-  if ($LASTEXITCODE -ne 0) { throw "Sound generation failed." }
+  Invoke-PythonStage "tools\build_textures.py" "Texture generation failed."
+  Invoke-PythonStage "tools\validate_accessory_textures.py" "Accessory texture validation failed."
+  Invoke-PythonStage "tools\build_weapons.py" "Weapon asset generation failed."
+  Invoke-PythonStage "tools\validate_held_weapons.py" "Held weapon animation validation failed."
+  Invoke-PythonStage "tools\boss_attack_studio.py" "Boss attack studio generation failed."
+  Invoke-PythonStage "tools\build_pillagers.py" "Pillager asset generation failed."
+  Invoke-PythonStage "tools\validate_pillager_quality.py" "Pillager art quality validation failed."
+  Invoke-PythonStage "tools\upgrade_concept_geometry.py" "Concept geometry upgrade failed."
+  Invoke-PythonStage "tools\build_boon_master.py" "Boon Master model generation failed."
+  Invoke-PythonStage "tools\build_fallen_beholder.py" "Fallen Beholder asset generation failed."
+  Invoke-PythonStage "tools\build_reward_items.py" "Boss reward item generation failed."
+  Invoke-PythonStage "tools\paint_concept_atlases.py" "Concept atlas painting failed."
+  Invoke-PythonStage "tools\validate_mutant_texture.py" "Mutant concept texture validation failed."
+  Invoke-PythonStage "tools\validate_fallen_beholder.py" "Fallen Beholder validation failed."
+  Invoke-PythonStage "tools\validate_item_texture_quality.py" "Custom item texture validation failed."
+  Invoke-PythonStage "tools\validate_boon_dungeon.py" "Boon dungeon validation failed."
+  Invoke-PythonStage "tools\validate_entity_uvs.py" "Entity UV validation failed."
+  Invoke-PythonStage "tools\validate_resource_bindings.py" "Resource binding validation failed."
+  Invoke-PythonStage "tools\build_sounds.py" "Sound generation failed."
+  Invoke-PythonStage "tools\validate_content_log_regressions.py" "Minecraft content-log regression validation failed."
   foreach ($script in Get-ChildItem -LiteralPath (Join-Path $PSScriptRoot "scripts") -Filter "*.js") {
     & $node --check $script.FullName
     if ($LASTEXITCODE -ne 0) { throw "JavaScript validation failed for $($script.Name)." }

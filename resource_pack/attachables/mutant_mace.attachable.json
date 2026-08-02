@@ -1,7 +1,30 @@
 {
-  "format_version":"1.20.30","minecraft:attachable":{"description":{
-    "identifier":"cursefall:mutant_mace","item":{"cursefall:mutant_mace":"query.is_owner_identifier_any('minecraft:player')"},
-    "materials":{"default":"entity","enchanted":"entity_alphatest_glint"},"textures":{"default":"textures/models/weapons/mutant_mace","enchanted":"textures/misc/enchanted_item_glint"},
-    "geometry":{"default":"geometry.cursefall.mutant_mace"},"render_controllers":["controller.render.item_default"]
-  }}
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "cursefall:mutant_mace",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/models/weapons/mutant_mace"
+      },
+      "geometry": {
+        "default": "geometry.cursefall.mutant_mace"
+      },
+      "animations": {
+        "idle": "animation.cursefall.weapon.idle",
+        "swing": "animation.cursefall.weapon.swing",
+        "use": "animation.cursefall.weapon.use"
+      },
+      "scripts": {
+        "animate": [
+          "idle"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ]
+    }
+  }
 }

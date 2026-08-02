@@ -1,0 +1,20 @@
+{
+  "checks": {
+    "five_underground_levels": true,
+    "large_49_block_floors": true,
+    "twelve_block_level_spacing": true,
+    "surface_entrance_temple": true,
+    "stair_to_first_floor": true,
+    "stairs_between_every_level": true,
+    "stair_orientation_matches_descent": true,
+    "force_loaded_during_generation": true,
+    "no_ladder_shafts": true,
+    "ten_chests_per_floor": true,
+    "expanded_current_loot": true,
+    "three_independent_quarter_rolls": true,
+    "monsters_on_all_floors": true,
+    "boonmaster_refight_in_bottom_room": true,
+    "cosmic_heart_recipe": true,
+    "boonmaster_sigil_recipe": true
+  }
+}

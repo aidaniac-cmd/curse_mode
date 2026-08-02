@@ -1,0 +1,33 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "cursefall:cursed_cannon",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/models/weapons/cursed_cannon"
+      },
+      "geometry": {
+        "default": "geometry.cursefall.cursed_cannon"
+      },
+      "animations": {
+        "idle": "animation.cursefall.weapon.idle",
+        "swing": "animation.cursefall.weapon.swing",
+        "use": "animation.cursefall.weapon.use"
+      },
+      "scripts": {
+        "animate": [
+          "idle",
+          {
+            "use": "q.is_using_item"
+          }
+        ]
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ]
+    }
+  }
+}

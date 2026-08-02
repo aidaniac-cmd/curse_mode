@@ -13,6 +13,7 @@ import { installBossAttackStudio } from "./boss_attack_patterns.generated.js";
 import { installBoonmasterSystem } from "./boon_master.js";
 import { installBoonSystem, hasBoon, resetBoonProgression } from "./boons.js";
 import { installFallenBeholderSystem } from "./fallen_beholder.js";
+import { installBossRewardSystem } from "./rewards.js";
 
 const P = "cursefall:";
 const ACTIVE = P + "active";
@@ -96,6 +97,7 @@ installBossAttackStudio();
 installBoonmasterSystem();
 installBoonSystem({ allCursesActive: () => active.size === TOTAL_CURSES });
 installFallenBeholderSystem();
+installBossRewardSystem();
 
 const now = () => system.currentTick;
 const has = id => active.has(id);
