@@ -1,0 +1,10 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shapeless": {
+    "description": { "identifier": "cursefall:curse_boon_guide_recipe" },
+    "unlock": { "context": "AlwaysUnlocked" },
+    "tags": ["crafting_table"],
+    "ingredients": [{ "item": "minecraft:sand" }],
+    "result": { "item": "cursefall:curse_boon_guide", "count": 1 }
+  }
+}

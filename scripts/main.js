@@ -14,6 +14,7 @@ import { installBoonmasterSystem } from "./boon_master.js";
 import { installBoonSystem, hasBoon, resetBoonProgression } from "./boons.js";
 import { installFallenBeholderSystem } from "./fallen_beholder.js";
 import { installBossRewardSystem } from "./rewards.js";
+import { installGuideBookSystem } from "./guide_books.js";
 
 const P = "cursefall:";
 const ACTIVE = P + "active";
@@ -98,6 +99,7 @@ installBoonmasterSystem();
 installBoonSystem({ allCursesActive: () => active.size === TOTAL_CURSES });
 installFallenBeholderSystem();
 installBossRewardSystem();
+installGuideBookSystem({ curses: CURSES });
 
 const now = () => system.currentTick;
 const has = id => active.has(id);

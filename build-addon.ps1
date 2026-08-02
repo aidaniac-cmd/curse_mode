@@ -25,6 +25,8 @@ function Invoke-PythonStage([string]$RelativeScript, [string]$FailureMessage) {
 
 try {
   Invoke-PythonStage "tools\build_textures.py" "Texture generation failed."
+  Invoke-PythonStage "tools\build_guide_books.py" "Guide book generation failed."
+  Invoke-PythonStage "tools\validate_guide_books.py" "Guide book validation failed."
   Invoke-PythonStage "tools\validate_accessory_textures.py" "Accessory texture validation failed."
   Invoke-PythonStage "tools\build_weapons.py" "Weapon asset generation failed."
   Invoke-PythonStage "tools\validate_held_weapons.py" "Held weapon animation validation failed."

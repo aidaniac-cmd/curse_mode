@@ -1,0 +1,14 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:item": {
+    "description": { "identifier": "cursefall:boss_guide", "menu_category": { "category": "items" } },
+    "components": {
+      "minecraft:display_name": { "value": "§4Boss Compendium" },
+      "minecraft:icon": { "textures": { "default": "boss_guide" } },
+      "minecraft:max_stack_size": 1,
+      "minecraft:interact_button": "Read Guide",
+      "minecraft:use_modifiers": { "use_duration": 0.05, "movement_modifier": 1.0 },
+      "minecraft:hover_text_color": "red"
+    }
+  }
+}

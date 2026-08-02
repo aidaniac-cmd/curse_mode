@@ -1,4 +1,23 @@
 {
+  "cursefall:accessory_guide": {
+    "checks": {
+      "atlas_binding": true,
+      "texture_exists": true,
+      "native_32px": true,
+      "visible_pixels": true,
+      "transparent_corners": true,
+      "binary_alpha": true,
+      "no_black_background": true,
+      "no_isolated_missing_pixels": true,
+      "readable_palette": true
+    },
+    "coverage": 0.5645,
+    "colors": 567,
+    "opaque_pixels": 578,
+    "translucent_pixels": 0,
+    "pure_black_pixels": 0,
+    "pinholes": 0
+  },
   "cursefall:ancient_bow": {
     "checks": {
       "atlas_binding": true,
@@ -155,6 +174,25 @@
     "pure_black_pixels": 0,
     "pinholes": 0
   },
+  "cursefall:boss_guide": {
+    "checks": {
+      "atlas_binding": true,
+      "texture_exists": true,
+      "native_32px": true,
+      "visible_pixels": true,
+      "transparent_corners": true,
+      "binary_alpha": true,
+      "no_black_background": true,
+      "no_isolated_missing_pixels": true,
+      "readable_palette": true
+    },
+    "coverage": 0.5723,
+    "colors": 575,
+    "opaque_pixels": 586,
+    "translucent_pixels": 0,
+    "pure_black_pixels": 0,
+    "pinholes": 0
+  },
   "cursefall:cactus_ring": {
     "checks": {
       "atlas_binding": true,
@@ -287,6 +325,25 @@
     "coverage": 0.3477,
     "colors": 319,
     "opaque_pixels": 356,
+    "translucent_pixels": 0,
+    "pure_black_pixels": 0,
+    "pinholes": 0
+  },
+  "cursefall:curse_boon_guide": {
+    "checks": {
+      "atlas_binding": true,
+      "texture_exists": true,
+      "native_32px": true,
+      "visible_pixels": true,
+      "transparent_corners": true,
+      "binary_alpha": true,
+      "no_black_background": true,
+      "no_isolated_missing_pixels": true,
+      "readable_palette": true
+    },
+    "coverage": 0.5957,
+    "colors": 607,
+    "opaque_pixels": 610,
     "translucent_pixels": 0,
     "pure_black_pixels": 0,
     "pinholes": 0
@@ -1097,6 +1154,25 @@
     "coverage": 0.5156,
     "colors": 28,
     "opaque_pixels": 528,
+    "translucent_pixels": 0,
+    "pure_black_pixels": 0,
+    "pinholes": 0
+  },
+  "cursefall:progression_guide": {
+    "checks": {
+      "atlas_binding": true,
+      "texture_exists": true,
+      "native_32px": true,
+      "visible_pixels": true,
+      "transparent_corners": true,
+      "binary_alpha": true,
+      "no_black_background": true,
+      "no_isolated_missing_pixels": true,
+      "readable_palette": true
+    },
+    "coverage": 0.5908,
+    "colors": 592,
+    "opaque_pixels": 605,
     "translucent_pixels": 0,
     "pure_black_pixels": 0,
     "pinholes": 0
